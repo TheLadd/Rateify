@@ -66,3 +66,13 @@ Admin oversees users/reviews
 - **Message**: not required 
 
 ## Follower
+
+### Data
+
+
+## Technical Requirements
+
+- Three layer architecture
+- Data stored in mySql database
+- Repositories should throw a custom data integration expection
+- Repositoriy and service classes must be fully tested with postive and negative cases using a test file with test data.
