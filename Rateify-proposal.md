@@ -34,21 +34,17 @@ User Profiles: Each user has a profile displaying their reviews, ratings, and ac
 
 Users will be able to follow eachother and see there reviews
 
-User Scenarios
-Music Enthusiast: John wants to share his thoughts on a new album he discovered. He logs into Rateify, searches for the album using its Spotify URI, writes a review, and rates it for his followers and others to see
-Curious Listener: Emily is looking for new music. She browses Rateify's top-rated tracks and reads user reviews to decide what to listen to next.
-Artist Feedback: An emerging artist, Alex, checks Rateify to read reviews and feedback on his latest release, helping him understand his audience better.
+### User Scenarios
+- Music Enthusiast: John wants to share his thoughts on a new album he discovered. He logs into Rateify, searches for the album using its Spotify URI, writes a review, and rates it for his followers and others to see
+- Curious Listener: Emily is looking for new music. She browses Rateify's top-rated tracks and reads user reviews to decide what to listen to next.
+- Artist Feedback: An emerging artist, Alex, checks Rateify to read reviews and feedback on his latest release, helping him understand his audience better.
 
-Technology Stack
-Frontend: React.js for building a responsive and interactive user interface.
-
-Backend: Spring Boot with MVC architecture for handling business logic and API interactions.
-
-Database: MySQL for storing user data, reviews, ratings, and followers.
-
-Authentication: JWT (JSON Web Tokens) for secure user authentication and role management.
-
-Spotify Integration: Utilizing Spotify's Web API to fetch music content and validate URIs.
+### Technology Stack
+- Frontend: React.js for building a responsive and interactive user interface.
+- Backend: Spring Boot with MVC architecture for handling business logic and API interactions.
+- Database: MySQL for storing user data, reviews, ratings, and followers.
+- Authentication: JWT (JSON Web Tokens) for secure user authentication and role management.
+- Spotify Integration: Utilizing Spotify's Web API to fetch music content and validate URIs.
 
 ## Glossary
 
@@ -126,13 +122,7 @@ Admin oversees users/reviews
 
 - **Action**: is required cannot be blank
 - **Message**: not required 
-
-## Follower
-
-### Data
-
-    
-
+   
 ## User Stories
 
 ### Submit a Review
