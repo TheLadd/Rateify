@@ -1,5 +1,67 @@
 # Rateify (Detailed)
 
+## Problem Statement
+
+Context:
+In the digital age, music consumption is predominantly through streaming platforms, with Spotify leading the market. While Spotify offers extensive music libraries and personalized playlists, it lacks a feature for users to share reviews or ratings of tracks, albums, or artists. This absence limits the community's ability to engage in discussions or provide feedback on musical content.
+
+Core Problem:
+Spotify users currently have no integrated platform to express their opinions or read others' perspectives on specific music content. This gap hinders the formation of a community-driven space for music critique and discovery.
+
+Impact on Users:
+- Lack of Feedback Mechanism: Users cannot share their thoughts or read reviews, leading to a passive listening experience.
+- Discovery Challenges: Without community reviews, discovering new music based on peer opinions becomes difficult.
+- Missed Engagement Opportunities: Artists and listeners miss out on valuable interactions that could enhance the music experience.
+
+Opportunity for Solution
+Introducing a platform like Rateify can fill this void by allowing users to review and rate Spotify content. This feature would foster a sense of community, enhance music discovery through peer recommendations, and provide artists with direct feedback from their audience.
+
+## Technical Solution
+
+Overview of the Solution
+Rateify is a web application that integrates with Spotify's API to allow users to review and rate tracks, albums, and artists. By leveraging Spotify URIs, users can uniquely identify and interact with specific music content.
+
+Key Features and Functionalities
+User Authentication: Secure login and registration system with role-based access (User and Admin).
+
+Review System: Users can write reviews and assign ratings to tracks, albums, and artists using Spotify URIs.
+
+Content Browsing: Search and browse functionality for music content using Spotify's API.
+
+Admin Dashboard: Admins can manage user content, moderate reviews, and handle reported issues.
+
+User Profiles: Each user has a profile displaying their reviews, ratings, and activity.
+
+Users will be able to follow eachother and see there reviews
+
+User Scenarios
+Music Enthusiast: John wants to share his thoughts on a new album he discovered. He logs into Rateify, searches for the album using its Spotify URI, writes a review, and rates it for his followers and others to see
+Curious Listener: Emily is looking for new music. She browses Rateify's top-rated tracks and reads user reviews to decide what to listen to next.
+Artist Feedback: An emerging artist, Alex, checks Rateify to read reviews and feedback on his latest release, helping him understand his audience better.
+
+Technology Stack
+Frontend: React.js for building a responsive and interactive user interface.
+
+Backend: Spring Boot with MVC architecture for handling business logic and API interactions.
+
+Database: MySQL for storing user data, reviews, ratings, and followers.
+
+Authentication: JWT (JSON Web Tokens) for secure user authentication and role management.
+
+Spotify Integration: Utilizing Spotify's Web API to fetch music content and validate URIs.
+
+## Glossary
+
+Spotify URI: A unique identifier for Spotify content, such as tracks, albums, or artists (e.g., spotify:track:6rqhFgbbKwnb9MLmUQDhG6).
+
+Review: User-generated content expressing opinions about a specific track, album, or artist.
+
+Rating: A numerical value assigned by a user to indicate their evaluation of music content.
+
+User: An individual who can browse, review, and rate music content on Rateify.
+
+Admin: A user with elevated privileges to manage content, users, and oversee platform operations.
+
 ## High-level Requirements
 
 User with a spotify account.
@@ -69,10 +131,71 @@ Admin oversees users/reviews
 
 ### Data
 
+    
 
-## Technical Requirements
+## User Stories
 
-- Three layer architecture
-- Data stored in mySql database
-- Repositories should throw a custom data integration expection
-- Repositoriy and service classes must be fully tested with postive and negative cases using a test file with test data.
+### Submit a Review
+
+Goal: Allow users to write reviews for specific music content.
+
+Implementation: Provide a form/search function where users can search for song/artist/album and retrieve the Spotify URI, write their review, and assign a rating.
+
+Preconditions: User must be logged in.
+
+Postconditions: Review is saved and associated with the specified music content.
+
+### Edit a Review
+
+Goal: Enable users to modify their existing reviews.
+
+Implementation: Users can access their reviews and make edits as needed.
+
+Preconditions: User must be logged in and the original author of the review.
+
+Postconditions: Review is updated in the database.
+
+### Delete a Review
+
+Goal: Allow users to remove their reviews.
+
+Implementation: Provide a delete option for each user review.
+
+Preconditions: User must be logged in and the original author of the review.
+
+Postconditions: Review is removed from the platform.
+
+### Admin Moderation
+
+Goal: Enable admins to manage and moderate user content.
+
+Implementation: Admins can view all reviews, edit or delete inappropriate content, and manage user accounts.
+
+Preconditions: User must be logged in with Admin role.
+
+Postconditions: Content is moderated as per platform guidelines.
+
+### Browse Reviews
+
+Goal: Allow users to search and read reviews for specific music content.
+
+Implementation: Implement search functionality using Spotify URIs or keywords.
+
+Preconditions: None.
+
+Postconditions: Relevant reviews are displayed to the user.
+
+## Learning Goal
+
+Objective: Integrate Spotify's Web API to fetch and validate music content using URIs.
+
+Application: Utilize the API to retrieve metadata for tracks, albums, and artists, ensuring accurate association with user reviews.
+
+Resources: Study Spotify's official documentation, explore tutorials on API integration, and experiment with API endpoints.
+
+Challenges: Handling API rate limits, ensuring data consistency, and managing authentication tokens.
+
+Success Criteria: Successful retrieval and display of Spotify content metadata within the Rateify platform
+
+## Task list with estimated completetion times
+
