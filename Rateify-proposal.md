@@ -237,40 +237,48 @@ src/
 │           └── rateify/
 │               ├── controller/
 │               │   ├── UserController.java
-│               │   └── ReviewController.java
+│               │   └── ReviewController.java           
+│               │   └── GlobalExceptionHandler.java     -- handles all exceptions
 │               │
 │               ├── domain/
-│               │   ├── UserService.java
-│               │   └── ReviewService.java
+│               │   ├── UserService.java                -- User validation/rules
+│               │   └── ReviewService.java              -- Review validation/rules
 │               │
 │               ├── data/
-│               │   ├── UserRepository.java
-│               │   ├── ReviewRepository.java
-│               │   ├── FollowerRepository.java
-│               │   ├── LikeRepository.java
-│               │   └── AuditRepository.java
+│               │   ├── UserRepository.java             -- User interface
+│               │   ├── ReviewRepository.java           -- Review interface
+│               │   ├── FollowerRepository.java         -- Follwer interface
+│               │   ├── LikeRepository.java             -- Like interface
+│               │   └── AuditRepository.java            -- audit interface
+│               │   ├── UserJdbcRepository.java         -- concrete repository
+│               │   ├── ReviewJdbcRepository.java       -- concrete repository
+│               │   ├── FollowerJdbcRepository.java     -- concrete repository
+│               │   ├── LikeJdbcRepository.java         -- concrete repository
+│               │   └── AuditJdbcRepository.java        -- concrete repository
 │               │
 │               ├── model/
-│               │   ├── User.java    -- User Model
-│               │   ├── Review.java  -- Review Model
-│               │   └── Audit.java   -- Audit Model
+│               │   ├── User.java                       -- User Model
+│               │   ├── Review.java                     -- Review Model
+│               │   └── Audit.java                      -- Audit Model
+│               │   └── AuditAction.java                -- Enum for audit actions
+│               │   └── Tags.java                       -- Enum for tags
 │               │
-│               └── YourAppApplication.java
+│               └── App.java                            -- App entry point
 │
 └── test/
     └── java/
         └── com/
             └── rateify/
                 ├── domain/
-                │   ├── UserServiceTest.java
-                │   └── ReviewServiceTest.java
+                │   ├── UserServiceTest.java            -- UserService tests
+                │   └── ReviewServiceTest.java          -- ReviewService tests
                 │
-                ├── data/
-                │   ├── UserRepositoryTest.java
-                │   ├── ReviewRepositoryTest.java
-                │   ├── FollowerRepositoryTest.java
-                │   ├── LikeRepositoryTest.java
-                │   └── AuditRepositoryTest.java
+                └── data/
+                   ├── UserJdbcRepositoryTest.java      -- UserJdbcRepository tests
+                   ├── ReviewJdbcRepositoryTest.java    -- ReviewJdbcRepository tests
+                   ├── FollowerJdbcRepositoryTest.java  -- FollowerJdbcRepository tests
+                   ├── LikeJdbcRepositoryTest.java      -- LikeJdbcRepository tests
+                   └── AuditJdbcRepositoryTest.java     -- AuditJdbcRepository tests
 ```
 
 
