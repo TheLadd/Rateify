@@ -75,7 +75,6 @@ Admin oversees users/reviews
 - Delete a user
 - Edit a user
 - Delete a review
-- Edit a post
 - Display users
 - Display reviews
 
@@ -191,37 +190,37 @@ Success Criteria: Successful retrieval and display of Spotify content metadata w
 
 ```
 /src
-├── api/                     # All API calls to backend and Spotify
-│   ├── spotifyApi.js        # Spotify API wrappers (search, fetch URI data)
-│   └── backendApi.js        # Backend API wrappers (auth, users, reviews, etc.)
+├── api/                     -- All API calls to backend and Spotify
+│   ├── spotifyApi.js        -- Spotify API wrappers (search, fetch URI data)
+│   └── backendApi.js        -- Backend API wrappers (auth, users, reviews, etc.)
 │
-├── auth/                    # Authentication logic
-│   ├── AuthContext.jsx      # React Context for auth state
-│   ├── useAuth.js           # Custom hook to access auth context
-│   └── PrivateRoute.jsx     # Wrapper for protected routes
+├── auth/                    -- Authentication logic
+│   ├── AuthContext.jsx      -- React Context for auth state
+│   ├── useAuth.js           -- Custom hook to access auth context
+│   └── PrivateRoute.jsx     -- Wrapper for protected routes
 │
-├── components/              # Reusable UI components
+├── components/              -- Reusable UI components
 │   ├── ReviewCard.jsx
 │   ├── ReviewForm.jsx
 │   ├── MusicCard.jsx
 │   ├── MoodTag.jsx
 │   └── NavBar.jsx
 │
-├── pages/                   # Route-based views
+├── pages/                   -- Route-based views
 │   ├── HomePage.jsx
 │   ├── LoginPage.jsx
 │   ├── RegisterPage.jsx
 │   ├── FeedPage.jsx
 │   ├── ProfilePage.jsx
-│   ├── ItemPage.jsx         # Dynamic view for track/album/artist via URI
+│   ├── ItemPage.jsx         -- Dynamic view for track/album/artist via URI
 │   ├── AdminPage.jsx
 │   └── NotFoundPage.jsx
 │
-├── styles/                  # Global styles, bootstrap
+├── styles/                  -- Global styles, bootstrap
 │   └── index.css
 │
-├── utils/                   # Utility functions
-│   ├── spotifyUtils.js      # Extract URI type, etc.
+├── utils/                   -- Utility functions
+│   ├── spotifyUtils.js      -- Extract URI type, etc.
 │   └── formatDate.js
 │
 ├── App.jsx
