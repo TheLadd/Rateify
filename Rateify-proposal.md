@@ -187,5 +187,123 @@ Challenges: Handling API rate limits, ensuring data consistency, and managing au
 
 Success Criteria: Successful retrieval and display of Spotify content metadata within the Rateify platform
 
+### Front End Package/Class Overview
+
+```
+/src
+├── api/                     # All API calls to backend and Spotify
+│   ├── spotifyApi.js        # Spotify API wrappers (search, fetch URI data)
+│   └── backendApi.js        # Backend API wrappers (auth, users, reviews, etc.)
+│
+├── auth/                    # Authentication logic
+│   ├── AuthContext.jsx      # React Context for auth state
+│   ├── useAuth.js           # Custom hook to access auth context
+│   └── PrivateRoute.jsx     # Wrapper for protected routes
+│
+├── components/              # Reusable UI components
+│   ├── ReviewCard.jsx
+│   ├── ReviewForm.jsx
+│   ├── MusicCard.jsx
+│   ├── MoodTag.jsx
+│   └── NavBar.jsx
+│
+├── pages/                   # Route-based views
+│   ├── HomePage.jsx
+│   ├── LoginPage.jsx
+│   ├── RegisterPage.jsx
+│   ├── FeedPage.jsx
+│   ├── ProfilePage.jsx
+│   ├── ItemPage.jsx         # Dynamic view for track/album/artist via URI
+│   ├── AdminPage.jsx
+│   └── NotFoundPage.jsx
+│
+├── styles/                  # Global styles, bootstrap
+│   └── index.css
+│
+├── utils/                   # Utility functions
+│   ├── spotifyUtils.js      # Extract URI type, etc.
+│   └── formatDate.js
+│
+├── App.jsx
+└── main.jsx
+```
+
+### Back End Package/Class OverView
+```
+src/
+├── main/
+│   └── java/
+│       └── com/
+│           └── rateify/
+│               ├── controller/
+│               │   ├── UserController.java
+│               │   └── ReviewController.java
+│               │
+│               ├── domain/
+│               │   ├── UserService.java
+│               │   └── ReviewService.java
+│               │
+│               ├── data/
+│               │   ├── UserRepository.java
+│               │   ├── ReviewRepository.java
+│               │   ├── FollowerRepository.java
+│               │   ├── LikeRepository.java
+│               │   └── AuditRepository.java
+│               │
+│               ├── model/
+│               │   ├── User.java    -- User Model
+│               │   ├── Review.java  -- Review Model
+│               │   └── Audit.java   -- Audit Model
+│               │
+│               └── YourAppApplication.java
+│
+└── test/
+    └── java/
+        └── com/
+            └── rateify/
+                ├── domain/
+                │   ├── UserServiceTest.java
+                │   └── ReviewServiceTest.java
+                │
+                ├── data/
+                │   ├── UserRepositoryTest.java
+                │   ├── ReviewRepositoryTest.java
+                │   ├── FollowerRepositoryTest.java
+                │   ├── LikeRepositoryTest.java
+                │   └── AuditRepositoryTest.java
+```
+
+
 ## Task list with estimated completetion times
 
+### Phase 1: Database Design & Setup
+- Design ERD & schema (2h)
+- Set up MySQL database (1h)
+- Create tables: User, Likes, Audit, Review, Follower, Tags (2h)
+- Seed sample data (1h)
+- Test relationships & indexing (1h)
+
+### Phase 2: Backend (Spring Boot)
+- Set up Spring Boot project with dependencies (1h)
+- Configure database connection (1h)
+- Create JPA Entities: User, Audit, Review (2h)
+- Create Repositories for all entities (1.5h)
+- Implement Services and business logic (3.5h)
+- Build REST Controllers for API endpoints (3.5h)
+- Integrate Spotify OAuth:
+- Request & store access token (2h)
+- Fetch & map Spotify data (3.5h)
+- Write unit & integration tests (3.5h)
+
+### Phase 3: Frontend (React + Bootstrap)
+- Initialize React project with Bootstrap CSS (1h)
+- Build login page with Spotify OAuth (3h)
+- Design & build dashboard (search, artist/album list) (3.5h)
+- Create album details page (info + reviews) (3.5h)
+- Implement review submission form + rating UI (2h)
+- Build profile page (user reviews, favorites) (3.5h)
+- Add review feed with filters/sorting (2h)
+- Connect frontend to backend API (2h)
+- Add validation & error handling (1.5h)
+- Mobile responsiveness + UI polish (3.5h)
+- Final frontend testing and bug fixes (2h)
