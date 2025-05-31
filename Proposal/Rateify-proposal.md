@@ -6,7 +6,7 @@ Context:
 In the digital age, music consumption is predominantly through streaming platforms, with Spotify leading the market. While Spotify offers extensive music libraries and personalized playlists, it lacks a feature for users to share reviews or ratings of tracks, albums, or artists. This absence limits the community's ability to engage in discussions or provide feedback on musical content.
 
 Core Problem:
-Spotify users currently have no integrated platform to express their opinions or read others' perspectives on specific music content. This gap hinders the formation of a community-driven space for music critique and discovery.
+Music fans currently lack an integrated platform to share their opinions or explore others' perspectives on specific songs, artists, or albums. This gap limits the development of a community-driven space for music critique and discovery. A platform like Rateify addresses this by allowing anyone to sign up and leave reviews—no Spotify account required—while offering enhanced features for those who do connect their Spotify account.
 
 Impact on Users:
 - Lack of Feedback Mechanism: Users cannot share their thoughts or read reviews, leading to a passive listening experience.
@@ -14,19 +14,19 @@ Impact on Users:
 - Missed Engagement Opportunities: Artists and listeners miss out on valuable interactions that could enhance the music experience.
 
 Opportunity for Solution
-Introducing a platform like Rateify can fill this void by allowing users to review and rate Spotify content. This feature would foster a sense of community, enhance music discovery through peer recommendations, and provide artists with direct feedback from their audience.
+Introducing a platform like Rateify can fill this void by allowing users to search for any song/artist/album and leave a review—even without a Spotify account. Users with a connected Spotify account can unlock access to a broader library of songs/artists/albums to review. This feature fosters a sense of community, enhances music discovery through peer recommendations, and provides artists with valuable feedback directly from their listeners.
 
 ## Technical Solution
 
 Overview of the Solution
-Rateify is a web application that integrates with Spotify's API to allow users to review and rate tracks, albums, and artists. By leveraging Spotify URIs, users can uniquely identify and interact with specific music content.
+Rateify is a web application that allows users to review and rate tracks, albums, and artists. Anyone can sign up and start leaving reviews, while users who connect their Spotify account gain access to enhanced features and a wider range of music. By leveraging Spotify URIs, Rateify ensures accurate identification and interaction with specific music content.
 
 Key Features and Functionalities
 User Authentication: Secure login and registration system with role-based access (User and Admin).
 
-Review System: Users can write reviews and assign ratings to tracks, albums, and artists using Spotify URIs.
+Review System: Users can write reviews and assign ratings to tracks, albums, and artists.
 
-Content Browsing: Search and browse functionality for music content using Spotify's API.
+Content Browsing: Search and browse functionality for music content using music in a database or Spotify's API if they signed up with a spotify account.
 
 Admin Dashboard: Admins can manage user content, moderate reviews, and handle reported issues.
 
@@ -44,6 +44,7 @@ Users will be able to follow eachother and see there reviews
 - Backend: Spring Boot with MVC architecture for handling business logic and API interactions.
 - Database: MySQL for storing user data, reviews, ratings, and followers.
 - Authentication: JWT (JSON Web Tokens) for secure user authentication and role management.
+- Docker: implement docker to host our database.
 - Spotify Integration: Utilizing Spotify's Web API to fetch music content and validate URIs.
 
 ## Glossary
@@ -62,13 +63,14 @@ Admin: A user with elevated privileges to manage content, users, and oversee pla
 
 User with a spotify account.
 
-- Login/create an account linked to there spotify account
+- Login/create an account to review music. Have the option to login with a spotify account.
 - Add a rating/review for a song/artist/album
 - Update a rating/review for a song/artist/album
 - Remove a rating/review for a song/artist/album
 - Display reviews for a given song/artist/album that has a review
 - View other peoples profiles and there reviews/posts
 - be able to like reviews/posts
+- Add spotify Oauth to allow users to have a broader range of music/artists/albums to look through
 
 Admin oversees users/reviews
 
@@ -176,7 +178,7 @@ Postconditions: Relevant reviews are displayed to the user.
 
 ## Learning Goal
 
-Objective: Integrate Spotify's Web API to fetch and validate music content using URIs.
+Objective: Integrate Spotify's Web API to fetch and validate music content using URIs. Also integrate jwt for security and user registration.
 
 Application: Utilize the API to retrieve metadata for tracks, albums, and artists, ensuring accurate association with user reviews.
 
@@ -297,14 +299,15 @@ src/
 - Create Repositories for all entities (1.5h)
 - Implement Services and business logic (3.5h)
 - Build REST Controllers for API endpoints (3.5h)
-- Integrate Spotify OAuth:
 - Request & store access token (2h)
-- Fetch & map Spotify data (3.5h)
 - Write unit & integration tests (3.5h)
+- Integrate Spotify OAuth: (3h)
+- Fetch & map Spotify data (3.5h)
 
 ### Phase 3: Frontend (React + Bootstrap)
 - Initialize React project with Bootstrap CSS (1h)
-- Build login page with Spotify OAuth (3h)
+- Build register page (1h)
+- Build login page (1h)
 - Design & build dashboard (search, artist/album list) (3.5h)
 - Create album details page (info + reviews) (3.5h)
 - Implement review submission form + rating UI (2h)
