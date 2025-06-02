@@ -1,5 +1,6 @@
 package com.rateify.data;
 
+import com.rateify.data.mappers.ReviewMapper;
 import com.rateify.model.Review;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -15,7 +16,10 @@ public class ReviewJdbcRepository implements ReviewRepository{
     }
     @Override
     public List<Review> findAll() {
-        return null;
+        final String sql = "select review_id, user_id, music_id, rating, message, posted_on" +
+                "from review limit 1000;";
+
+        return jdbcTemplate.query(sql, new ReviewMapper());
     }
 
     @Override

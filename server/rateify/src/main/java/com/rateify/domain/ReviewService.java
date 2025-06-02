@@ -59,8 +59,10 @@ public class ReviewService {
         //TODO: validations block
 
 
-        reviewRepository.update(review);
-        if (!result.isSuccess()) return result;
+        if(!reviewRepository.update(review)) {
+            result.addMessage("reviewId: not found");
+            return result;
+        }
 
         result.setPayload(review);
         return result;
