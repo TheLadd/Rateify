@@ -1,15 +1,39 @@
 package com.rateify.model;
 
+import javax.validation.constraints.*;
+
 public class User {
+
     private int userId;
+
+    @Size(max = 255, message = "Spotify User ID must be less than 255 characters.")
     private String spotifyUserId;
+
+    @NotBlank(message = "Username is required.")
+    @Size(max = 255, message = "Username must be less than 255 characters.")
     private String username;
+
+    @NotBlank(message = "Password is required.")
+    @Size(max = 2048, message = "Password hash must be less than 2048 characters.")
     private String passwordHash;
+
+    @Size(max = 255, message = "Token must be less than 255 characters.")
     private String spotifyRefreshToken;
+
+    @Size(max = 255, message = "First name must be less than 255 characters.")
     private String firstName;
+
+    @Size(max = 255, message = "Last name must be less than 255 characters.")
     private String lastName;
+
+    @NotBlank(message = "Email is required.")
+    @Email(message = "Must be a proper email.")
+    @Size(max = 255, message = "Email must be less than 255 characters.")
     private String email;
+
+    @Size(max = 20, message = "Phone number must be less than 20 characters.")
     private String phone;
+
     private boolean isAdmin;
 
     public int getUserId() {
