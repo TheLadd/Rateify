@@ -1,6 +1,6 @@
 package com.rateify.model;
 
-public class Tags {
+public class Tag {
     private int tagId;
     private String name;
 

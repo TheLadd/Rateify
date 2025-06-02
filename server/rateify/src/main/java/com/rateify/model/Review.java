@@ -10,7 +10,7 @@ public class Review {
     private String message;
     private int rating; // 1-5
     private LocalDateTime createdAt;
-    private List<Tags> tags;
+    private List<Tag> tags;
 
     public int getReviewId() {
         return reviewId;
@@ -60,11 +60,11 @@ public class Review {
         this.createdAt = createdAt;
     }
 
-    public List<Tags> getTags() {
+    public List<Tag> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tags> tags) {
+    public void setTags(List<Tag> tags) {
         this.tags = tags;
     }
 }
