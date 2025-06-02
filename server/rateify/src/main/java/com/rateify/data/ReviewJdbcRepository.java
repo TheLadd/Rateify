@@ -1,6 +1,7 @@
 package com.rateify.data;
 
 import com.rateify.data.mappers.ReviewMapper;
+import com.rateify.domain.Result;
 import com.rateify.model.Review;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
@@ -23,18 +24,18 @@ public class ReviewJdbcRepository implements ReviewRepository{
     }
 
     @Override
-    public Review findById(int reviewId) {
+    public Result<Review> findById(int reviewId) {
         return null;
     }
 
     @Override
-    public Review add(Review review) {
+    public Result<Review> add(Review review) {
         return null;
     }
 
     @Override
-    public boolean update(Review review) {
-        return false;
+    public Result<Review> update(Review review) {
+        return null;
     }
 
     @Override

@@ -9,7 +9,7 @@ public class Result <T>{
     private final List<String> errorMessages = new ArrayList<>();
     private ResultType type = ResultType.SUCCESS;
 
-    private  ResultType getType() {return type;}
+    public ResultType getType() {return type;}
 
     public T getPayload() {
         return payload;
