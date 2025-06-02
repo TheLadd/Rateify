@@ -1,5 +1,7 @@
 package com.rateify.model;
 
+import com.rateify.domain.ErrorMessageUtil;
+
 import javax.validation.constraints.*;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -8,25 +10,20 @@ public class Review {
 
     private int reviewId;
 
-    @Positive(message = "User ID must be positive.")
-    @Min(value = 1)
-    @NotNull(message = "User ID is required.")
+    @Positive(message = ErrorMessageUtil.userIdShouldBePositive)
     private int userId;
 
-    @Positive(message = "Music ID must be positive.")
-    @Min(value = 1)
-    @NotNull(message = "Music ID is required.")
+    @Positive(message = ErrorMessageUtil.musicIdShouldBePositive)
     private int musicId;
 
-    @Size(max = 255, message = "Message must less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.messageTooLong)
     private String message;
 
-    @NotNull(message = "Rating is required.")
-    @Min(value = 1, message = "Ratting must be between 1 and 5.")
-    @Max(value = 5, message = "Message must be between 1 and 5.")
+    @Min(value = 1, message = ErrorMessageUtil.invalidRating)
+    @Max(value = 5, message = ErrorMessageUtil.invalidRating)
     private int rating; // 1-5
 
-    @NotNull(message = "PostedOn timestamp is required.")
+    @NotNull(message = ErrorMessageUtil.postedOnRequired)
     private LocalDateTime postedOn;
 
     private List<Tags> tags; // populated from our bridge table
