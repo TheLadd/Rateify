@@ -30,24 +30,20 @@ public class ReviewController {
     @GetMapping("/{reviewId}")
     public ResponseEntity<?> findById(@PathVariable int reviewId) {
         Review review = reviewService.findById(reviewId);
-
         if (review == null) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-
         return new ResponseEntity<>(review, HttpStatus.OK);
     }
 
     @PostMapping
     public ResponseEntity<?> add(@RequestBody Review review) {
         Result<Review> result = reviewService.add(review);
-
         if (!result.isSuccess()) {
             if (result.getType() == ResultType.INVALID) {
                 return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
             }
         }
-
         return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);
     }
 

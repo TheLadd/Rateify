@@ -32,24 +32,20 @@ public class UserController {
     @GetMapping("/{userId}")
     public ResponseEntity<?> findById(@PathVariable int userId) {
         User user = userService.findById(userId);
-
         if (user == null) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-
         return new ResponseEntity<>(user, HttpStatus.OK);
     }
 
     @PostMapping
     public ResponseEntity<?> add(@RequestBody User user) {
         Result<User> result = userService.add(user);
-
         if (!result.isSuccess()) {
             if (result.getType() == ResultType.INVALID) {
                 return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
             }
         }
-
         return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);
     }
 
@@ -65,7 +61,6 @@ public class UserController {
                 return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
             }
         }
-
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
