@@ -35,8 +35,12 @@ insert into `like` (user_id, review_id, liked_at) values
 	(2, 1, "2025-06-02"),
     (3, 1, "2025-06-01");
     
+insert into `review_tag` (review_id, tag_id) values
+	(1, 3),
+    (1, 5);
     
 
+/* Queries */
 select m.artist, u.username, r.rating
 from `review` r
 left join `user` u on r.user_id = u.user_id

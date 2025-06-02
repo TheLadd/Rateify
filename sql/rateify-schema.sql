@@ -103,4 +103,17 @@ create table `like` (
         references `review` (review_id)
 );
 
+create table `review_tag` (
+	review_id int not null,
+    tag_id int not null,
+    constraint pk_review_tag
+		primary key (review_id, tag_id),
+	constraint fk_review_tag_review
+		foreign key (review_id)
+		references `review` (review_id),
+	constraint fk_review_tag_tag
+		foreign key (tag_id)
+        references `tag` (tag_id)
+);
+
 
