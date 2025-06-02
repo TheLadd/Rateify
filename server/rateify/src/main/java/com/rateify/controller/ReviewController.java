@@ -27,7 +27,7 @@ public class ReviewController {
         return reviewService.findAll();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/{reviewId}")
     public ResponseEntity<?> findById(@PathVariable int reviewId) {
         Review review = reviewService.findById(reviewId);
 
@@ -51,7 +51,7 @@ public class ReviewController {
         return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{reviewId}")
     public ResponseEntity<?> update(@RequestBody Review review, @PathVariable int reviewId) {
         if (review.getReviewId() != reviewId) {
             return new ResponseEntity<>(HttpStatus.CONFLICT);
@@ -69,7 +69,7 @@ public class ReviewController {
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{reviewId}")
     public ResponseEntity<?> delete(@PathVariable int reviewId) {
         if (!reviewService.delete(reviewId)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
