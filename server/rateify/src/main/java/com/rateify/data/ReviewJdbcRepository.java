@@ -3,8 +3,14 @@ package com.rateify.data;
 import com.rateify.data.mappers.ReviewMapper;
 import com.rateify.model.Review;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
+import java.sql.Date;
+import java.sql.PreparedStatement;
+import java.sql.Statement;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 @Repository
@@ -24,21 +30,57 @@ public class ReviewJdbcRepository implements ReviewRepository{
 
     @Override
     public Review findById(int reviewId) {
-        return null;
+        final String sql = "select review_id, user_id, music_id, rating, message, posted_on" +
+                "from review where review_id = ?;";
+
+        //TODO: use user and music objects in review class?
+        return jdbcTemplate.query(sql, new ReviewMapper(), reviewId).stream()
+                .findFirst().orElse(null);
     }
 
     @Override
     public Review add(Review review) {
-        return null;
+        final String sql = "insert into review (user_id, music_id, rating, message, posted_on)" +
+                " values (?,?,?,?,?);";
+
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+        int rowsAffected = jdbcTemplate.update(con -> {
+            PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            ps.setInt(1, review.getUserId());
+            ps.setInt(2, review.getMusicId());
+            ps.setInt(3, review.getRating());
+            ps.setString(4, review.getMessage());
+            ps.setDate(5, Date.valueOf(review.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))));
+            return ps;
+        }, keyHolder);
+
+        if (rowsAffected <= 0) return null;
+
+        review.setReviewId(keyHolder.getKey().intValue());
+        return review;
     }
 
     @Override
     public boolean update(Review review) {
-        return false;
+        final String sql = "update review set " +
+                "rating = ?, " +
+                "message = ?, " +
+                "posted_on = ? " +
+                "where review_id = ?;";
+
+        return jdbcTemplate.update(sql,
+                review.getRating(),
+                review.getMessage(),
+                review.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))) > 0;
     }
 
     @Override
     public boolean deleteById(int reviewId) {
-        return false;
+        //delete references before deleting review record
+        jdbcTemplate.update("delete from audit where review_id = ?;", reviewId);
+        jdbcTemplate.update("delete from like where review_id = ?;", reviewId);
+        jdbcTemplate.update("delete from review_tag where review_id = ?;", reviewId);
+
+        return jdbcTemplate.update("delete from review where review_id = ?;", reviewId) > 0;
     }
 }

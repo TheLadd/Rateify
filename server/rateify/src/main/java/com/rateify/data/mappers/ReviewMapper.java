@@ -8,9 +8,9 @@ import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class ReviewMapper implements RowMapper {
+public class ReviewMapper implements RowMapper<Review> {
     @Override
-    public Object mapRow(ResultSet rs, int rowNum) throws SQLException {
+    public Review mapRow(ResultSet rs, int rowNum) throws SQLException {
         Review review = new Review();
         review.setReviewId(rs.getInt("review_id"));
         review.setUserId(rs.getInt("user_id"));
