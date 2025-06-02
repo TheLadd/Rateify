@@ -1,14 +1,29 @@
 package com.rateify.model;
 
+import javax.validation.constraints.*;
 import java.time.LocalDate;
 
 public class Music {
+
     private int musicId;
+
+    @Size(max = 255, message = "Title must be less than 255 characters.")
     private String title;
+
+    @NotBlank(message = "Artist is required.")
+    @Size(max = 255, message = "Artist must be less than 255 characters.")
     private String artist;
+
+    @Size(max = 255, message = "Album must be less than 255 characters.")
     private String album;
+
+    @Size(max = 255, message = "Genre must be less than 255 characters.")
     private String genre;
+
+    @NotNull(message = "Release Date is required.")
     private LocalDate releaseDate;
+
+    @Size(max = 255, message = "Spotify URI must be less than 255 characters.")
     private String spotifyUri;
 
     public int getMusicId() {
