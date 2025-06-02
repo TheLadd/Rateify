@@ -1,6 +1,6 @@
 package com.rateify.model;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 public class Music {
     private int musicId;
@@ -8,7 +8,7 @@ public class Music {
     private String artist;
     private String album;
     private String genre;
-    private LocalDateTime releaseDate;
+    private LocalDate releaseDate;
     private String spotifyUri;
 
     public int getMusicId() {
@@ -51,11 +51,11 @@ public class Music {
         this.genre = genre;
     }
 
-    public LocalDateTime getReleaseDate() {
+    public LocalDate getReleaseDate() {
         return releaseDate;
     }
 
-    public void setReleaseDate(LocalDateTime releaseDate) {
+    public void setReleaseDate(LocalDate releaseDate) {
         this.releaseDate = releaseDate;
     }
 

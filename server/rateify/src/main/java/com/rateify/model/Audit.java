@@ -8,6 +8,7 @@ public class Audit {
     private int userId;
     private int reviewId;
     private String message;
+    private LocalDateTime updatedAt;
 
     public int getAuditId() {
         return auditId;
