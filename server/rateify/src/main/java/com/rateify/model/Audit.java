@@ -49,4 +49,12 @@ public class Audit {
     public void setMessage(String message) {
         this.message = message;
     }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+
+    public void setUpdatedAt(LocalDateTime updatedAt) {
+        this.updatedAt = updatedAt;
+    }
 }
