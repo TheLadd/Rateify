@@ -1,5 +1,6 @@
 package com.rateify.data;
 
+import com.rateify.data.mappers.LikeMapper;
 import com.rateify.data.mappers.ReviewMapper;
 import com.rateify.model.Review;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -34,8 +35,14 @@ public class ReviewJdbcRepository implements ReviewRepository{
                 "from review where review_id = ?;";
 
         //TODO: use user and music objects in review class?
-        return jdbcTemplate.query(sql, new ReviewMapper(), reviewId).stream()
+        Review review =  jdbcTemplate.query(sql, new ReviewMapper(), reviewId).stream()
                 .findFirst().orElse(null);
+
+        if (review != null){
+            addLikes(review);
+        }
+
+        return review;
     }
 
     @Override
@@ -82,5 +89,13 @@ public class ReviewJdbcRepository implements ReviewRepository{
         jdbcTemplate.update("delete from review_tag where review_id = ?;", reviewId);
 
         return jdbcTemplate.update("delete from review where review_id = ?;", reviewId) > 0;
+    }
+
+    //helper operation
+    private void addLikes(Review review) {
+        final String sql = "select user_id, review_id, liked_on from like where review_id = ?;";
+
+        var likes = jdbcTemplate.query(sql, new LikeMapper(), review.getReviewId());
+        review.setLikes(likes.size());
     }
 }

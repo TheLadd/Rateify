@@ -11,6 +11,7 @@ public class Review {
     private int rating; // 1-5
     private LocalDateTime createdAt;
     private List<Tag> tags;
+    private int likes;//TODO: attach likes to review?
 
     public int getReviewId() {
         return reviewId;
@@ -66,5 +67,13 @@ public class Review {
 
     public void setTags(List<Tag> tags) {
         this.tags = tags;
+    }
+
+    public int getLikes() {
+        return likes;
+    }
+
+    public void setLikes(int likes) {
+        this.likes = likes;
     }
 }

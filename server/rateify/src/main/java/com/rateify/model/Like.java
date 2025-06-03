@@ -1,12 +1,15 @@
 package com.rateify.model;
 
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Like {
     int userId;
     int reviewId;
+    LocalDateTime likedOn;
 
 
+    public Like(){}
     public Like(int userId, int reviewId) {
         this.userId = userId;
         this.reviewId = reviewId;
@@ -26,6 +29,14 @@ public class Like {
 
     public void setReviewId(int reviewId) {
         this.reviewId = reviewId;
+    }
+
+    public LocalDateTime getLikedOn() {
+        return likedOn;
+    }
+
+    public void setLikedOn(LocalDateTime likedOn) {
+        this.likedOn = likedOn;
     }
 
     @Override
