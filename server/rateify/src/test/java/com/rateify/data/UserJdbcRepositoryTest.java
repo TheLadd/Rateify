@@ -68,6 +68,7 @@ class UserJdbcRepositoryTest {
 
         user.setEmail("test@mail.com");
         assertTrue(repository.update(user));
+
     }
 
     @Test
