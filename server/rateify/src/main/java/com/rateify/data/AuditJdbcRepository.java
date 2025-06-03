@@ -67,13 +67,13 @@ public class AuditJdbcRepository implements AuditRepository{
         final String sql = "update audit set " +
                 "message = ?, " +
                 "audit_action_id = ?," +
-                "audited_on ? " +
+                "audited_on = ? " +
                 "where audit_id = ?;";
 
         return jdbcTemplate.update(sql,
                 audit.getMessage(),
-                audit.getAction(),
-                audit.getAuditedOn().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))) > 0;
+                audit.getAction().getId(),
+                Timestamp.valueOf(audit.getAuditedOn()),audit.getAuditId()) > 0;
     }
 
     @Override

@@ -28,7 +28,6 @@ class AuditJdbcRepositoryTest {
     void shouldFindAll() {
         List<Audit> audits = repository.findAll();
         assertNotNull(audits);
-        System.out.println(audits);
     }
 
     @Test
@@ -52,7 +51,6 @@ class AuditJdbcRepositoryTest {
         assertEquals(2, audit.getAuditId());
         assertEquals("Test add audit", audit.getMessage());
         assertEquals(AuditAction.CREATE, audit.getAction());
-        System.out.println(audit);
     }
 
     @Test
@@ -66,10 +64,21 @@ class AuditJdbcRepositoryTest {
         audit.setMessage(audit.getMessage() + " and Test update audit");
 
         assertTrue(repository.update(audit));
-
     }
 
     @Test
     void shouldDeleteAuditById() {
+        Audit audit = new Audit();
+        audit.setAuditedOn(LocalDateTime.now());
+        audit.setAction(AuditAction.CREATE);
+        audit.setMessage("Test delete audit");
+        audit.setUserId(3);
+        audit.setReviewId(2);
+        audit = repository.add(audit);
+
+        assertEquals(3,audit.getAuditId());
+
+        assertTrue(repository.deleteById(3));
+        assertFalse(repository.deleteById(3));
     }
 }

@@ -15,10 +15,9 @@ public class ReviewMapper implements RowMapper<Review> {
         review.setReviewId(rs.getInt("review_id"));
         review.setUserId(rs.getInt("user_id"));
         review.setMusicId(rs.getInt("music_id"));
+        review.setRating(rs.getInt("rating"));
         review.setMessage(rs.getString("message"));
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        review.setPostedOn(LocalDateTime.parse(rs.getDate("posted_on").toString(), formatter));
+        review.setPostedOn(rs.getTimestamp("posted_on").toLocalDateTime());
         return review;
     }
 }

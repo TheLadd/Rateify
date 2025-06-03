@@ -11,6 +11,7 @@ import org.springframework.stereotype.Repository;
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
+import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class ReviewJdbcRepository implements ReviewRepository{
     }
     @Override
     public List<Review> findAll() {
-        final String sql = "select review_id, user_id, music_id, rating, message, posted_on" +
+        final String sql = "select review_id, user_id, music_id, rating, message, posted_on " +
                 "from review limit 1000;";
 
         return jdbcTemplate.query(sql, new ReviewMapper());
@@ -31,7 +32,7 @@ public class ReviewJdbcRepository implements ReviewRepository{
 
     @Override
     public Review findById(int reviewId) {
-        final String sql = "select review_id, user_id, music_id, rating, message, posted_on" +
+        final String sql = "select review_id, user_id, music_id, rating, message, posted_on " +
                 "from review where review_id = ?;";
 
         //TODO: use user and music objects in review class?
@@ -57,7 +58,7 @@ public class ReviewJdbcRepository implements ReviewRepository{
             ps.setInt(2, review.getMusicId());
             ps.setInt(3, review.getRating());
             ps.setString(4, review.getMessage());
-            ps.setDate(5, Date.valueOf(review.getPostedOn().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))));
+            ps.setTimestamp(5, Timestamp.valueOf(review.getPostedOn()));
             return ps;
         }, keyHolder);
 
@@ -78,14 +79,14 @@ public class ReviewJdbcRepository implements ReviewRepository{
         return jdbcTemplate.update(sql,
                 review.getRating(),
                 review.getMessage(),
-                review.getPostedOn().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))) > 0;
+                Timestamp.valueOf(review.getPostedOn()), review.getReviewId()) > 0;
     }
 
     @Override
     public boolean deleteById(int reviewId) {
         //delete references before deleting review record
         jdbcTemplate.update("delete from audit where review_id = ?;", reviewId);
-        jdbcTemplate.update("delete from like where review_id = ?;", reviewId);
+        jdbcTemplate.update("delete from `like` where review_id = ?;", reviewId);
         jdbcTemplate.update("delete from review_tag where review_id = ?;", reviewId);
 
         return jdbcTemplate.update("delete from review where review_id = ?;", reviewId) > 0;
@@ -93,7 +94,7 @@ public class ReviewJdbcRepository implements ReviewRepository{
 
     //helper operation
     private void addLikes(Review review) {
-        final String sql = "select user_id, review_id, liked_on from like where review_id = ?;";
+        final String sql = "select user_id, review_id, liked_at from `like` where review_id = ?;";
 
         var likes = jdbcTemplate.query(sql, new LikeMapper(), review.getReviewId());
         review.setLikes(likes.size());
