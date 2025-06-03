@@ -7,7 +7,13 @@ public class Result <T>{
 
     private T payload;
     private final List<String> errorMessages = new ArrayList<>();
-    private ResultType resulttype = ResultType.SUCCESS;
+    private ResultType resultType = ResultType.SUCCESS;
+
+    public Result() {}
+    public Result(ResultType resultType) {
+        this.resultType = resultType;
+    }
+
 
     public T getPayload() {
         return payload;
@@ -23,12 +29,17 @@ public class Result <T>{
 
     public void addMessage(String message, ResultType type) {
         this.errorMessages.add(message);
-        this.resulttype = type;
+        this.resultType = type;
     }
 
-    public ResultType getResultType() {return this.resulttype;}
+    public void addMessage(String message) {
+        this.errorMessages.add(message);
+    }
+
+
+    public ResultType getResultType() {return this.resultType;}
 
     public boolean isSuccess(){
-        return resulttype == ResultType.SUCCESS;
+        return resultType == ResultType.SUCCESS;
     }
 }

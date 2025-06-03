@@ -73,6 +73,12 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!--    ObjectMapper LocalDateTime Compatibility    -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
+        </dependency>
+
         <!-- Development Tools -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

@@ -151,12 +151,12 @@ begin
 	insert into `review` (user_id, music_id, message, posted_on, rating) values
 		(1, 1, "Great song about yearning and how it can lead us to give up too much of ourselves in the pursuit of love.", "2025-06-01 14:22:36", 4),
 		(3, 1, "Solid song! Love it!", "2025-07-01 10:30:36", 3);
-        
+
         insert into audit_action (`name`) values
         ('CREATE'),
         ('EDIT'),
         ('DELETE');
-		
+
 	insert into `audit` (audit_action_id, user_id, review_id, message, audited_on) values
 		(1, 1, 1, "Great song about yearn-", "2025-06-01 14:27:22");
     
@@ -166,7 +166,7 @@ begin
 		(2, 2, "2025-06-02 01:01:01"),
 		(3, 2, "2025-06-02 01:01:01"),
 		(3, 1, "2025-06-01 15:47:12");
-    
+
  end //
  
  delimiter ;
@@ -180,4 +180,3 @@ select user_id, review_id, liked_at from `like` where review_id = 2;
 -- delete r from review r
 -- inner join music m on r.music_id = m.music_id
 -- where m.music_id = 1;
-
