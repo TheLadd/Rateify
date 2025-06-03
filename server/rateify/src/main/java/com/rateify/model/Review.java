@@ -2,7 +2,7 @@ package com.rateify.model;
 
 import com.rateify.domain.ErrorMessageUtil;
 
-import javax.validation.constraints.*;
+import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
