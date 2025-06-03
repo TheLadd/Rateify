@@ -1,9 +1,8 @@
 package com.rateify.model;
 
+import jakarta.validation.constraints.*;
 import com.rateify.domain.ErrorMessageUtil;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
 
 public class Tags {
     private int tagId;

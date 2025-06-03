@@ -1,8 +1,7 @@
 package com.rateify.model;
 
 import com.rateify.domain.ErrorMessageUtil;
-
-import javax.validation.constraints.*;
+import jakarta.validation.constraints.*;
 
 public class User {
 
@@ -37,6 +36,8 @@ public class User {
     private String phone;
 
     private boolean isAdmin;
+
+    public User(){ }
 
     public int getUserId() {
         return userId;
