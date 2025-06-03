@@ -9,9 +9,14 @@ import org.springframework.security.config.annotation.method.configuration.Enabl
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.core.userdetails.User;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -44,15 +49,15 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/authenticate").permitAll() // Allow unauthenticated access to /authenticate (login)
                         .requestMatchers("/refresh_token").authenticated() // Require authentication to refresh JWT tokens
-                        .requestMatchers(HttpMethod.GET, "/", "//*").permitAll() // Allow public GET requests to these paths
+                        .requestMatchers(HttpMethod.GET, "/test-endpoint", "//*").permitAll() // Allow public GET requests to these paths
                         .requestMatchers(HttpMethod.POST, "/").hasAnyRole("USER", "ADMIN") // POST requires USER or ADMIN role
                         .requestMatchers(HttpMethod.PUT, "//*").hasAnyRole("USER", "ADMIN") // PUT requires USER or ADMIN role
-                        .requestMatchers(HttpMethod.DELETE, "//*").hasRole("ADMIN") // DELETE requires ADMIN role only
+                        .requestMatchers(HttpMethod.DELETE, "/protected-endpoint").hasRole("ADMIN") // DELETE requires ADMIN role only
                         .anyRequest().authenticated() // Any other request requires authentication
                 )
 
                 // Add the JWT token filter before processing requests
-                .addFilter(jwtRequestFilter)
+                .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class)
 
                 // Configure session management to be stateless, since JWT is stateless authentication
                 .sessionManagement(session -> session
@@ -84,5 +89,16 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    // hard coded user object used for testing purposes without a database
+    @Bean
+    public UserDetailsService userDetailsService(PasswordEncoder encoder) {
+        UserDetails user = User.builder()
+                .username("your_test_username")
+                .password(encoder.encode("your_test_password"))
+                .roles("USER")
+                .build();
+        return new InMemoryUserDetailsManager(user);
     }
 }

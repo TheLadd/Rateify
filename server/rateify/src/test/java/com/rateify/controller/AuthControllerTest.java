@@ -32,6 +32,7 @@ import static org.mockito.Mockito.*;
 
 @WebMvcTest(AuthController.class)
 @AutoConfigureMockMvc(addFilters = false)
+@Import({JwtConverter.class})
 class AuthControllerTest {
 
     @Autowired

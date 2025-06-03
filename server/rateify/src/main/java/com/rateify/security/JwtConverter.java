@@ -51,8 +51,8 @@ public class JwtConverter {
      * @return User object with username and authorities, or null if invalid
      */
     public User getUserFromToken(String token) {
-        // If token is missing or doesn't start with "Bearer ", return null (not authenticated)
-        if (token == null || !token.startsWith("Bearer ")) return null;
+        // If token is missing, return null (not authenticated)
+        if (token == null) return null;
 
         try {
             // Parse the JWT, require issuer and verify signature with key
@@ -60,7 +60,7 @@ public class JwtConverter {
                     .requireIssuer(ISSUER)
                     .setSigningKey(key)
                     .build()
-                    .parseClaimsJws(token.substring(7)); // remove "Bearer "
+                    .parseClaimsJws(token); // remove "Bearer "
 
             // Extract username (subject) from token
             String username = jws.getBody().getSubject();

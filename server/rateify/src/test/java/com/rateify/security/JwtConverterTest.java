@@ -19,7 +19,7 @@ public class JwtConverterTest {
     }
 
     @Test
-    void getTokenFromUser_and_getUserFromToken_work_correctly() {
+    void shouldGetTokenFromUser_and_getUserFromToken() {
         // Create user with username and ROLE_USER authority
         User user = new User("testuser", "password",
                 List.of(new SimpleGrantedAuthority("ROLE_USER")));
