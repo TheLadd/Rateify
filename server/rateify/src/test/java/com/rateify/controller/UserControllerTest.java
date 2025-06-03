@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.rateify.data.UserRepository;
 import com.rateify.domain.Result;
+import com.rateify.domain.ResultType;
 import com.rateify.domain.UserService;
 import com.rateify.model.User;
 import org.junit.jupiter.api.Test;
@@ -20,9 +21,9 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -34,6 +35,8 @@ class UserControllerTest {
 
     @Autowired
     MockMvc mvc;
+
+    private final String userEndpoint = "/api/user";
 
     // TODO: put this in constructor?
     ObjectMapper mapper = new ObjectMapper();
@@ -50,7 +53,7 @@ class UserControllerTest {
 
         when(userService.findAll()).thenReturn(users);
 
-        mvc.perform(get("/api/user"))
+        mvc.perform(get(userEndpoint))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(content().json(expectedJson));
@@ -62,7 +65,7 @@ class UserControllerTest {
 
         when(userService.findById(1)).thenReturn(users.get(0));
 
-        mvc.perform(get("/api/user/1"))
+        mvc.perform(get(String.format("%s/1", userEndpoint)))
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_JSON))
                 .andExpect(content().json(expectedJson));
@@ -72,7 +75,7 @@ class UserControllerTest {
     void shouldNotFindUnknownById() throws Exception {
         when(userService.findById(99)).thenReturn(null);
 
-        mvc.perform(get("/api/user/1"))
+        mvc.perform(get(String.format("%s/99", userEndpoint)))
                 .andExpect(status().isNotFound());
     }
 
@@ -87,7 +90,7 @@ class UserControllerTest {
         when(userService.add(any())).thenReturn(mockResult);
 
         User userNoId = generateNewUser();
-        mvc.perform(post("/api/user")
+        mvc.perform(post(userEndpoint)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsString(userNoId)))
                 .andExpect(status().isCreated())
@@ -96,43 +99,89 @@ class UserControllerTest {
     }
 
     @Test
-    void shouldNotAddNull() {}
+    void badRequestAdd() throws Exception {
+        Result<User> mockResult = new Result<>(ResultType.INVALID);
+        mockResult.addMessage(getMockErrorMessage());
+        when(userService.add(any())).thenReturn(mockResult);
+
+        User newUser = generateNewUser();
+        mvc.perform(post(userEndpoint)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(newUser)))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string("[\"" + getMockErrorMessage() + "\"]"));
+    }
 
     @Test
-    void shouldNotAddLongSpotifyId() {}
+    void shouldUpdate() throws Exception {
+        Result<User> mockResult = new Result<>(ResultType.SUCCESS);
+        when(userService.update(any())).thenReturn(mockResult);
+
+
+        mvc.perform(put(String.format("%s/1", userEndpoint))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(getUserOne())))
+                .andExpect(status().isNoContent());
+    }
 
     @Test
-    void shouldNotAddLongUsername() {}
+    void conflictUpdate() throws Exception {
+        mvc.perform(put(String.format("%s/99", userEndpoint))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(getUserOne())))
+                .andExpect(status().isConflict());
+    }
 
     @Test
-    void shouldNotAddMissingUsername() {}
+    void badRequestUpdate() throws Exception {
+        Result<User> mockResult = new Result<>(ResultType.INVALID);
+        mockResult.addMessage(getMockErrorMessage());
+        when(userService.update(any())).thenReturn(mockResult);
+
+        mvc.perform(put(String.format("%s/1", userEndpoint))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString((getUserOne()))))
+                .andExpect(status().isBadRequest())
+                .andExpect(content().string("[\"" + getMockErrorMessage() + "\"]"));
+    }
 
     @Test
-    void shouldNotAddLongPassword() {}
+    void notFoundUpdate() throws Exception {
+        Result<User> mockResult = new Result<>(ResultType.NOT_FOUND);
+        when(userService.update(any())).thenReturn(mockResult);
+
+        User unknownUser = generateNewUser();
+        unknownUser.setUserId(99);
+        mvc.perform(put(String.format("%s/99", userEndpoint))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(mapper.writeValueAsString(unknownUser)))
+                .andExpect(status().isNotFound());
+    }
 
     @Test
-    void shouldNotAddMissingPassword() {}
+    void shouldDelete() throws Exception {
+        when(userService.deleteById(1)).thenReturn(true);
+        mvc.perform(delete(String.format("%s/1", userEndpoint)))
+                .andExpect(status().isNoContent());
+    }
 
     @Test
-    void shouldNotAddLongToken() {}
-
-    @Test
-    void shouldNotAddLongFirstName() {}
-
-    @Test
-    void shouldNotAddLongLastName() {}
-
-    @Test
-    void shouldNotAddMissingEmail() {}
-
-    @Test
-    void shouldNotAddInvalidEmail() {}
-
-    @Test
-    void shouldNotAddLongPhone() {}
+    void notFoundDelete() throws Exception {
+        when(userService.deleteById(1)).thenReturn(false);
+        mvc.perform(delete(String.format("%s/1", userEndpoint)))
+                .andExpect(status().isNotFound());
+    }
 
 
     private User generateNewUser() {
         return new User(0, "er1bs", "p4", "ellis@yahoo.com");
+    }
+
+    private User getUserOne() {
+        return new User(1, "owenribera", "p1", "owenribera@gmail.com");
+    }
+
+    private String getMockErrorMessage() {
+        return "mock failure";
     }
 }

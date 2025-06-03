@@ -41,11 +41,10 @@ public class UserController {
     @PostMapping
     public ResponseEntity<?> add(@RequestBody User user) {
         Result<User> result = userService.add(user);
-        if (!result.isSuccess()) {
-            if (result.getType() == ResultType.INVALID) {
-                return new ResponseEntity<>(HttpStatus.BAD_REQUEST);
-            }
+        if (result.getType() == ResultType.INVALID) {
+            return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
         }
+
         return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);
     }
 
@@ -56,11 +55,13 @@ public class UserController {
         }
 
         Result<User> result = userService.update(user);
-        if (!result.isSuccess()) {
-            if (result.getType() == ResultType.INVALID) {
-                return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
-            }
+        if (result.getType() == ResultType.INVALID) {
+            return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
         }
+        if (result.getType() == ResultType.NOT_FOUND) {
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);
     }
 

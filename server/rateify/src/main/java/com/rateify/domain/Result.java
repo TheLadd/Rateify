@@ -9,6 +9,12 @@ public class Result <T>{
     private final List<String> errorMessages = new ArrayList<>();
     private ResultType type = ResultType.SUCCESS;
 
+    // NOTE: Owen made this exclusively for testing the controller layer
+    public Result() {}
+    public Result(ResultType type) {
+        this.type = type;
+    }
+
     public ResultType getType() {return type;}
 
     public T getPayload() {
