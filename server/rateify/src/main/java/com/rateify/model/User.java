@@ -12,6 +12,15 @@ public class User {
     private String phone;
     private boolean isAdmin;
 
+    public User() {}
+
+    public User(int userId, String username, String passwordHash, String email) {
+        this.userId = userId;
+        this.username = username;
+        this.passwordHash = passwordHash;
+        this.email = email;
+    }
+
     public int getUserId() {
         return userId;
     }

@@ -13,11 +13,9 @@ import java.util.List;
 public class ReviewService {
 
     private final ReviewRepository reviewRepository;
-    private final LikeRepository likeRepository;
 
-    public ReviewService(ReviewRepository reviewRepository, LikeRepository likeRepository) {
+    public ReviewService(ReviewRepository reviewRepository) {
         this.reviewRepository = reviewRepository;
-        this.likeRepository = likeRepository;
     }
 
 

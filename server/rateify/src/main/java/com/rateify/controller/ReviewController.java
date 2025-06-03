@@ -1,7 +1,5 @@
 package com.rateify.controller;
 
-import com.rateify.data.LikeRepository;
-import com.rateify.data.ReviewRepository;
 import com.rateify.domain.Result;
 import com.rateify.domain.ResultType;
 import com.rateify.domain.ReviewService;
