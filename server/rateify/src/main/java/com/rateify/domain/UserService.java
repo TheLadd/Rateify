@@ -24,6 +24,10 @@ public class UserService {
         return userRepository.findById(userId);
     }
 
+    public User findByUserName(String username) {
+        return userRepository.findByUserName(username);
+    }
+
     public Result<User> add(User user) {
         Result<User> result = new Result<>();
 
