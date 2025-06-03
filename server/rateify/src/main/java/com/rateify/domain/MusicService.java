@@ -48,6 +48,7 @@ public class MusicService {
 
         //TODO validations api
         validator.validate(music, result);
+        if (!result.isSuccess()) return result;
 
         music = musicRepository.add(music);
         result.setPayload(music);
@@ -64,6 +65,7 @@ public class MusicService {
 
         //TODO: validations api
         validator.validate(music, result);
+        if (!result.isSuccess()) return result;
 
         if (!musicRepository.update(music)){
             result.addMessage(String.format("musicId: %d does not exist!",music.getMusicId()), ResultType.NOT_FOUND);

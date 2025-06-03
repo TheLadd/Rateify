@@ -104,7 +104,7 @@ public class UserJdbcRepository implements UserRepository {
     @Override
     public boolean deleteById(int userId) {
         jdbcTemplate.update("delete from audit where user_id = ?;", userId); // delete audit first
-        jdbcTemplate.update("delete from like where user_id = ?;", userId); // like
+        jdbcTemplate.update("delete from `like` where user_id = ?;", userId); // like
 
         jdbcTemplate.update("delete rg from review_tag rg " +
                 "inner join review r on r.review_id = rg.review_id " +

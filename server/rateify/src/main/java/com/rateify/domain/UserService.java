@@ -36,23 +36,22 @@ public class UserService {
             return result;
         }
 
-        //TODO: validations
+        // validations api to validate fields
         validator.validate(user, result);
-        if (!result.isSuccess()) return result;
-
-        //TODO: duplicate check?
-        User finalUser = user;
-        boolean exists = findAll().stream().anyMatch(u -> u.getUsername().equalsIgnoreCase(finalUser.getUsername()) &&
-                u.getEmail().equalsIgnoreCase(finalUser.getEmail()));
-        if (exists) {
-            result.addMessage("user already exists!", ResultType.INVALID);
+        if (!result.isSuccess()) {
             return result;
         }
+
+        //TODO: duplicate check?
+         duplicateCheck(user, result, "add");
+
+        if (!result.isSuccess()) return result;
 
         user = userRepository.add(user);
         result.setPayload(user);
         return result;
     }
+
 
     public Result<User> update(User user) {
         Result<User> result = new Result<>();
@@ -66,17 +65,36 @@ public class UserService {
         validator.validate(user, result);
         if (!result.isSuccess()) return result;
 
+        //TODO:duplicate usernames? emails?
+        duplicateCheck(user, result, "update");
 
         if (!userRepository.update(user)) {
-            result.addMessage("userId: %d does not exist!", ResultType.INVALID);
+            result.addMessage(String.format("userId: %d does not exist!", user.getUserId()), ResultType.INVALID);
             return result;
         }
 
-        result.setPayload(user);
         return result;
     }
 
     public boolean deleteById(int userId) {
         return userRepository.deleteById(userId);
+    }
+
+
+    //helper method
+    private void duplicateCheck(User user, Result<User> result, String operation) {
+        boolean usernameExists = findAll().stream().anyMatch(u -> u.getUsername().equalsIgnoreCase(user.getUsername()));
+
+        boolean emailExists = findAll().stream().anyMatch(u -> u.getEmail().equalsIgnoreCase(user.getEmail()));
+
+        boolean userExists = usernameExists && emailExists;
+
+        if (operation.equalsIgnoreCase("add") && userExists) {
+            result.addMessage("a user account already exists!", ResultType.INVALID);
+        }
+
+        if (operation.equalsIgnoreCase("update") && usernameExists){
+            result.addMessage("username is taken");
+        }
     }
 }

@@ -28,7 +28,7 @@ public class ReviewService {
     }
 
     public Review findById(int reviewId) {
-        return findAll().stream().filter(review -> review.getReviewId() == reviewId).findFirst().orElse(null);
+        return reviewRepository.findById(reviewId);
     }
 
     public Result<Review> add(Review review) {
@@ -39,12 +39,15 @@ public class ReviewService {
             return result;
         }
 
-        //TODO: add validation block
-
+        //validations api
         validator.validate(review, result);
         if (!result.isSuccess()) return result;
 
         //TODO: duplication check?
+        validate(review, result);
+        if (!result.isSuccess()) {
+            return result;
+        }
 
         review = reviewRepository.add(review);
         result.setPayload(review);
@@ -60,37 +63,32 @@ public class ReviewService {
             return result;
         }
 
-        //TODO: validations block
+        //validations api
         validator.validate(review, result);
         if (!result.isSuccess()) return result;
 
 
         if(!reviewRepository.update(review)) {
-            result.addMessage(String.format("reviewId: % does not exist!", review.getReviewId()), ResultType.NOT_FOUND);
+            result.addMessage(String.format("reviewId: %d does not exist!", review.getReviewId()), ResultType.NOT_FOUND);
             return result;
         }
 
-        result.setPayload(review);
         return result;
     }
 
-    public boolean delete(int reviewId) {
+    public boolean deleteById(int reviewId) {
         return reviewRepository.deleteById(reviewId);
     }
 
 
-//    helper method validate
-//    public static Result<Review> validate(Review review, Result<Review> result) {
-//        ValidatorFactory factory = Validation.buildDefaultValidatorFactory();
-//        Validator validator = factory.getValidator();
-//
-//        Set<ConstraintViolation<Review>> violations = validator.validate(review);
-//
-//        if (!violations.isEmpty()) {
-//            for (ConstraintViolation<Review> violation : violations) {
-//                result.addMessage(violation.getMessage(), ResultType.INVALID);
-//            }
-//        }
-//        return result;
-//    }
+
+    //helper method
+    private void validate(Review review, Result<Review> result) {
+        boolean exists = findAll().stream().anyMatch(r -> r.getUserId() == review.getUserId()
+        && r.getMusicId() == review.getMusicId());
+
+        if (exists) {
+            result.addMessage("already reviewed this song");
+        }
+    }
 }

@@ -59,7 +59,7 @@ class UserJdbcRepositoryTest {
 
         user = repository.add(user);
         assertEquals(5, user.getUserId());
-
+        assertNull(user.getPhone());
     }
 
     @Test
@@ -67,11 +67,24 @@ class UserJdbcRepositoryTest {
         User user = repository.findByUserName("abdul");
 
         user.setEmail("test@mail.com");
+        user.setPhone("0000-0000-000");
         assertTrue(repository.update(user));
 
+        assertEquals("test@mail.com", user.getEmail());
     }
 
     @Test
     void deleteById() {
+        User user = new User();
+        user.setAdmin(false);
+        user.setEmail("user2test.com");
+        user.setPasswordHash("userPassword");
+        user.setUsername("test2");
+        user.setFirstName("test_firstname");
+
+        user = repository.add(user);
+        System.out.println(user);
+        assertTrue(repository.deleteById(user.getUserId()));
+        assertFalse(repository.deleteById(user.getUserId()));
     }
 }

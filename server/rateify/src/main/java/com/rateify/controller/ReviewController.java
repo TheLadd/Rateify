@@ -63,7 +63,7 @@ public class ReviewController {
 
     @DeleteMapping("/{reviewId}")
     public ResponseEntity<?> delete(@PathVariable int reviewId) {
-        if (!reviewService.delete(reviewId)) {
+        if (!reviewService.deleteById(reviewId)) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
         return new ResponseEntity<>(HttpStatus.NO_CONTENT);

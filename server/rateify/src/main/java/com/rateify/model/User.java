@@ -125,4 +125,58 @@ public class User {
     public void setAdmin(boolean admin) {
         isAdmin = admin;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof User user)) return false;
+
+        if (getUserId() != user.getUserId()) return false;
+        if (isAdmin() != user.isAdmin()) return false;
+        if (getSpotifyUserId() != null ? !getSpotifyUserId().equals(user.getSpotifyUserId()) : user.getSpotifyUserId() != null)
+            return false;
+        if (getUsername() != null ? !getUsername().equals(user.getUsername()) : user.getUsername() != null)
+            return false;
+        if (getPasswordHash() != null ? !getPasswordHash().equals(user.getPasswordHash()) : user.getPasswordHash() != null)
+            return false;
+        if (getSpotifyRefreshToken() != null ? !getSpotifyRefreshToken().equals(user.getSpotifyRefreshToken()) : user.getSpotifyRefreshToken() != null)
+            return false;
+        if (getFirstName() != null ? !getFirstName().equals(user.getFirstName()) : user.getFirstName() != null)
+            return false;
+        if (getLastName() != null ? !getLastName().equals(user.getLastName()) : user.getLastName() != null)
+            return false;
+        if (getEmail() != null ? !getEmail().equals(user.getEmail()) : user.getEmail() != null) return false;
+        return getPhone() != null ? getPhone().equals(user.getPhone()) : user.getPhone() == null;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = getUserId();
+        result = 31 * result + (getSpotifyUserId() != null ? getSpotifyUserId().hashCode() : 0);
+        result = 31 * result + (getUsername() != null ? getUsername().hashCode() : 0);
+        result = 31 * result + (getPasswordHash() != null ? getPasswordHash().hashCode() : 0);
+        result = 31 * result + (getSpotifyRefreshToken() != null ? getSpotifyRefreshToken().hashCode() : 0);
+        result = 31 * result + (getFirstName() != null ? getFirstName().hashCode() : 0);
+        result = 31 * result + (getLastName() != null ? getLastName().hashCode() : 0);
+        result = 31 * result + (getEmail() != null ? getEmail().hashCode() : 0);
+        result = 31 * result + (getPhone() != null ? getPhone().hashCode() : 0);
+        result = 31 * result + (isAdmin() ? 1 : 0);
+        return result;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "userId=" + userId +
+                ", spotifyUserId='" + spotifyUserId + '\'' +
+                ", username='" + username + '\'' +
+                ", passwordHash='" + passwordHash + '\'' +
+                ", spotifyRefreshToken='" + spotifyRefreshToken + '\'' +
+                ", firstName='" + firstName + '\'' +
+                ", lastName='" + lastName + '\'' +
+                ", email='" + email + '\'' +
+                ", phone='" + phone + '\'' +
+                ", isAdmin=" + isAdmin +
+                '}';
+    }
 }
