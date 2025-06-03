@@ -1,12 +1,14 @@
 package com.rateify.model;
 
 import jakarta.validation.constraints.*;
+import com.rateify.domain.ErrorMessageUtil;
+
 
 public class Tags {
     private int tagId;
 
     @NotBlank
-    @Size(max = 20, message = "Name must be less than 20 characters.")
+    @Size(max = 20, message = ErrorMessageUtil.tagNameTooLong)
     private String name;
 
     public int getTagId() {

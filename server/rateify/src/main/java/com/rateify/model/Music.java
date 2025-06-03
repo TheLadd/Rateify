@@ -1,29 +1,30 @@
 package com.rateify.model;
 
 import jakarta.validation.constraints.*;
+import com.rateify.domain.ErrorMessageUtil;
 import java.time.LocalDate;
 
 public class Music {
 
     private int musicId;
 
-    @Size(max = 255, message = "Title must be less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.titleTooLong)
     private String title;
 
-    @NotBlank(message = "Artist is required.")
-    @Size(max = 255, message = "Artist must be less than 255 characters.")
+    @NotBlank(message = ErrorMessageUtil.artistRequired)
+    @Size(max = 255, message = ErrorMessageUtil.artistTooLong)
     private String artist;
 
-    @Size(max = 255, message = "Album must be less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.albumTooLong)
     private String album;
 
-    @Size(max = 255, message = "Genre must be less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.genreTooLong)
     private String genre;
 
-    @NotNull(message = "Release Date is required.")
+    @NotNull(message = ErrorMessageUtil.releaseDateRequired)
     private LocalDate releaseDate;
 
-    @Size(max = 255, message = "Spotify URI must be less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.spotifyUriTooLong)
     private String spotifyUri;
 
     public int getMusicId() {

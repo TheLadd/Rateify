@@ -1,37 +1,38 @@
 package com.rateify.model;
 
+import com.rateify.domain.ErrorMessageUtil;
 import jakarta.validation.constraints.*;
 
 public class User {
 
     private int userId;
 
-    @Size(max = 255, message = "Spotify User ID must be less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.spotifyUserIdTooLong)
     private String spotifyUserId;
 
-    @NotBlank(message = "Username is required.")
-    @Size(max = 255, message = "Username must be less than 255 characters.")
+    @NotBlank(message = ErrorMessageUtil.usernameRequired)
+    @Size(max = 255, message = ErrorMessageUtil.usernameTooLong)
     private String username;
 
-    @NotBlank(message = "Password is required.")
-    @Size(max = 2048, message = "Password hash must be less than 2048 characters.")
+    @NotBlank(message = ErrorMessageUtil.passwordRequired)
+    @Size(max = 2048, message = ErrorMessageUtil.passwordTooLong)
     private String passwordHash;
 
-    @Size(max = 255, message = "Token must be less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.tokenTooLong)
     private String spotifyRefreshToken;
 
-    @Size(max = 255, message = "First name must be less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.firstNameTooLong)
     private String firstName;
 
-    @Size(max = 255, message = "Last name must be less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.lastNameTooLong)
     private String lastName;
 
-    @NotBlank(message = "Email is required.")
-    @Email(message = "Must be a proper email.")
-    @Size(max = 255, message = "Email must be less than 255 characters.")
+    @NotBlank(message = ErrorMessageUtil.emailIsRequired)
+    @Email(message = ErrorMessageUtil.invalidEmail)
+    @Size(max = 255, message = ErrorMessageUtil.emailTooLong)
     private String email;
 
-    @Size(max = 20, message = "Phone number must be less than 20 characters.")
+    @Size(max = 20, message = ErrorMessageUtil.phoneTooLong)
     private String phone;
 
     private boolean isAdmin;

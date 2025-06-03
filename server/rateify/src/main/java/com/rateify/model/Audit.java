@@ -1,5 +1,7 @@
 package com.rateify.model;
 
+import com.rateify.domain.ErrorMessageUtil;
+
 import java.time.LocalDateTime;
 import jakarta.validation.constraints.*;
 
@@ -7,22 +9,19 @@ public class Audit {
 
     private int auditId;
 
-    @Positive(message = "Audit Action ID must be positive.")
-    @Min(value = 1)
+    @Positive(message = ErrorMessageUtil.auditIdShouldBePositive)
     private int auditActionId;
 
-    @Positive(message = "User ID must be positive.")
-    @Min(value = 1)
+    @Positive(message = ErrorMessageUtil.userIdShouldBePositive)
     private int userId;
 
-    @Positive(message = "Review ID must be positive.")
-    @Min(value = 1)
+    @Positive(message = ErrorMessageUtil.reviewIdShouldBePositive)
     private int reviewId;
 
-    @Size(max = 255, message = "Message must be less than 255 characters.")
+    @Size(max = 255, message = ErrorMessageUtil.messageTooLong)
     private String message;
 
-    @NotNull(message = "AuditedOn timestamp is required.")
+    @NotNull(message = ErrorMessageUtil.auditedOnRequired)
     private LocalDateTime auditedOn;
 
     public int getAuditId() {
