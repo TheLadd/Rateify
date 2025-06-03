@@ -2,7 +2,7 @@ package com.rateify.model;
 
 import com.rateify.domain.ErrorMessageUtil;
 
-import javax.validation.constraints.*;
+import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -22,14 +22,12 @@ public class Review {
     @Min(value = 1, message = ErrorMessageUtil.invalidRating)
     @Max(value = 5, message = ErrorMessageUtil.invalidRating)
     private int rating; // 1-5
-    private LocalDateTime createdAt;
-    private List<Tag> tags;
     private int likes;//TODO: attach likes to review?
 
     @NotNull(message = ErrorMessageUtil.postedOnRequired)
     private LocalDateTime postedOn;
 
-    private List<Tags> tags; // populated from our bridge table
+    private List<Tag> tags; // populated from our bridge table
 
     public int getReviewId() {
         return reviewId;
@@ -79,11 +77,11 @@ public class Review {
         this.postedOn = postedOn;
     }
 
-    public List<Tags> getTags() {
+    public List<Tag> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tags> tags) {
+    public void setTags(List<Tag> tags) {
         this.tags = tags;
     }
 

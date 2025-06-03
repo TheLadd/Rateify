@@ -6,8 +6,11 @@ import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.temporal.ChronoUnit;
+import java.util.Date;
 
 public class AuditMapper implements RowMapper<Audit> {
     @Override
@@ -18,7 +21,7 @@ public class AuditMapper implements RowMapper<Audit> {
         audit.setUserId(rs.getInt("user_id"));
         audit.setMessage(rs.getString("message"));
         audit.setAction(AuditAction.findById(rs.getInt("audit_action_id")));
-        audit.setUpdatedAt(LocalDateTime.parse(rs.getDate("audited_on").toString(), DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+        audit.setAuditedOn(rs.getTimestamp("audited_on").toLocalDateTime());
 
         return audit;
     }

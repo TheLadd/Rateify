@@ -9,6 +9,7 @@ public interface UserRepository {
     List<User> findAll();
 
     User findById(int userId);
+    User findByUserName(String username);
 
     User add(User user);
 

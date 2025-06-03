@@ -26,7 +26,7 @@ public class AuditService {
         Result<Audit> result = new Result<>();
 
         if (audit.getAuditId() != 0){
-            result.addMessage("auditId cannot be set for add operation");
+            result.addMessage("auditId cannot be set for add operation", ResultType.INVALID);
             return result;
         }
 
@@ -41,12 +41,12 @@ public class AuditService {
         Result<Audit> result = new Result<>();
 
         if (audit.getAuditId() <= 0) {
-            result.addMessage("auditId must be set for update operation");
+            result.addMessage("auditId must be set for update operation", ResultType.INVALID);
             return result;
         }
 
         if (auditRepository.update(audit)) {
-            result.addMessage(String.format("auditId: %d does not exist", audit.getAuditId()));
+            result.addMessage(String.format("auditId: %d does not exist", audit.getAuditId()), ResultType.NOT_FOUND);
             return result;
         }
 

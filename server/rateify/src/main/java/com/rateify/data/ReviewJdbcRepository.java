@@ -57,7 +57,7 @@ public class ReviewJdbcRepository implements ReviewRepository{
             ps.setInt(2, review.getMusicId());
             ps.setInt(3, review.getRating());
             ps.setString(4, review.getMessage());
-            ps.setDate(5, Date.valueOf(review.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))));
+            ps.setDate(5, Date.valueOf(review.getPostedOn().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))));
             return ps;
         }, keyHolder);
 
@@ -78,7 +78,7 @@ public class ReviewJdbcRepository implements ReviewRepository{
         return jdbcTemplate.update(sql,
                 review.getRating(),
                 review.getMessage(),
-                review.getCreatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))) > 0;
+                review.getPostedOn().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))) > 0;
     }
 
     @Override

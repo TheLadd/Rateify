@@ -18,7 +18,7 @@ public class ReviewMapper implements RowMapper<Review> {
         review.setMessage(rs.getString("message"));
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        review.setCreatedAt(LocalDateTime.parse(rs.getDate("posted_on").toString(), formatter));
+        review.setPostedOn(LocalDateTime.parse(rs.getDate("posted_on").toString(), formatter));
         return review;
     }
 }

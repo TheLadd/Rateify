@@ -1,6 +1,5 @@
 package com.rateify.domain;
 
-import com.rateify.data.MusicJdbcRepository;
 import com.rateify.data.MusicRepository;
 import com.rateify.model.Music;
 import org.springframework.stereotype.Service;
@@ -13,6 +12,7 @@ import java.util.stream.Collectors;
 public class MusicService {
 
     private final MusicRepository musicRepository;
+    private final ValidationService<Music> validator = new ValidationService<>();
 
     public MusicService(MusicRepository musicRepository) {
         this.musicRepository = musicRepository;
@@ -42,11 +42,12 @@ public class MusicService {
     public Result<Music> add(Music music) {
         Result<Music> result = new Result<>();
         if (music.getMusicId() !=0){
-            result.addMessage("musicId id cannot be set fr add operation");
+            result.addMessage("musicId id cannot be set for add operation", ResultType.INVALID);
             return result;
         }
 
         //TODO validations api
+        validator.validate(music, result);
 
         music = musicRepository.add(music);
         result.setPayload(music);
@@ -57,14 +58,15 @@ public class MusicService {
         Result<Music> result = new Result<>();
 
         if (music.getMusicId() <= 0){
-            result.addMessage("musicId must be set for update operation");
+            result.addMessage("musicId must be set for update operation", ResultType.INVALID);
             return result;
         }
 
         //TODO: validations api
+        validator.validate(music, result);
 
         if (!musicRepository.update(music)){
-            result.addMessage(String.format("musicId: %d does not exist!",music.getMusicId()));
+            result.addMessage(String.format("musicId: %d does not exist!",music.getMusicId()), ResultType.NOT_FOUND);
             return result;
         }
 

@@ -2,17 +2,21 @@ package com.rateify.data;
 
 import com.rateify.data.mappers.AuditMapper;
 import com.rateify.model.Audit;
+import jdk.jfr.Registered;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
+import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
+import java.sql.Timestamp;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+@Repository
 public class AuditJdbcRepository implements AuditRepository{
 
     private final JdbcTemplate jdbcTemplate;
@@ -48,7 +52,7 @@ public class AuditJdbcRepository implements AuditRepository{
             ps.setInt(2, audit.getUserId());
             ps.setInt(3, audit.getReviewId());
             ps.setString(4, audit.getMessage());
-            ps.setDate(5, Date.valueOf(audit.getUpdatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))));
+            ps.setTimestamp(5, Timestamp.valueOf(audit.getAuditedOn()));
             return ps;
         }, keyHolder);
 
@@ -68,8 +72,8 @@ public class AuditJdbcRepository implements AuditRepository{
 
         return jdbcTemplate.update(sql,
                 audit.getMessage(),
-                audit.getAction().getId(),
-                audit.getUpdatedAt().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))) > 0;
+                audit.getAction(),
+                audit.getAuditedOn().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))) > 0;
     }
 
     @Override

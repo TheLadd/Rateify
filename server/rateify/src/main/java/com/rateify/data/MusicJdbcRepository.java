@@ -5,6 +5,7 @@ import com.rateify.model.Music;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
+import org.springframework.stereotype.Repository;
 
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -12,6 +13,7 @@ import java.sql.Statement;
 import java.time.LocalDate;
 import java.util.List;
 
+@Repository
 public class MusicJdbcRepository implements MusicRepository{
 
     private final JdbcTemplate jdbcTemplate;
