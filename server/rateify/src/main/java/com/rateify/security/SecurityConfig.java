@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -25,11 +26,13 @@ public class SecurityConfig {
 
     private final JwtConverter converter;
     private final JwtRequestFilter jwtRequestFilter;
+    private final UserDetailService userDetailService;
 
     // Constructor injection of JwtConverter and JwtRequestFilter
-    public SecurityConfig(JwtConverter converter, JwtRequestFilter jwtRequestFilter) {
+    public SecurityConfig(JwtConverter converter, JwtRequestFilter jwtRequestFilter, UserDetailService userDetailService) {
         this.converter = converter;
         this.jwtRequestFilter = jwtRequestFilter;
+        this.userDetailService = userDetailService;
     }
 
     /**
@@ -62,7 +65,8 @@ public class SecurityConfig {
                 // Configure session management to be stateless, since JWT is stateless authentication
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-                );
+                )
+                .authenticationProvider(authenticationProvider());
 
         // Build and return the configured SecurityFilterChain
         return http.build();
@@ -80,6 +84,14 @@ public class SecurityConfig {
         return authenticationConfiguration.getAuthenticationManager();
     }
 
+    @Bean
+    public DaoAuthenticationProvider authenticationProvider() {
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider();
+        provider.setUserDetailsService(userDetailService);
+        provider.setPasswordEncoder(passwordEncoder());
+        return provider;
+    }
+
     /**
      * PasswordEncoder bean that uses BCrypt hashing algorithm.
      * This encoder is used to hash user passwords securely.
@@ -92,13 +104,20 @@ public class SecurityConfig {
     }
 
     // hard coded user object used for testing purposes without a database
-    @Bean
-    public UserDetailsService userDetailsService(PasswordEncoder encoder) {
-        UserDetails user = User.builder()
-                .username("your_test_username")
-                .password(encoder.encode("your_test_password"))
-                .roles("USER")
-                .build();
-        return new InMemoryUserDetailsManager(user);
-    }
+//    @Bean
+//    public UserDetailsService userDetailsService(PasswordEncoder encoder) {
+//        UserDetails user = User.builder()
+//                .username("your_test_username")
+//                .password(encoder.encode("your_test_password"))
+//                .roles("USER")
+//                .build();
+//
+//        UserDetails admin = User.builder()
+//                .username("admin_user")
+//                .password(encoder.encode("admin_password"))
+//                .roles("ADMIN")
+//                .build();
+//
+//        return new InMemoryUserDetailsManager(user, admin);
+//    }
 }

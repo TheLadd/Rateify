@@ -1,6 +1,7 @@
 package com.rateify.controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -28,6 +29,13 @@ public class TestController {
     @DeleteMapping("/protected-endpoint")
     public ResponseEntity<String> testDelete() {
         return ResponseEntity.ok("DELETE to /protected-endpoint success! You have ADMIN role.");
+    }
+
+    // GET endpoint, requires ADMIN role
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/admin/data")
+    public ResponseEntity<?> getAdminData() {
+        return ResponseEntity.ok("This is admin-only data.");
     }
 
     // Any other authenticated GET endpoint to test .anyRequest().authenticated()

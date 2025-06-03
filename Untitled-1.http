@@ -1,3 +1,15 @@
+### Admin Login
+POST http://localhost:8080/authenticate
+Content-Type: application/json
+
+{
+  "username": "admin_user",
+  "password": "admin_password"
+}
+
+
+### USER login
+
 POST http://localhost:8080/authenticate
 Content-Type: application/json
 
@@ -5,3 +17,46 @@ Content-Type: application/json
   "username": "your_test_username",
   "password": "your_test_password"
 }
+
+###
+
+
+
+###
+
+# 1. Public GET — no token needed
+GET http://localhost:8080/test-endpoint
+
+###
+
+# 2. POST to / — requires USER or ADMIN role
+POST http://localhost:8080/
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyYXRlaWZ5Iiwic3ViIjoieW91cl90ZXN0X3VzZXJuYW1lIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NDg5MjA0MzN9.8sWIYAeSva1PjJ6h-_irG0OKhBu4pcacYDuDf81_wFo
+Content-Type: application/json
+
+{
+  "dummy": "data"
+}
+
+###
+
+# 3. PUT to /any-put — requires USER or ADMIN role
+PUT http://localhost:8080/any-put
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyYXRlaWZ5Iiwic3ViIjoieW91cl90ZXN0X3VzZXJuYW1lIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NDg5MjA0MzN9.8sWIYAeSva1PjJ6h-_irG0OKhBu4pcacYDuDf81_wFo
+
+{
+  "dummy": "data"
+}
+
+###
+
+# 4. DELETE to /protected-endpoint — requires ADMIN role
+DELETE http://localhost:8080/protected-endpoint
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyYXRlaWZ5Iiwic3ViIjoieW91cl90ZXN0X3VzZXJuYW1lIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NDg5MjA0MzN9.8sWIYAeSva1PjJ6h-_irG0OKhBu4pcacYDuDf81_wFo
+
+###
+
+# 5. GET to /any-auth — requires any authenticated user
+GET http://localhost:8080/any-auth
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyYXRlaWZ5Iiwic3ViIjoieW91cl90ZXN0X3VzZXJuYW1lIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NDg5MjA0MzN9.8sWIYAeSva1PjJ6h-_irG0OKhBu4pcacYDuDf81_wFo
