@@ -1,17 +1,35 @@
 package com.rateify.model;
 
+import com.rateify.domain.ErrorMessageUtil;
+
+import javax.validation.constraints.*;
 import java.time.LocalDateTime;
 import java.util.List;
 
 public class Review {
+
     private int reviewId;
+
+    @Positive(message = ErrorMessageUtil.userIdShouldBePositive)
     private int userId;
+
+    @Positive(message = ErrorMessageUtil.musicIdShouldBePositive)
     private int musicId;
+
+    @Size(max = 255, message = ErrorMessageUtil.messageTooLong)
     private String message;
+
+    @Min(value = 1, message = ErrorMessageUtil.invalidRating)
+    @Max(value = 5, message = ErrorMessageUtil.invalidRating)
     private int rating; // 1-5
     private LocalDateTime createdAt;
     private List<Tag> tags;
     private int likes;//TODO: attach likes to review?
+
+    @NotNull(message = ErrorMessageUtil.postedOnRequired)
+    private LocalDateTime postedOn;
+
+    private List<Tags> tags; // populated from our bridge table
 
     public int getReviewId() {
         return reviewId;
@@ -53,19 +71,19 @@ public class Review {
         this.rating = rating;
     }
 
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
+    public LocalDateTime getPostedOn() {
+        return postedOn;
     }
 
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt = createdAt;
+    public void setPostedOn(LocalDateTime postedOn) {
+        this.postedOn = postedOn;
     }
 
-    public List<Tag> getTags() {
+    public List<Tags> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tag> tags) {
+    public void setTags(List<Tags> tags) {
         this.tags = tags;
     }
 
