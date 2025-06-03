@@ -1,6 +1,6 @@
 package com.rateify.model;
 
-import javax.validation.constraints.*;
+import jakarta.validation.constraints.*;
 
 public class User {
 
