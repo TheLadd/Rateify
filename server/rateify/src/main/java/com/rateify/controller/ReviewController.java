@@ -37,7 +37,7 @@ public class ReviewController {
     @PostMapping
     public ResponseEntity<?> add(@RequestBody Review review) {
         Result<Review> result = reviewService.add(review);
-        if (result.getType() == ResultType.INVALID) {
+        if (result.getResultType() == ResultType.INVALID) {
             return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
         }
 
@@ -51,10 +51,10 @@ public class ReviewController {
         }
 
         Result<Review> result = reviewService.update(review);
-        if (result.getType() == ResultType.INVALID) {
+        if (result.getResultType() == ResultType.INVALID) {
             return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
         }
-        if (result.getType() == ResultType.NOT_FOUND) {
+        if (result.getResultType() == ResultType.NOT_FOUND) {
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
 

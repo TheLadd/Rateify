@@ -14,7 +14,7 @@ import java.util.List;
 @Repository
 public class UserJdbcRepository implements UserRepository {
 
-    private JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate jdbcTemplate;
 
     public UserJdbcRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
@@ -33,10 +33,18 @@ public class UserJdbcRepository implements UserRepository {
                 "last_name, email, phone, isAdmin " +
                 "from user where user_id = ?;";
 
-        User user = jdbcTemplate.query(sql, new UserMapper(), userId).stream()
+        return jdbcTemplate.query(sql, new UserMapper(), userId).stream()
                 .findFirst().orElse(null);
+    }
 
-        return null;
+    @Override
+    public User findByUserName(String username) {
+        final String sql = "select user_id, spotify_id, username, password_hash, spotify_refresh_token, first_name," +
+                "last_name, email, phone, isAdmin " +
+                "from user where username = ?;";
+
+        return jdbcTemplate.query(sql, new UserMapper(), username).stream()
+                .findFirst().orElse(null);
     }
 
     @Override

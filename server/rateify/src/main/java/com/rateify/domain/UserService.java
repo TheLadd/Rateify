@@ -10,6 +10,7 @@ import java.util.List;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final ValidationService<User> validator = new ValidationService<>();
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
@@ -23,15 +24,30 @@ public class UserService {
         return userRepository.findById(userId);
     }
 
+    public User findByUserName(String username) {
+        return userRepository.findByUserName(username);
+    }
+
     public Result<User> add(User user) {
         Result<User> result = new Result<>();
 
         if (user.getUserId() > 0){
-            result.addMessage("userId cannot be set for add operation");
+            result.addMessage("userId cannot be set for add operation", ResultType.INVALID);
             return result;
         }
 
         //TODO: validations
+        validator.validate(user, result);
+        if (!result.isSuccess()) return result;
+
+        //TODO: duplicate check?
+        User finalUser = user;
+        boolean exists = findAll().stream().anyMatch(u -> u.getUsername().equalsIgnoreCase(finalUser.getUsername()) &&
+                u.getEmail().equalsIgnoreCase(finalUser.getEmail()));
+        if (exists) {
+            result.addMessage("user already exists!", ResultType.INVALID);
+            return result;
+        }
 
         user = userRepository.add(user);
         result.setPayload(user);
@@ -42,16 +58,21 @@ public class UserService {
         Result<User> result = new Result<>();
 
         if (user.getUserId() <= 0){
-            result.addMessage("userId must be set for update operation");
+            result.addMessage("userId must be set for update operation", ResultType.INVALID);
             return result;
         }
+
+        //validate fields
+        validator.validate(user, result);
+        if (!result.isSuccess()) return result;
+
 
         if (!userRepository.update(user)) {
-            result.addMessage("update failed");
+            result.addMessage("userId: %d does not exist!", ResultType.INVALID);
             return result;
         }
 
-        //TODO:set payload?
+        result.setPayload(user);
         return result;
     }
 

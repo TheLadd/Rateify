@@ -7,15 +7,13 @@ public class Result <T>{
 
     private T payload;
     private final List<String> errorMessages = new ArrayList<>();
-    private ResultType type = ResultType.SUCCESS;
+    private ResultType resultType = ResultType.SUCCESS;
 
-    // NOTE: Owen made this exclusively for testing the controller layer
     public Result() {}
-    public Result(ResultType type) {
-        this.type = type;
+    public Result(ResultType resultType) {
+        this.resultType = resultType;
     }
 
-    public ResultType getType() {return type;}
 
     public T getPayload() {
         return payload;
@@ -29,11 +27,19 @@ public class Result <T>{
         return errorMessages;
     }
 
+    public void addMessage(String message, ResultType type) {
+        this.errorMessages.add(message);
+        this.resultType = type;
+    }
+
     public void addMessage(String message) {
         this.errorMessages.add(message);
     }
 
+
+    public ResultType getResultType() {return this.resultType;}
+
     public boolean isSuccess(){
-        return errorMessages.size() == 0;
+        return resultType == ResultType.SUCCESS;
     }
 }

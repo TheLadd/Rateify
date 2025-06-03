@@ -10,7 +10,7 @@ public class Audit {
     private int auditId;
 
     @Positive(message = ErrorMessageUtil.auditIdShouldBePositive)
-    private int auditActionId;
+    private AuditAction auditAction;
 
     @Positive(message = ErrorMessageUtil.userIdShouldBePositive)
     private int userId;
@@ -32,12 +32,12 @@ public class Audit {
         this.auditId = auditId;
     }
 
-    public int getAction() {
-        return auditActionId;
+    public AuditAction getAction() {
+        return auditAction;
     }
 
-    public void setAction(int auditActionId) {
-        this.auditActionId = auditActionId;
+    public void setAction(AuditAction auditAction) {
+        this.auditAction = auditAction;
     }
 
     public int getUserId() {
@@ -70,5 +70,41 @@ public class Audit {
 
     public void setAuditedOn(LocalDateTime auditedOn) {
         this.auditedOn = auditedOn;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Audit audit)) return false;
+
+        if (getAuditId() != audit.getAuditId()) return false;
+        if (getAction() != audit.getAction()) return false;
+        if (getUserId() != audit.getUserId()) return false;
+        if (getReviewId() != audit.getReviewId()) return false;
+        if (!getMessage().equals(audit.getMessage())) return false;
+        return getAuditedOn().equals(audit.getAuditedOn());
+    }
+
+    @Override
+    public int hashCode() {
+        int result = getAuditId();
+        result = 31 * result + auditAction.getId();
+        result = 31 * result + getUserId();
+        result = 31 * result + getReviewId();
+        result = 31 * result + getMessage().hashCode();
+        result = 31 * result + getAuditedOn().hashCode();
+        return result;
+    }
+
+    @Override
+    public String toString() {
+        return "Audit{" +
+                "auditId=" + auditId +
+                ", auditAction=" + auditAction +
+                ", userId=" + userId +
+                ", reviewId=" + reviewId +
+                ", message='" + message + '\'' +
+                ", auditedOn=" + auditedOn +
+                '}';
     }
 }

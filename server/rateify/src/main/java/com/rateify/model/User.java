@@ -1,7 +1,6 @@
 package com.rateify.model;
 
 import com.rateify.domain.ErrorMessageUtil;
-
 import jakarta.validation.constraints.*;
 
 public class User {

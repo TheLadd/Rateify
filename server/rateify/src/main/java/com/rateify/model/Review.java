@@ -23,6 +23,8 @@ public class Review {
     @Max(value = 5, message = ErrorMessageUtil.invalidRating)
     private int rating; // 1-5
 
+    private int likes;//TODO: attach likes to review?
+
     @NotNull(message = ErrorMessageUtil.postedOnRequired)
     private LocalDateTime postedOn;
 
@@ -93,5 +95,13 @@ public class Review {
 
     public void setTags(List<Tag> tags) {
         this.tags = tags;
+    }
+
+    public int getLikes() {
+        return likes;
+    }
+
+    public void setLikes(int likes) {
+        this.likes = likes;
     }
 }
