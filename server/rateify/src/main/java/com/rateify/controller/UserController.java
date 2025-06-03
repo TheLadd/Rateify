@@ -1,12 +1,9 @@
 package com.rateify.controller;
 
-import com.rateify.data.LikeRepository;
-import com.rateify.data.UserRepository;
 import com.rateify.domain.Result;
 import com.rateify.domain.ResultType;
 import com.rateify.domain.UserService;
 import com.rateify.model.User;
-import org.apache.coyote.Response;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
