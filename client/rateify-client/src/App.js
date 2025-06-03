@@ -1,7 +1,15 @@
 import logo from './logo.svg';
 import './App.css';
+import { getAllReviews } from './api/backendApi';
 
 function App() {
+  getAllReviews()
+      .then(data => {
+          console.log("Success:");
+          console.log(data.json);
+      })
+      .catch(console.log);
+
   return (
     <div className="App">
       <header className="App-header">
