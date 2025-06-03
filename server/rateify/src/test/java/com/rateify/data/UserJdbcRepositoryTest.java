@@ -42,6 +42,14 @@ class UserJdbcRepositoryTest {
 
     @Test
     void ShouldFindByUserName() {
+        User user = repository.findByUserName("abdul");
+
+        assertNotNull(user);
+        assertEquals("Abdul", user.getFirstName());
+    }
+
+    @Test
+    void shouldAddUser() {
         User user = new User();
         user.setAdmin(false);
         user.setEmail("user2test.com");
@@ -51,14 +59,15 @@ class UserJdbcRepositoryTest {
 
         user = repository.add(user);
         assertEquals(5, user.getUserId());
+
     }
 
     @Test
-    void add() {
-    }
+    void shouldUpdateUser() {
+        User user = repository.findByUserName("abdul");
 
-    @Test
-    void update() {
+        user.setEmail("test@mail.com");
+//        assertTrue(repository.update(user));
     }
 
     @Test
