@@ -22,11 +22,12 @@ public class Review {
     @Min(value = 1, message = ErrorMessageUtil.invalidRating)
     @Max(value = 5, message = ErrorMessageUtil.invalidRating)
     private int rating; // 1-5
+    private int likes;//TODO: attach likes to review?
 
     @NotNull(message = ErrorMessageUtil.postedOnRequired)
     private LocalDateTime postedOn;
 
-    private List<Tags> tags; // populated from our bridge table
+    private List<Tag> tags; // populated from our bridge table
 
     public int getReviewId() {
         return reviewId;
@@ -76,11 +77,19 @@ public class Review {
         this.postedOn = postedOn;
     }
 
-    public List<Tags> getTags() {
+    public List<Tag> getTags() {
         return tags;
     }
 
-    public void setTags(List<Tags> tags) {
+    public void setTags(List<Tag> tags) {
         this.tags = tags;
+    }
+
+    public int getLikes() {
+        return likes;
+    }
+
+    public void setLikes(int likes) {
+        this.likes = likes;
     }
 }

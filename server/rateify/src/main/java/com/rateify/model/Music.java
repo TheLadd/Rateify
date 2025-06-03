@@ -1,7 +1,8 @@
 package com.rateify.model;
 
-import jakarta.validation.constraints.*;
 import com.rateify.domain.ErrorMessageUtil;
+
+import jakarta.validation.constraints.*;
 import java.time.LocalDate;
 
 public class Music {
