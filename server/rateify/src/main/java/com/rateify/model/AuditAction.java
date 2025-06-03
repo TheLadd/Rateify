@@ -1,4 +1,7 @@
 package com.rateify.model;
 
-public class AuditAction {
+public enum AuditAction {
+    CREATE,
+    EDIT,
+    DELETE
 }
