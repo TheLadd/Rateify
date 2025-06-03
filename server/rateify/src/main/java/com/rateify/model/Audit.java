@@ -3,14 +3,12 @@ package com.rateify.model;
 import com.rateify.domain.ErrorMessageUtil;
 
 import java.time.LocalDateTime;
-//import javax.validation.constraints.*;
 import jakarta.validation.constraints.*;
 
 public class Audit {
 
     private int auditId;
 
-    //TODO: refactor into an enum
     @Positive(message = ErrorMessageUtil.auditIdShouldBePositive)
     private AuditAction auditAction;
 

@@ -1,5 +1,6 @@
 package com.rateify.model;
 
+import jakarta.validation.constraints.*;
 import com.rateify.domain.ErrorMessageUtil;
 
 //import javax.validation.constraints.NotBlank;
