@@ -24,16 +24,16 @@ insert into `music` (title, artist, album, genre, released) values
 	("Name Your Price", "Maddie Jay", "I Can Change Your Mind", "pop", "2025-01-10");
 
 insert into `review` (user_id, music_id, message, posted_on, rating) values
-	(1, 1, "Great song about yearning and how it can lead us to give up too much of ourselves in the pursuit of love.", "2025-06-01", 4);
+	(1, 1, "Great song about yearning and how it can lead us to give up too much of ourselves in the pursuit of love.", "2025-06-01 14:22:36", 4);
     
 insert into `audit` (audit_action_id, user_id, review_id, message, audited_on) values
-	(1, 1, 1, "Great song about yearn-", "2025-06-01");
+	(1, 1, 1, "Great song about yearn-", "2025-06-01 14:27:22");
     
     
 /* Bridge Table Data */
 insert into `like` (user_id, review_id, liked_at) values
-	(2, 1, "2025-06-02"),
-    (3, 1, "2025-06-01");
+	(2, 1, "2025-06-02 01:01:01"),
+    (3, 1, "2025-06-01 15:47:12");
     
 insert into `review_tag` (review_id, tag_id) values
 	(1, 3),

@@ -45,7 +45,7 @@ create table `review` (
     music_id int not null,
     rating int not null,
     message varchar(255) null,
-    posted_on date not null,
+    posted_on datetime not null,
     constraint fk_review_user
 		foreign key (user_id)
         references `user` (user_id),
@@ -61,7 +61,7 @@ create table `audit` (
     user_id int not null,
     review_id int not null,
     message varchar(255),
-    audited_on date not null,
+    audited_on datetime not null,
     constraint fk_audit_audit_action
 		foreign key (audit_action_id)
         references `audit_action` (audit_action_id),
@@ -78,7 +78,7 @@ create table `audit` (
 create table `follower` (
 	following_user_id int not null,
     followed_user_id int not null,
-    followed_at date not null,
+    followed_at datetime not null,
     constraint pk_following_followed
 		primary key (following_user_id, followed_user_id),
 	constraint fk_follower_following_user
@@ -92,7 +92,7 @@ create table `follower` (
 create table `like` (
 	user_id int not null,
     review_id int not null,
-    liked_at date not null,
+    liked_at datetime not null,
     constraint pk_user_review
 		primary key (user_id, review_id),
 	constraint fk_user_id

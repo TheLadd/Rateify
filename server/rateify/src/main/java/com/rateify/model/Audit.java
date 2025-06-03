@@ -1,14 +1,28 @@
 package com.rateify.model;
 
+import com.rateify.domain.ErrorMessageUtil;
+
 import java.time.LocalDateTime;
+import javax.validation.constraints.*;
 
 public class Audit {
+
     private int auditId;
-    private AuditAction action;
+
+    @Positive(message = ErrorMessageUtil.auditIdShouldBePositive)
+    private int auditActionId;
+
+    @Positive(message = ErrorMessageUtil.userIdShouldBePositive)
     private int userId;
+
+    @Positive(message = ErrorMessageUtil.reviewIdShouldBePositive)
     private int reviewId;
+
+    @Size(max = 255, message = ErrorMessageUtil.messageTooLong)
     private String message;
-    private LocalDateTime updatedAt;
+
+    @NotNull(message = ErrorMessageUtil.auditedOnRequired)
+    private LocalDateTime auditedOn;
 
     public int getAuditId() {
         return auditId;
@@ -18,12 +32,12 @@ public class Audit {
         this.auditId = auditId;
     }
 
-    public AuditAction getAction() {
-        return action;
+    public int getAction() {
+        return auditActionId;
     }
 
-    public void setAction(AuditAction action) {
-        this.action = action;
+    public void setAction(int auditActionId) {
+        this.auditActionId = auditActionId;
     }
 
     public int getUserId() {
@@ -50,11 +64,11 @@ public class Audit {
         this.message = message;
     }
 
-    public LocalDateTime getUpdatedAt() {
-        return updatedAt;
+    public LocalDateTime getAuditedOn() {
+        return auditedOn;
     }
 
-    public void setUpdatedAt(LocalDateTime updatedAt) {
-        this.updatedAt = updatedAt;
+    public void setAuditedOn(LocalDateTime auditedOn) {
+        this.auditedOn = auditedOn;
     }
 }
