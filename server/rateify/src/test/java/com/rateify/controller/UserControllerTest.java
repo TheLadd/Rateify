@@ -38,8 +38,7 @@ class UserControllerTest {
 
     private final String userEndpoint = "/api/user";
 
-    // TODO: put this in constructor?
-    ObjectMapper mapper = new ObjectMapper();
+    private final ObjectMapper mapper = new ObjectMapper();
 
     private List<User> users = List.of(
             new User(1, "owenribera", "p1", "owenribera@gmail.com"),

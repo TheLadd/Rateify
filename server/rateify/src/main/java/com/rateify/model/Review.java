@@ -28,6 +28,17 @@ public class Review {
 
     private List<Tag> tags; // populated from our bridge table
 
+    public Review() {}
+    public Review(int reviewId, int userId, int musicId, String message, int rating, LocalDateTime postedOn, List<Tag> tags) {
+        this.reviewId = reviewId;
+        this.userId = userId;
+        this.musicId = musicId;
+        this.message = message;
+        this.rating = rating;
+        this.postedOn = postedOn;
+        this.tags = tags;
+    }
+
     public int getReviewId() {
         return reviewId;
     }
