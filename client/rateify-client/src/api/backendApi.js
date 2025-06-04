@@ -40,6 +40,14 @@ export function getReviewById(reviewId) {
         });
 } 
 
+export function getReviewsByIds(reviewIds) {
+    getAllReviews()
+        .then(reviews => {
+            const identifiedReviews = reviews.filter(review => reviewIds.includes);
+            return Promise.resolve(identifiedReviews);
+        })
+}
+
 export function postReview(review) {
     const init = {
         method: 'POST',
@@ -152,6 +160,14 @@ export function getUserById(userId) {
             else {
                 return rejectUnexpectedStatus(response.status);
             }
+        })
+}
+
+export function getUsersByIds(userIds) {
+    return getAllUsers()
+        .then(users => {
+            const identifiedUsers = users.filter(user => userIds.includes(user.userId));
+            return Promise.resolve(identifiedUsers);
         })
 }
 

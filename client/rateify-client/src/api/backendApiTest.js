@@ -4,15 +4,15 @@ export function testSuite() {
 
   
     // Find all reviews
-    // getAllReviews()
-    //     .then(data => {
-    //         console.log("Get All Reviews Succeeded:")
-    //         console.log(data);
-    //     })
-    //     .catch(reject => {
-    //         console.log("Get All Reviews Failed:")
-    //         console.log(reject);
-    //     });
+    getAllReviews()
+        .then(data => {
+            console.log("Get All Reviews Succeeded:")
+            console.log(data);
+        })
+        .catch(reject => {
+            console.log("Get All Reviews Failed:")
+            console.log(reject);
+        });
 
 
     // Find review by ID
@@ -147,14 +147,14 @@ export function testSuite() {
     //     })
 
     // Delete User
-    deleteUser(5)
-        .then(data => {
-            console.log("Delete User Succeeded:")
-            console.log(data);
-        })
-        .catch(reject => {
-            console.log("Delete User Failed:")
-            console.log(reject);
-        })
+    // deleteUser(5)
+    //     .then(data => {
+    //         console.log("Delete User Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Delete User Failed:")
+    //         console.log(reject);
+    //     })
 
 }

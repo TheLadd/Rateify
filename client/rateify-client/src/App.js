@@ -4,8 +4,12 @@ import Navbar from "./component/Navbar";
 import LoginForm from "./component/LoginForm";
 import HomePage from "./component/HomePage";
 import RegisterForm from "./component/RegisterForm";
+import Feed from "./component/Feed";
+import { testSuite } from "./api/backendApiTest";
 
 export default function App() {
+  // testSuite();
+
   const [jwt, setJwt] = useState(localStorage.getItem("jwt"));
   const [currentUser, setCurrentUser] = useState(null);
 
@@ -41,6 +45,7 @@ export default function App() {
           <Route path="/" element={<HomePage currentUser={currentUser} />} />
           <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
           <Route path="/register" element={<RegisterForm />} />
+          <Route path="/feed" element={<Feed />} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </div>
