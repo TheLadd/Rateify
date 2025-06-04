@@ -1,51 +1,51 @@
-import { deleteReview, getAllReviews, getAllUsers, getReviewById, postReview, putReview } from "./backendApi";
+import { deleteReview, deleteUser, getAllReviews, getAllUsers, getReviewById, getUserById, postReview, postUser, putReview, putUser } from "./backendApi";
 
 export function testSuite() {
 
   
     // Find all reviews
-    getAllReviews()
-        .then(data => {
-            console.log("Get All Reviews Succeeded:")
-            console.log(data);
-        })
-        .catch(reject => {
-            console.log("Get All Reviews Failed:")
-            console.log(reject);
-        });
+    // getAllReviews()
+    //     .then(data => {
+    //         console.log("Get All Reviews Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Get All Reviews Failed:")
+    //         console.log(reject);
+    //     });
 
 
     // Find review by ID
-    getReviewById(1)
-        .then(data => {
-            console.log("Get Review By Id Succeeded:")
-            console.log(data);
-        })
-        .catch(reject => {
-            console.log("Get Review By Id Failed:")
-            console.log(reject);
-        });
+    // getReviewById(1)
+    //     .then(data => {
+    //         console.log("Get Review By Id Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Get Review By Id Failed:")
+    //         console.log(reject);
+    //     });
 
 
     // Add review
-    const newReview = {
-        userId: 1,
-        musicId: 1,
-        message: "Uhhh this is a good song I guess...",
-        rating: 2,
-        postedOn: "2025-06-03 07:14",
-        tags: []
-    };
+    // const newReview = {
+    //     userId: 1,
+    //     musicId: 1,
+    //     message: "Uhhh this is a good song I guess...",
+    //     rating: 2,
+    //     postedOn: "2025-06-03 07:14",
+    //     tags: []
+    // };
         
-    postReview(newReview)
-        .then(data => {
-            console.log("Post Review Succeeded:")
-            console.log(data);
-        })
-        .catch(reject => {
-            console.log("Post Review Failed:")
-            console.log(reject);
-        });
+    // postReview(newReview)
+    //     .then(data => {
+    //         console.log("Post Review Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Post Review Failed:")
+    //         console.log(reject);
+    //     });
 
 
     // Edit Review
@@ -60,15 +60,15 @@ export function testSuite() {
 
     }
 
-    putReview(edittedReview)
-        .then(data => {
-            console.log("Put Review Succeeded:")
-            console.log(data);
-        })
-        .catch(reject => {
-            console.log("Put Review Failed:")
-            console.log(reject);
-        })
+    // putReview(edittedReview)
+    //     .then(data => {
+    //         console.log("Put Review Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Put Review Failed:")
+    //         console.log(reject);
+    //     })
 
 
     // Delete Review
@@ -85,13 +85,76 @@ export function testSuite() {
 
 
     // Find All Users
-    getAllUsers()
+    // getAllUsers()
+    //     .then(data => {
+    //         console.log("Get All Users Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Get All Users Failed:")
+    //         console.log(reject);
+    //     })
+
+
+    // Find User By Id
+    // getUserById(1)
+    //     .then(data => {
+    //         console.log("Get User By ID Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Get User By ID Failed:")
+    //         console.log(reject);
+    //     })
+
+    
+    // Post User
+    
+    const newUser = {
+        username: "natali",
+        passwordHash: "as;dfjasdl;fja;sldfjk",
+        email: "gorgeousgorgeousgirl@gmail.com"
+    };
+
+    // postUser(newUser)
+    //     .then(data => {
+    //         console.log("Post User Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Post User Failed:")
+    //         console.log(reject);
+    //     })
+
+
+    // Edit User
+    const edittedUser = {
+        userId: 5,
+        username: "natali_",
+        passwordHash: "as;dfjasdl;fja;sldfjk",
+        email: "gorgeousgorgeousgirl@gmail.com"
+    };
+
+
+    // putUser(edittedUser)
+    //     .then(data => {
+    //         console.log("Put User Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Put User Failed:")
+    //         console.log(reject);
+    //     })
+
+    // Delete User
+    deleteUser(5)
         .then(data => {
-            console.log("Get All Users Succeeded:")
+            console.log("Delete User Succeeded:")
             console.log(data);
         })
         .catch(reject => {
-            console.log("Get All Users Failed:")
+            console.log("Delete User Failed:")
             console.log(reject);
         })
+
 }

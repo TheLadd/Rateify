@@ -125,10 +125,79 @@ export function getAllUsers() {
         });
 }
 
-export function getUserById(userId) {}
+export function getUserById(userId) {
+    return fetch(`${userEndpoint}/${userId}`)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            else if (response.status === 404) {
+                return rejectUserNotFound(userId);
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+}
 
-export function postUser(user) {}
+export function postUser(user) {
+    const init = {
+        method: 'POST',
+        headers: {
+            "Content-type": "application/json"
+        },
+        body: JSON.stringify(user)
+    };
 
-export function putUser(user) {}
+    return fetch(userEndpoint, init)
+        .then(response => {
+            if (response.status === 201 || response.status === 400) {
+                return response.json();
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+}
 
-export function deleteUser(user) {}
+export function putUser(user) {
+    const init = {
+        method: 'PUT',
+        headers: {
+            "Content-type": "application/json"
+        },
+        body: JSON.stringify(user)
+    };
+
+    return fetch(`${userEndpoint}/${user.userId}`, init)
+        .then(response => {
+            if (response.status === 204 || response.status === 400) {
+                return response.json();
+            }
+            else if (response.status === 404) {
+                return rejectUserNotFound(user.userId);
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        });
+}
+
+export function deleteUser(userId) {
+    const init = {
+        method: 'DELETE'
+    };
+
+    return fetch(`${userEndpoint}/${userId}`, init)
+        .then(response => {
+            if (response.status === 204) {
+                return null;
+            }
+            else if (response.status === 404) {
+                return rejectUserNotFound(userId);
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+}
