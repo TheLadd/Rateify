@@ -23,7 +23,7 @@ public class Review {
     @Max(value = 5, message = ErrorMessageUtil.invalidRating)
     private int rating; // 1-5
 
-    private int likes;//TODO: attach likes to review?
+    private int likes;
 
     @NotNull(message = ErrorMessageUtil.postedOnRequired)
     private LocalDateTime postedOn;
