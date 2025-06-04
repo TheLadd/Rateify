@@ -1,0 +1,152 @@
+import { useEffect, useState } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+
+function UserProfile() {
+
+
+    //set state
+    const [userProfile, setUserProfile] = useState();
+    const [errors, setErrors] = useState([]);
+
+    //base url
+    const base_url = "http://localhost:8080/api/user";
+
+    const UNEXPECTED_STATUC = (statusCode) => {
+        return `Unexpected Status Code: ${statusCode}`;
+    }
+
+    const navigate = useNavigate();
+
+    const { id } = useParams(); //get id of current user
+
+
+    //to render user data when editing/updating
+    useEffect(() => {
+        if(id) {
+            fetch(`${base_url}/${id}`)
+                .then(response => {
+                    if(response.status === 200) {
+                        return response.json();
+                    }
+                    else {
+                        return Promise.reject(UNEXPECTED_STATUC(response.status));
+                    }
+                })
+                .then(data => {
+                    setUserProfile(data);
+                })
+                .catch(console.log)
+        } 
+    }, [id]);
+
+    //handle changes in form
+    const handleChange = (event) => {
+        const profileUpdate = {...userProfile};
+        profileUpdate[event.target.name] = event.target.value
+
+        setUserProfile(profileUpdate);
+    }
+
+    //update submit form handler
+    const updateUserProfile = () => {
+        //retrieve user id from param
+        userProfile.userId = id;
+
+        //set up update options
+        const init = {
+            method: 'PUT',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(user)
+        };
+
+        //make update call to backend api
+        fetch(`${base_url}/${id}`, init)
+            .then(response => {
+                if(response.status === 204) {
+                    return null;//no content
+                }
+                else if(response.status === 400) {
+                    return response.status.json();
+                }
+                else {
+                    return Promise.reject(UNEXPECTED_STATUC(response.status));
+                }
+            })
+            .then(data => {
+                if(!data) {
+                    navigate(`/user/${id}`);
+                }
+                else {
+                    setErrors(data);
+                }
+            })
+            .catch(console.log)
+
+    }
+
+
+
+    return (
+        <>
+        <section>
+            <div className="mb-3 text-center">
+                <h2>
+                    {`${userProfile.username}`}
+                </h2>
+                <h3>
+                    {`${userProfile.firstname} ${userProfile.lastname}
+                     ${userProfile.email}`}
+                </h3>
+            </div>
+
+            {/* errors */}
+            {errors.length > 0 && (
+                <div className="alert alert-danger">
+                    <p>The Following Errors Occured</p>
+                    <ul>
+                        {errors.map((error) => (
+                            <li key={error}>{error}</li>
+                        ))}
+                    </ul>
+                </div>
+            )}
+
+
+            {/* form */}
+            <form onSubmit={updateUserProfile}>
+                <fieldset className="form-group">
+                    <label htmlFor="firstname">First Name</label>
+                    <input id="firstname" name="firstname" type="text" className="form-control" value={userProfile.firstname} onChange={handlechange}></input>
+                </fieldset>
+                <fieldset className="form-group">
+                    <label htmlFor="lastname">Last Name</label>
+                    <input id="lastname" name="lastname" type="text" className="form-control" value={userProfile.lastname} onChange={handleChange}></input>
+                </fieldset>
+                <fieldset className="form-group">
+                    <label htmlFor="username">Username</label>
+                    <input id="username" name="username" type="text" className="form-control" value={userProfile.username} onChange={handleChange}></input>
+                </fieldset>
+                <fieldset className="form-group">
+                    <label htmlFor="password">Password</label>
+                    <input id="password" name="password" type="text" className="form-control" value={userProfile.passwordHash} onChange={handleChange}></input>
+                </fieldset>
+                <fieldset className="form-group">
+                    <label htmlFor="email">Email</label>
+                    <input id="email" name="email" type="text" className="form-control" value={userProfile.email} onChange={handleChange}></input>
+                </fieldset>
+                <fieldset className="form-group">
+                    <label htmlFor="phone">Phone</label>
+                    <input id="phone" name="phone" type="text" className="form-control" value={userProfile.phone} onChange={handleChange}></input>
+                </fieldset>
+            </form>
+
+
+        </section>
+        
+        </>
+    )
+}
+
+export default UserProfile;
