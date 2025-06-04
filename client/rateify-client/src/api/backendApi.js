@@ -108,6 +108,21 @@ export function deleteReview(reviewId) {
 
 
 // *------------------ User ------------------* 
+// Register User
+export async function registerUser(user) {
+  const response = await fetch("http://localhost:8080/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(user),
+  });
+
+  if (!response.ok) {
+    throw new Error("Registration failed");
+  }
+
+  return await response.json();
+}
+
 const userEndpoint = `${backendApiUrl}/user`;
 function rejectUserNotFound(userId) {
         return Promise.reject(`404: User With ID:${userId} Not Found`); 
