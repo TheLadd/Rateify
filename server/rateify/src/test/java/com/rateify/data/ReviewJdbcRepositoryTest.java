@@ -51,7 +51,7 @@ class ReviewJdbcRepositoryTest {
         review = repository.add(review);
 
         assertNotNull(review);
-        assertEquals(3, review.getReviewId());
+        assertTrue(review.getReviewId() > 0); //id will fluctuate since there is no order for the test runs
     }
 
     @Test

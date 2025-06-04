@@ -158,14 +158,14 @@ class ReviewControllerTest {
 
     @Test
     void deleteNoContent() throws Exception {
-        when(reviewService.delete(1)).thenReturn(true);
+        when(reviewService.deleteById(1)).thenReturn(true);
         mvc.perform(delete(String.format("%s/1", reviewEndpoint)))
                 .andExpect(status().isNoContent());
     }
 
     @Test
     void deleteNotFound() throws Exception {
-        when(reviewService.delete(1)).thenReturn(false);
+        when(reviewService.deleteById(1)).thenReturn(false);
         mvc.perform(delete(String.format("%s/1", reviewEndpoint)))
                 .andExpect(status().isNotFound());
     }

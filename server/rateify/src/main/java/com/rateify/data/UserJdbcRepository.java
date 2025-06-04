@@ -1,11 +1,15 @@
 package com.rateify.data;
 
+import com.rateify.data.mappers.ReviewMapper;
 import com.rateify.data.mappers.UserMapper;
+import com.rateify.model.Like;
+import com.rateify.model.Review;
 import com.rateify.model.User;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.PreparedStatement;
 import java.sql.Statement;
@@ -20,21 +24,35 @@ public class UserJdbcRepository implements UserRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
     @Override
+    @Transactional
     public List<User> findAll() {
         final String sql = "select user_id, spotify_id, username, password_hash, spotify_refresh_token, first_name," +
                 "last_name, email, phone, isAdmin " +
                 "from user limit 1000;";
-        return jdbcTemplate.query(sql, new UserMapper());
+
+        List<User> users =  jdbcTemplate.query(sql, new UserMapper());
+        if (users.size() > 0) {
+            for (User user : users) {
+                addLikedReviews(user);
+            }
+        }
+        return users;
     }
 
     @Override
+    @Transactional
     public User findById(int userId) {
         final String sql = "select user_id, spotify_id, username, password_hash, spotify_refresh_token, first_name," +
                 "last_name, email, phone, isAdmin " +
                 "from user where user_id = ?;";
 
-        return jdbcTemplate.query(sql, new UserMapper(), userId).stream()
+        User user = jdbcTemplate.query(sql, new UserMapper(), userId).stream()
                 .findFirst().orElse(null);
+
+        if (user != null) {
+            addLikedReviews(user);
+        }
+        return user;
     }
 
     @Override
@@ -98,14 +116,22 @@ public class UserJdbcRepository implements UserRepository {
                 user.getLastName(),
                 user.getEmail(),
                 user.getPhone(),
-                user.isAdmin(),
-                user.getUserId()) > 0;
+                user.isAdmin(), user.getUserId()) > 0;
     }
 
     @Override
+    @Transactional
     public boolean deleteById(int userId) {
         jdbcTemplate.update("delete from audit where user_id = ?;", userId); // delete audit first
-        jdbcTemplate.update("delete from like where user_id = ?;", userId); // like
+
+        jdbcTemplate.update("delete from `like` where user_id = ?;", userId); // delete user likes, likes for other users reviews
+
+        jdbcTemplate.update("delete l from `like` l " +
+                "inner join ( " +
+                "select r.review_id from review r " +
+                "inner join user u on r.user_id = u.user_id " +
+                "where u.user_id = ? " +
+                ") c on l.review_id = c.review_id;", userId); // delete user posted review associated likes from other users
 
         jdbcTemplate.update("delete rg from review_tag rg " +
                 "inner join review r on r.review_id = rg.review_id " +
@@ -115,5 +141,20 @@ public class UserJdbcRepository implements UserRepository {
         jdbcTemplate.update("delete from review where user_id = ?;", userId); // review
 
         return jdbcTemplate.update("delete from user where user_id = ?;", userId) > 0;
+
+    }
+
+    //helper operations
+
+    private void addLikedReviews(User user) {
+        final String sql = "select r.review_id, r.user_id, r.music_id, r.rating, r.message, r.posted_on " +
+                "from review r " +
+                "inner join `like` l on r.review_id = l.review_id " +
+                "inner join user u on l.user_id = u.user_id " +
+                "where u.user_id = ?;";
+
+        List<Review> likedReviews = jdbcTemplate.query(sql, new ReviewMapper(), user.getUserId());
+
+        user.setLikedReviews(likedReviews);
     }
 }
