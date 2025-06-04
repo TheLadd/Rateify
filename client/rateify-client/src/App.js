@@ -1,14 +1,11 @@
 import logo from './logo.svg';
 import './App.css';
-import { getAllReviews } from './api/backendApi';
+import { getAllReviews, getReviewById } from './api/backendApi';
+import { testSuite } from './api/backendApiTest';
 
 function App() {
-  getAllReviews()
-      .then(data => {
-          console.log("Success:");
-          console.log(data.json);
-      })
-      .catch(console.log);
+  testSuite();
+    
 
   return (
     <div className="App">

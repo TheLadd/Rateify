@@ -23,6 +23,8 @@ export function getAllReviews() {
         });
 }
 
+
+
 export function getReviewById(reviewId) {
     return fetch(`${reviewEndpoint}/${reviewId}`)
         .then(response => {
@@ -47,7 +49,7 @@ export function postReview(review) {
         body: JSON.stringify(review)
     };
 
-    return fetch(reviewEndpoint)
+    return fetch(reviewEndpoint, init)
         .then(response => {
             if (response.status === 201 || response.status === 400) {
                 return response.json();
@@ -67,7 +69,7 @@ export function putReview(review) {
         body: JSON.stringify(review)
     };
 
-    return fetch(`${reviewEndpoint}/${review.id}`)
+    return fetch(`${reviewEndpoint}/${review.reviewId}`, init)
         .then(response => {
             if (response.status === 204) {
                 return review;
@@ -89,7 +91,7 @@ export function deleteReview(reviewId) {
         method: 'DELETE'
     }
 
-    return fetch(`${reviewEndpoint}/${reviewId}`)
+    return fetch(`${reviewEndpoint}/${reviewId}`, init)
         .then(response => {
             if (response.status === 204) {
                 return null;
