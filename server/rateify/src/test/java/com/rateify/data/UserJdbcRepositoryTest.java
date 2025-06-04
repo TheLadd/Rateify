@@ -34,10 +34,10 @@ class UserJdbcRepositoryTest {
 
     @Test
     void shouldFindUserById() {
-        User user = repository.findById(3);
+        User user = repository.findById(2);
         assertNotNull(user);
-        assertEquals("abdul", user.getUsername());
-        assertEquals("Sadat", user.getLastName());
+        assertEquals("tuck", user.getUsername());
+        assertNull(user.getLastName());
     }
 
     @Test

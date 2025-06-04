@@ -104,7 +104,15 @@ public class UserJdbcRepository implements UserRepository {
     @Override
     public boolean deleteById(int userId) {
         jdbcTemplate.update("delete from audit where user_id = ?;", userId); // delete audit first
-        jdbcTemplate.update("delete from `like` where user_id = ?;", userId); // like
+
+        jdbcTemplate.update("delete from `like` where user_id = ?;", userId); // delete user likes, likes for other users reviews
+
+        jdbcTemplate.update("delete l from `like` l " +
+                "inner join ( " +
+                "select r.review_id from review r " +
+                "inner join user u on r.user_id = u.user_id " +
+                "where u.user_id = ? " +
+                ") c on l.review_id = c.review_id;", userId); // delete user posted review associated likes from other users
 
         jdbcTemplate.update("delete rg from review_tag rg " +
                 "inner join review r on r.review_id = rg.review_id " +
@@ -114,5 +122,6 @@ public class UserJdbcRepository implements UserRepository {
         jdbcTemplate.update("delete from review where user_id = ?;", userId); // review
 
         return jdbcTemplate.update("delete from user where user_id = ?;", userId) > 0;
+
     }
 }
