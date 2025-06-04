@@ -17,8 +17,8 @@ export default function UserProfile() {
 
     const navigate = useNavigate();
 
-    // const { id } = useParams(); //get id of current 
-    const id = 1;
+    const { id } = useParams(); //get id of current 
+    // const id = 1;
 
 
     //to render user data when editing/updating
@@ -40,6 +40,7 @@ export default function UserProfile() {
         } 
     }, [id]);
 
+
     //handle changes in form
     const handleChange = (event) => {
         const profileUpdate = {...userProfile};
@@ -47,6 +48,7 @@ export default function UserProfile() {
 
         setUserProfile(profileUpdate);
     }
+
 
     //update submit form handler
     const updateUserProfile = () => {

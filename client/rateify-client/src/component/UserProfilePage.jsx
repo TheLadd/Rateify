@@ -55,7 +55,7 @@ function UserProfilePage() {
                 <Link className="btn btn-success mb-4" to={`/user/edit/${userProfile.userId}`}>Edit User Profile</Link>
             </div>
             <div className="container">
-                <ReviewCardList />
+                <ReviewCardList reviews={userProfile.userReviews} />
             </div>
             <button className="btn btn-danger" onClick={() => handleDeleteUser(userProfile.userId)}>Delete</button>
         </section>

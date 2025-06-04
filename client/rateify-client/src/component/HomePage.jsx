@@ -1,4 +1,6 @@
+import LoginForm from "./LoginForm";
 import UserProfile from "./UserProfileForm";
+import UserProfilePage from "./UserProfilePage";
 
 export default function HomePage({ currentUser }) {
   return (
@@ -10,7 +12,8 @@ export default function HomePage({ currentUser }) {
     </div>
 
     <section>
-      <UserProfile />
+      <UserProfilePage />
+      <LoginForm />
     </section>
     </>
   );

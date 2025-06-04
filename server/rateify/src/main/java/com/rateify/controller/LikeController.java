@@ -26,6 +26,6 @@ public class LikeController {
 
     @DeleteMapping
     public ResponseEntity<?> deleteLike(@RequestBody Like like) {
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        return likeService.deleteLike(like) ? new ResponseEntity<>(HttpStatus.NO_CONTENT) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 }
