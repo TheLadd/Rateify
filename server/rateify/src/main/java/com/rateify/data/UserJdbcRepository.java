@@ -86,7 +86,8 @@ public class UserJdbcRepository implements UserRepository {
                 "last_name = ?, " +
                 "email = ?, " +
                 "phone = ?, " +
-                "isAdmin = ?;";
+                "isAdmin = ? " +
+                "where user_id = ?;";
 
         return jdbcTemplate.update(sql,
                 user.getSpotifyUserId(),
@@ -97,7 +98,8 @@ public class UserJdbcRepository implements UserRepository {
                 user.getLastName(),
                 user.getEmail(),
                 user.getPhone(),
-                user.isAdmin()) > 0;
+                user.isAdmin(),
+                user.getUserId()) > 0;
     }
 
     @Override

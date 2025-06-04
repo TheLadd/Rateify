@@ -42,6 +42,14 @@ public class JwtRequestFilter extends OncePerRequestFilter {
                                     FilterChain filterChain)
             throws ServletException, IOException {
 
+        String path = request.getServletPath();
+
+        // List of endpoints that don't require JWT validation
+        if (path.equals("/api/auth/register") || path.equals("/api/auth/authenticate")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
         // Get the value of the Authorization header from the HTTP request
         final String authHeader = request.getHeader("Authorization");
 
