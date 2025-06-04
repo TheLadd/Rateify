@@ -1,18 +1,18 @@
-import { deleteReview, deleteUser, getAllReviews, getAllUsers, getReviewById, getUserById, postReview, postUser, putReview, putUser } from "./backendApi";
+import { deleteReview, deleteUser, findMusicById, getAllMusic, getAllReviews, getAllUsers, getReviewById, getUserById, postReview, postUser, putReview, putUser } from "./backendApi";
 
 export function testSuite() {
 
   
     // Find all reviews
-    getAllReviews()
-        .then(data => {
-            console.log("Get All Reviews Succeeded:")
-            console.log(data);
-        })
-        .catch(reject => {
-            console.log("Get All Reviews Failed:")
-            console.log(reject);
-        });
+    // getAllReviews()
+    //     .then(data => {
+    //         console.log("Get All Reviews Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Get All Reviews Failed:")
+    //         console.log(reject);
+    //     });
 
 
     // Find review by ID
@@ -157,4 +157,26 @@ export function testSuite() {
     //         console.log(reject);
     //     })
 
+
+    // Find All Music
+    getAllMusic()
+        .then(data => {
+            console.log("Find Music Succeeded:")
+            console.log(data);
+        })
+        .catch(reject => {
+            console.log("Find Music Failed:")
+            console.log(reject);
+        });
+
+    // Find Music By ID
+    // getMusicById(1)
+    //     .then(data => {
+    //         console.log("Find Music By ID Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Find Music By ID Failed:")
+    //         console.log(reject);
+    //     });
 }

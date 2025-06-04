@@ -48,6 +48,7 @@ export function getReviewsByIds(reviewIds) {
         })
 }
 
+
 export function postReview(review) {
     const init = {
         method: 'POST',
@@ -171,6 +172,7 @@ export function getUsersByIds(userIds) {
         })
 }
 
+
 export function postUser(user) {
     const init = {
         method: 'POST',
@@ -231,4 +233,41 @@ export function deleteUser(userId) {
                 return rejectUnexpectedStatus(response.status);
             }
         })
+}
+
+
+
+/* -------------------- Music -------------------- */
+const musicEndpoint = `${backendApiUrl}/music`
+
+export function getAllMusic() {
+    return fetch(musicEndpoint)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+}
+
+export function getMusicById(musicId) {
+    return fetch(`${musicEndpoint}/${musicId}`)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+} 
+
+export function getMusicsByIds(musicIds) {
+    return getAllMusic()
+        .then(musics => {
+            const identifiedMusics = musics.filter(music => musicIds.includes(music.musicId));
+            return Promise.resolve(identifiedMusics);
+        });
 }

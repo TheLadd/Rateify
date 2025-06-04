@@ -21,8 +21,8 @@ insert into `user` (username, password_hash, first_name, last_name, email, isAdm
     ("abdul", "eafhjga;lmdksvajfirojfga;ojf", "Abdul", "Sadat", "sadatabdulsamad@yahoo.com", 1),
     ("anonymous", "a;sdjfa;sjndfad;nf", null, null, "anon@gmail.com", 0);
 
-insert into `music` (title, artist, album, genre, released) values
-	("Name Your Price", "Maddie Jay", "I Can Change Your Mind", "pop", "2025-01-10");
+insert into `music` (title, artist, album, genre, released, spotify_uri) values
+	("Name Your Price", "Maddie Jay", "I Can Change Your Mind", "pop", "2025-01-10", "spotify:track:5LT5ZinH0Ac1QqHq4SFTvH");
 
 insert into `review` (user_id, music_id, message, posted_on, rating) values
 	(1, 1, "Great song about yearning and how it can lead us to give up too much of ourselves in the pursuit of love.", "2025-06-01 14:22:36", 4);
