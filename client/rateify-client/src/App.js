@@ -6,9 +6,12 @@ import HomePage from "./component/HomePage";
 import RegisterForm from "./component/RegisterForm";
 import Feed from "./component/Feed";
 import { testSuite } from "./api/backendApiTest";
+import {getClientCredentialsToken, searchForMusic} from "./api/spotifyApi";
 
 export default function App() {
-  // testSuite();
+  searchForMusic("doja cat")
+    .then(console.log)
+    .catch(console.log);
 
   const [jwt, setJwt] = useState(localStorage.getItem("jwt"));
   const [currentUser, setCurrentUser] = useState(null);
