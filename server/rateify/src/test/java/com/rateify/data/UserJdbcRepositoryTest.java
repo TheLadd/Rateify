@@ -83,7 +83,6 @@ class UserJdbcRepositoryTest {
         user.setFirstName("test_firstname");
 
         user = repository.add(user);
-        System.out.println(user);
         assertTrue(repository.deleteById(user.getUserId()));
         assertFalse(repository.deleteById(user.getUserId()));
     }

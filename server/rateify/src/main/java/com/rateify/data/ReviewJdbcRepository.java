@@ -92,6 +92,17 @@ public class ReviewJdbcRepository implements ReviewRepository{
         return jdbcTemplate.update("delete from review where review_id = ?;", reviewId) > 0;
     }
 
+    @Override
+    public List<Review> likedReviews(int userId) {
+        final String sql = "select review_id, user_id, music_id, rating, message, posted_on " +
+                "from review " +
+                "inner join `like` l on l.review_id = review.review_id " +
+                "inner join user u on l.user_id = u.user_id " +
+                "where u.user_id = ?;";
+
+        return jdbcTemplate.query(sql, new ReviewMapper(), userId);
+    }
+
     //helper operation
     private void addLikes(Review review) {
         final String sql = "select user_id, review_id, liked_at from `like` where review_id = ?;";

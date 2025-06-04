@@ -3,6 +3,8 @@ package com.rateify.model;
 import com.rateify.domain.ErrorMessageUtil;
 import jakarta.validation.constraints.*;
 
+import java.util.List;
+
 public class User {
 
     private int userId;
@@ -36,6 +38,9 @@ public class User {
     private String phone;
 
     private boolean isAdmin;
+
+    //likes
+    private List<Like> likes;
 
     public User() {}
 
@@ -126,6 +131,14 @@ public class User {
         isAdmin = admin;
     }
 
+    public List<Like> getLikes() {
+        return likes;
+    }
+
+    public void setLikes(List<Like> likes) {
+        this.likes = likes;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -177,6 +190,7 @@ public class User {
                 ", email='" + email + '\'' +
                 ", phone='" + phone + '\'' +
                 ", isAdmin=" + isAdmin +
+                ", likes=" + likes +
                 '}';
     }
 }

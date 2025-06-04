@@ -1,19 +1,30 @@
 package com.rateify.domain;
 
+import com.rateify.data.LikeRepository;
+import com.rateify.data.ReviewRepository;
 import com.rateify.data.UserRepository;
+import com.rateify.model.Like;
+import com.rateify.model.Review;
 import com.rateify.model.User;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
+    private final LikeRepository likeRepository;
+
+    private final ReviewService reviewService;
     private final ValidationService<User> validator = new ValidationService<>();
 
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, LikeRepository likeRepository, ReviewService reviewService) {
         this.userRepository = userRepository;
+        this.likeRepository = likeRepository;
+        this.reviewService = reviewService;
     }
 
     public List<User> findAll() {
@@ -78,6 +89,19 @@ public class UserService {
 
     public boolean deleteById(int userId) {
         return userRepository.deleteById(userId);
+    }
+
+    //additional operations
+    public List<Review> getUserReviews(int userId) {
+        //get reviews made by user
+        return reviewService.findAll().stream().filter(r -> r.getUserId() == userId).toList();
+    }
+
+    public List<Review> getUserLikedReviews(int userId) {
+        //get user likes review_id
+        List<Like> likes = likeRepository.findByUserId(userId);
+        //get reviews made by user
+        return reviewService.findAll().stream().filter(r -> r.getUserId() == userId).toList();
     }
 
 

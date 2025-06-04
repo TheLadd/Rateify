@@ -68,7 +68,7 @@ public class LikeJdbcRepository implements LikeRepository{
 
     @Override
     public boolean deleteByUserAndReviewId(int userId, int reviewId) {
-        return jdbcTemplate.update("delete from `like` where user_id = ? ** review_id = ?;", userId, reviewId) > 0;
+        return jdbcTemplate.update("delete from `like` where user_id = ? AND review_id = ?;", userId, reviewId) > 0;
     }
 
 }
