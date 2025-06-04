@@ -116,34 +116,39 @@ public class SecurityConfig {
         return new BCryptPasswordEncoder();
     }
 
+    /**
+     * This method creates a CorsConfigurationSource bean to configure CORS (Cross-Origin Resource Sharing) settings.
+     */
+
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
+        // Create a new CorsConfiguration object to define CORS rules.
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("http://localhost:3000")); // ✅ your frontend origin
+
+        // Specify the allowed origins (domains) that can access the backend.
+        // Here, only requests from "http://localhost:3000" (our frontend app) are allowed.
+        // Use List.of() for an immutable list of allowed origins.
+        config.setAllowedOrigins(List.of("http://localhost:3000"));
+
+        // Define the HTTP methods that are permitted for cross-origin requests.
+        // This includes common methods: GET, POST, PUT, DELETE, and OPTIONS (used for preflight requests).
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+
+        // Specify which headers are allowed in cross-origin requests.
+        // Setting to List.of("*") allows all headers, giving flexibility to the frontend to send any headers (e.g., Authorization, Content-Type).
         config.setAllowedHeaders(List.of("*"));
+
+        // Allow credentials (e.g., cookies, HTTP authentication) to be included in cross-origin requests.
         config.setAllowCredentials(true);
 
+        // Create a UrlBasedCorsConfigurationSource to apply CORS settings to specific URL patterns.
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+
+        // Register the CORS configuration to apply to all endpoints ("/**" matches all paths).
+        // This ensures the CORS rules defined in `config` are applied globally across the application.
         source.registerCorsConfiguration("/**", config);
+
+        // Return the configured CorsConfigurationSource to be used by Spring.
         return source;
     }
-
-    // hard coded user object used for testing purposes without a database
-//    @Bean
-//    public UserDetailsService userDetailsService(PasswordEncoder encoder) {
-//        UserDetails user = User.builder()
-//                .username("your_test_username")
-//                .password(encoder.encode("your_test_password"))
-//                .roles("USER")
-//                .build();
-//
-//        UserDetails admin = User.builder()
-//                .username("admin_user")
-//                .password(encoder.encode("admin_password"))
-//                .roles("ADMIN")
-//                .build();
-//
-//        return new InMemoryUserDetailsManager(user, admin);
-//    }
 }
