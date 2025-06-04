@@ -1,15 +1,11 @@
 package com.rateify.domain;
 
 
-import com.rateify.data.LikeRepository;
-import com.rateify.data.ReviewJdbcRepository;
 import com.rateify.data.ReviewRepository;
 import com.rateify.model.Review;
 import org.springframework.stereotype.Service;
 
-
 import java.util.List;
-import java.util.Set;
 
 @Service
 public class ReviewService {
