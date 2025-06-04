@@ -39,8 +39,11 @@ public class User {
 
     private boolean isAdmin;
 
-    //likes
-    private List<Like> likes;
+    //liked reviews
+    private List<Review> likedReviews;
+
+    //user posted reviews
+    List<Review> userReviews;
 
     public User() {}
 
@@ -131,12 +134,20 @@ public class User {
         isAdmin = admin;
     }
 
-    public List<Like> getLikes() {
-        return likes;
+    public List<Review> getLikedReviews() {
+        return likedReviews;
     }
 
-    public void setLikes(List<Like> likes) {
-        this.likes = likes;
+    public void setLikedReviews(List<Review> likedReviews) {
+        this.likedReviews = likedReviews;
+    }
+
+    public List<Review> getUserReviews() {
+        return userReviews;
+    }
+
+    public void setUserReviews(List<Review> userReviews) {
+        this.userReviews = userReviews;
     }
 
     @Override
@@ -190,7 +201,8 @@ public class User {
                 ", email='" + email + '\'' +
                 ", phone='" + phone + '\'' +
                 ", isAdmin=" + isAdmin +
-                ", likes=" + likes +
+                ", likedReviews=" + likedReviews +
+                ", userReviews=" + userReviews +
                 '}';
     }
 }

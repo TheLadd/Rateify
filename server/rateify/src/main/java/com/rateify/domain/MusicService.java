@@ -46,7 +46,7 @@ public class MusicService {
             return result;
         }
 
-        //TODO validations api
+        //validations api
         validator.validate(music, result);
         if (!result.isSuccess()) return result;
 
@@ -63,7 +63,7 @@ public class MusicService {
             return result;
         }
 
-        //TODO: validations api
+        //validations api
         validator.validate(music, result);
         if (!result.isSuccess()) return result;
 

@@ -7,25 +7,25 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import java.sql.PreparedStatement;
 import java.util.List;
 
-public class TagReviewJdbcRepository implements TagReviewRepository{
+public class ReviewTagJdbcRepository implements ReviewTagRepository {
 
     private final JdbcTemplate jdbcTemplate;
 
-    public TagReviewJdbcRepository(JdbcTemplate jdbcTemplate) {
+    public ReviewTagJdbcRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
     }
 
 
     @Override
     public List<TagReview> findAll() {
-        final String sql = "select review_id, tag_id from tag_review;";
+        final String sql = "select review_id, tag_id from review_tag;";
 
         return jdbcTemplate.query(sql, new TagReviewMapper());
     }
 
     @Override
     public TagReview addTagReview(TagReview tagReview) {
-        final String sql = "insert into tag_review (review_id, tag_id) " +
+        final String sql = "insert into review_tag (review_id, tag_id) " +
                 "values (?,?);";
 
         int rowsAffected = jdbcTemplate.update(con -> {
@@ -41,11 +41,11 @@ public class TagReviewJdbcRepository implements TagReviewRepository{
 
     @Override
     public boolean deleteTagReviewWithReviewId(int reviewId) {
-        return jdbcTemplate.update("delete from tag_review where review_id = ?;", reviewId) > 0;
+        return jdbcTemplate.update("delete from review_tag where review_id = ?;", reviewId) > 0;
     }
 
     @Override
     public boolean deleteTagReviewWithTagId(int tagId) {
-        return jdbcTemplate.update("delete from tag_review where tag_id = ?;", tagId) > 0;
+        return jdbcTemplate.update("delete from review_tag where tag_id = ?;", tagId) > 0;
     }
 }

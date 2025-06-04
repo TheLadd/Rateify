@@ -8,6 +8,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.PreparedStatement;
 import java.sql.Statement;
@@ -22,6 +23,7 @@ public class ReviewJdbcRepository implements ReviewRepository{
         this.jdbcTemplate = jdbcTemplate;
     }
     @Override
+    @Transactional
     public List<Review> findAll() {
         final String sql = "select review_id, user_id, music_id, rating, message, posted_on " +
                 "from review limit 1000;";
@@ -40,11 +42,11 @@ public class ReviewJdbcRepository implements ReviewRepository{
     }
 
     @Override
+    @Transactional
     public Review findById(int reviewId) {
         final String sql = "select review_id, user_id, music_id, rating, message, posted_on " +
                 "from review where review_id = ?;";
 
-        //TODO: use user and music objects in review class?
         Review review =  jdbcTemplate.query(sql, new ReviewMapper(), reviewId).stream()
                 .findFirst().orElse(null);
 
@@ -93,6 +95,7 @@ public class ReviewJdbcRepository implements ReviewRepository{
     }
 
     @Override
+    @Transactional
     public boolean deleteById(int reviewId) {
         //delete references before deleting review record
         jdbcTemplate.update("delete from audit where review_id = ?;", reviewId);
@@ -102,16 +105,16 @@ public class ReviewJdbcRepository implements ReviewRepository{
         return jdbcTemplate.update("delete from review where review_id = ?;", reviewId) > 0;
     }
 
-    @Override
-    public List<Review> likedReviews(int userId) {
-        final String sql = "select review_id, user_id, music_id, rating, message, posted_on " +
-                "from review " +
-                "inner join `like` l on l.review_id = review.review_id " +
-                "inner join user u on l.user_id = u.user_id " +
-                "where u.user_id = ?;";
-
-        return jdbcTemplate.query(sql, new ReviewMapper(), userId);
-    }
+//    @Override
+//    public List<Review> likedReviews(int userId) {
+//        final String sql = "select review_id, user_id, music_id, rating, message, posted_on " +
+//                "from review " +
+//                "inner join `like` l on l.review_id = review.review_id " +
+//                "inner join user u on l.user_id = u.user_id " +
+//                "where u.user_id = ?;";
+//
+//        return jdbcTemplate.query(sql, new ReviewMapper(), userId);
+//    }
 
     //helper operations
     private void addLikes(Review review) {
@@ -122,8 +125,8 @@ public class ReviewJdbcRepository implements ReviewRepository{
     }
 
     private void addTags(Review review) {
-        final String sql = "select t.tag_id, t.`name` from tag t " +
-                "inner join review_tag rg.tag_id = t.tag_id " +
+        final String sql = "select t.tag_id, t.name from tag t " +
+                "inner join review_tag rg on rg.tag_id = t.tag_id " +
                 "inner join review r on r.review_id = rg.review_id " +
                 "where r.review_id = ?;";
 

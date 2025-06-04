@@ -15,6 +15,6 @@ public interface ReviewRepository {
 
     boolean deleteById(int reviewId);
 
-    //additional functions
-    List<Review> likedReviews(int userId);
+//    //additional functions
+//    List<Review> likedReviews(int userId);
 }

@@ -1,38 +1,47 @@
 package com.rateify.domain;
 
-import com.rateify.data.LikeRepository;
-import com.rateify.data.ReviewRepository;
 import com.rateify.data.UserRepository;
-import com.rateify.model.Like;
 import com.rateify.model.Review;
 import com.rateify.model.User;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
+
 
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
-    private final LikeRepository likeRepository;
-
     private final ReviewService reviewService;
     private final ValidationService<User> validator = new ValidationService<>();
 
-    public UserService(UserRepository userRepository, LikeRepository likeRepository, ReviewService reviewService) {
+    public UserService(UserRepository userRepository, ReviewService reviewService) {
         this.userRepository = userRepository;
-        this.likeRepository = likeRepository;
         this.reviewService = reviewService;
     }
 
     public List<User> findAll() {
-        return userRepository.findAll();
+        List<Review> reviews = reviewService.findAll();
+        List<User> users = userRepository.findAll();
+
+        //add user posted reviews
+        for (User user : users) {
+            List<Review> userPostedReviews =
+                    reviews.stream().filter(r -> r.getUserId() == user.getUserId()).toList();
+            user.setUserReviews(userPostedReviews);
+        }
+
+        return users;
     }
 
     public User findById(int userId) {
-        return userRepository.findById(userId);
+        //add user posted reviews
+        List<Review> postedReviews = reviewService.findAll()
+                .stream().filter(r -> r.getUserId() == userId).toList();
+
+        User user = userRepository.findById(userId);
+        user.setUserReviews(postedReviews);
+        return user;
     }
 
     public User findByUserName(String username) {
@@ -53,7 +62,7 @@ public class UserService {
             return result;
         }
 
-        //TODO: duplicate check?
+        //TODO: dup check constraints?
          duplicateCheck(user, result, "add");
 
         if (!result.isSuccess()) return result;
@@ -93,13 +102,6 @@ public class UserService {
 
     //additional operations
     public List<Review> getUserReviews(int userId) {
-        //get reviews made by user
-        return reviewService.findAll().stream().filter(r -> r.getUserId() == userId).toList();
-    }
-
-    public List<Review> getUserLikedReviews(int userId) {
-        //get user likes review_id
-        List<Like> likes = likeRepository.findByUserId(userId);
         //get reviews made by user
         return reviewService.findAll().stream().filter(r -> r.getUserId() == userId).toList();
     }

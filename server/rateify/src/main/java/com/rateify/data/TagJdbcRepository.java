@@ -48,7 +48,7 @@ public class TagJdbcRepository implements TagRepository{
     @Override
     public boolean deleteTagById(int tagId) {
         //delete tag review reference
-        jdbcTemplate.update("delete from tag_review where tag_id =?;", tagId);
+        jdbcTemplate.update("delete from review_tag where tag_id =?;", tagId);
 
         //delete tag
         return jdbcTemplate.update("delete from tag where tag_id = ?;", tagId) > 0;

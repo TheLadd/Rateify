@@ -4,7 +4,7 @@ import com.rateify.model.TagReview;
 
 import java.util.List;
 
-public interface TagReviewRepository {
+public interface ReviewTagRepository {
 
     List<TagReview> findAll();
 
