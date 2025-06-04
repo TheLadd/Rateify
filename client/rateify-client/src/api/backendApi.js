@@ -115,3 +115,19 @@ export function postUser(user) {}
 export function putUser(user) {}
 
 export function deleteUser(user) {}
+
+
+// Register User
+export async function registerUser(user) {
+  const response = await fetch("http://localhost:8080/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(user),
+  });
+
+  if (!response.ok) {
+    throw new Error("Registration failed");
+  }
+
+  return await response.json();
+}
