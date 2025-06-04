@@ -48,15 +48,15 @@ public class SecurityConfig {
                 // Disable CSRF because we are using stateless JWT tokens (no sessions)
                 .csrf(csrf -> csrf.disable())
 
+                .cors().and()
+
                 // Define authorization rules for HTTP requests
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/authenticate").permitAll() // Allow unauthenticated access to /authenticate (login)
-                        .requestMatchers("/refresh_token").authenticated() // Require authentication to refresh JWT tokens
-                        .requestMatchers(HttpMethod.GET, "/test-endpoint", "//*").permitAll() // Allow public GET requests to these paths
-                        .requestMatchers(HttpMethod.POST, "/").hasAnyRole("USER", "ADMIN") // POST requires USER or ADMIN role
-                        .requestMatchers(HttpMethod.PUT, "//*").hasAnyRole("USER", "ADMIN") // PUT requires USER or ADMIN role
-                        .requestMatchers(HttpMethod.DELETE, "/protected-endpoint").hasRole("ADMIN") // DELETE requires ADMIN role only
-                        .anyRequest().authenticated() // Any other request requires authentication
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/authenticate").permitAll()
+                        .requestMatchers("/refresh_token").authenticated()
+                        .requestMatchers("/api/review/**").permitAll()  // ✅ allow anonymous access
+                        .anyRequest().authenticated()
                 )
 
                 // Add the JWT token filter before processing requests
