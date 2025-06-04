@@ -55,7 +55,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/authenticate").permitAll()
                         .requestMatchers("/refresh_token").authenticated()
-                        .requestMatchers("/api/review/**").permitAll()  // ✅ allow anonymous access
+                        .requestMatchers("/api/**").permitAll()  // ✅ allow anonymous access
                         .anyRequest().authenticated()
                 )
 

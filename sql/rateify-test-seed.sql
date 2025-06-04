@@ -1,5 +1,6 @@
 use rateify;
 
+
 /* Lookup Table Data */
 insert into `audit_action` (name) values
 	("EDIT"),
