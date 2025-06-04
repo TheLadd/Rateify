@@ -17,7 +17,8 @@ export default function UserProfile() {
 
     const navigate = useNavigate();
 
-    const { id } = useParams(); //get id of current user
+    // const { id } = useParams(); //get id of current 
+    const id = 1;
 
 
     //to render user data when editing/updating
@@ -58,7 +59,7 @@ export default function UserProfile() {
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify(user)
+            body: JSON.stringify(userProfile)
         };
 
         //make update call to backend api

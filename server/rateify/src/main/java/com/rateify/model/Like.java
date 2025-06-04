@@ -1,11 +1,21 @@
 package com.rateify.model;
 
+import com.rateify.domain.ErrorMessageUtil;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
 import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Like {
+
+    @Positive(message = ErrorMessageUtil.userIdShouldBePositive)
     int userId;
+
+    @Positive(message = ErrorMessageUtil.reviewIdShouldBePositive)
     int reviewId;
+
+    @NotNull(message = ErrorMessageUtil.likedOn)
     LocalDateTime likedOn;
 
 

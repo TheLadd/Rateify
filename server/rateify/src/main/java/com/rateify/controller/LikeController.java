@@ -1,0 +1,31 @@
+package com.rateify.controller;
+
+import com.rateify.domain.LikeService;
+import com.rateify.domain.Result;
+import com.rateify.model.Like;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@CrossOrigin(origins = {})  // TODO
+@RequestMapping("/api/like")
+public class LikeController {
+
+    private final LikeService likeService;
+
+    public LikeController(LikeService likeService) {
+        this.likeService = likeService;
+    }
+
+    @PostMapping
+    public ResponseEntity<Object> addLike(@RequestBody Like like) {
+        Result<Like> result = likeService.add(like);
+        return result.isSuccess() ? new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED) : ErrorResponse.build(result);
+    }
+
+    @DeleteMapping
+    public ResponseEntity<?> deleteLike(@RequestBody Like like) {
+        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+    }
+}
