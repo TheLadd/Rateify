@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = {})  // TODO
+@CrossOrigin(origins = "*")  // TODO
 @RequestMapping("/api/review")
 public class ReviewController {
     private final ReviewService reviewService;

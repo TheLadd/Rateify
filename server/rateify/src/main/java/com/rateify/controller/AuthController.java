@@ -13,6 +13,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
@@ -23,10 +24,12 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RestController
+@RequestMapping("/api/auth")
 public class AuthController {
     private final AuthenticationManager authenticationManager; // Spring Security manager to authenticate users
     private final JwtConverter converter; // To create JWT tokens on successful auth
     private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
     private final RestTemplate restTemplate = new RestTemplate();
 
     // These values should be configured in your application.properties or environment variables
@@ -39,10 +42,11 @@ public class AuthController {
 //    @Value("${spotify.redirect.uri}")
 //    private String spotifyRedirectUri;
 
-    public AuthController(AuthenticationManager authenticationManager, JwtConverter converter, UserRepository userRepository) {
+    public AuthController(AuthenticationManager authenticationManager, JwtConverter converter, UserRepository userRepository, PasswordEncoder passwordEncoder) {
         this.authenticationManager = authenticationManager;
         this.converter = converter;
         this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     /**
@@ -77,6 +81,42 @@ public class AuthController {
         // Return 403 Forbidden if authentication fails
         return new ResponseEntity<>(HttpStatus.FORBIDDEN);
     }
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(@RequestBody Map<String, String> payload) {
+        String username = payload.get("username");
+        String email = payload.get("email");
+        String password = payload.get("password");
+        String firstName = payload.get("firstName");
+        String lastName = payload.get("lastName");
+
+        if (username == null || email == null || password == null || firstName == null || lastName == null) {
+            return ResponseEntity.badRequest().body("Missing required fields.");
+        }
+
+        if (userRepository.findByUserName(username) != null) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body("Username already exists.");
+        }
+
+        String hashedPassword = passwordEncoder.encode(password);
+
+        com.rateify.model.User newUser = new com.rateify.model.User();
+        newUser.setUsername(username);
+        newUser.setEmail(email);
+        newUser.setPasswordHash(hashedPassword);
+        newUser.setFirstName(firstName);
+        newUser.setLastName(lastName);
+        newUser.setAdmin(false);
+
+        userRepository.add(newUser);
+
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "User registered successfully");
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+
 //
 //    /**
 //     * GET /spotify/login

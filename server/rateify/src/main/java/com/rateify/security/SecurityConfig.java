@@ -3,6 +3,7 @@ package com.rateify.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
@@ -17,7 +18,16 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
+
+import java.util.List;
+
+import static org.springframework.security.config.Customizer.withDefaults;
 
 @Configuration
 @EnableWebSecurity
@@ -48,15 +58,14 @@ public class SecurityConfig {
                 // Disable CSRF because we are using stateless JWT tokens (no sessions)
                 .csrf(csrf -> csrf.disable())
 
+                .cors(withDefaults()) // <- this enables the corsConfigurationSource bean
+
                 // Define authorization rules for HTTP requests
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/authenticate").permitAll() // Allow unauthenticated access to /authenticate (login)
-                        .requestMatchers("/refresh_token").authenticated() // Require authentication to refresh JWT tokens
-                        .requestMatchers(HttpMethod.GET, "/test-endpoint", "//*").permitAll() // Allow public GET requests to these paths
-                        .requestMatchers(HttpMethod.POST, "/").hasAnyRole("USER", "ADMIN") // POST requires USER or ADMIN role
-                        .requestMatchers(HttpMethod.PUT, "//*").hasAnyRole("USER", "ADMIN") // PUT requires USER or ADMIN role
-                        .requestMatchers(HttpMethod.DELETE, "/protected-endpoint").hasRole("ADMIN") // DELETE requires ADMIN role only
-                        .anyRequest().authenticated() // Any other request requires authentication
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/review/**").permitAll()  // ✅ allow anonymous access
+                        .anyRequest().authenticated()
                 )
 
                 // Add the JWT token filter before processing requests
@@ -67,6 +76,10 @@ public class SecurityConfig {
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 )
                 .authenticationProvider(authenticationProvider());
+
+        http.exceptionHandling(exception -> exception
+                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+        );
 
         // Build and return the configured SecurityFilterChain
         return http.build();
@@ -101,6 +114,19 @@ public class SecurityConfig {
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
+    }
+
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of("http://localhost:3000")); // ✅ your frontend origin
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        config.setAllowedHeaders(List.of("*"));
+        config.setAllowCredentials(true);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return source;
     }
 
     // hard coded user object used for testing purposes without a database
