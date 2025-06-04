@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-function UserProfile() {
+export default function UserProfile() {
 
 
     //set state
@@ -142,6 +142,15 @@ function UserProfile() {
                 </fieldset>
             </form>
 
+            {/* submit/cancel buttons */}
+            <fieldset className="form-group">
+                <div className="text-center">
+                    <button type="submit" className="btn btn-success mr-4 mt-4">
+                        {'Update User Profile'}
+                    </button>
+                    <Link type="button" className="btn btn-danger mt-4" to={`/user/${userProfile.userId}`}>Cancel</Link>
+                </div>
+            </fieldset>
 
         </section>
         
@@ -149,4 +158,4 @@ function UserProfile() {
     )
 }
 
-export default UserProfile;
+// export default UserProfile;

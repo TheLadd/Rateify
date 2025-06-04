@@ -4,6 +4,7 @@ import Navbar from "./component/Navbar";
 import LoginForm from "./component/LoginForm";
 import HomePage from "./component/HomePage";
 import RegisterForm from "./component/RegisterForm";
+import UserProfile from "./component/UserProfileForm";
 
 export default function App() {
   const [jwt, setJwt] = useState(localStorage.getItem("jwt"));
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
           <Route path="/register" element={<RegisterForm />} />
           <Route path="*" element={<Navigate to="/" />} />
+          <Route path="/user/edit/:id" element={<UserProfile />} />
         </Routes>
       </div>
     </Router>
