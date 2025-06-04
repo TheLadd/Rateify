@@ -8,6 +8,12 @@ export default function Navbar({ currentUser, onLogout }) {
     navigate("/");
   }
 
+  // Stub for now — replace with your Spotify OAuth flow handler
+  function handleLinkSpotify() {
+    // For now just navigate to /link-spotify or start OAuth here
+    navigate("/link-spotify");
+  }
+
   return (
     <nav className="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
       <div className="container">
@@ -32,6 +38,17 @@ export default function Navbar({ currentUser, onLogout }) {
                     Welcome, <strong>{currentUser}</strong>
                   </span>
                 </li>
+
+                {/* Spotify link button */}
+                <li className="nav-item me-3">
+                  <button
+                    onClick={handleLinkSpotify}
+                    className="btn btn-success btn-sm"
+                  >
+                    Link Spotify Account
+                  </button>
+                </li>
+
                 <li className="nav-item">
                   <button
                     onClick={handleLogout}

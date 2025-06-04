@@ -4,6 +4,10 @@ import Navbar from "./component/Navbar";
 import LoginForm from "./component/LoginForm";
 import HomePage from "./component/HomePage";
 import RegisterForm from "./component/RegisterForm";
+import AdminPage from "./component/AdminPage";
+import { getUserFromToken } from "./context/AuthContext";
+import AccessDenied from "./component/AccessDenied";
+import RequireAdmin from "./component/RequireAdmin";
 
 export default function App() {
   const [jwt, setJwt] = useState(localStorage.getItem("jwt"));
@@ -41,7 +45,15 @@ export default function App() {
           <Route path="/" element={<HomePage currentUser={currentUser} />} />
           <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
           <Route path="/register" element={<RegisterForm />} />
-          <Route path="*" element={<Navigate to="/" />} />
+          <Route path="/access-denied" element={<AccessDenied />} />
+          <Route
+            path="/admin"
+            element={
+              <RequireAdmin>
+                <AdminPage />
+              </RequireAdmin>
+            }
+          />
         </Routes>
       </div>
     </Router>

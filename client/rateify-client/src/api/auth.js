@@ -1,5 +1,3 @@
-// src/api/auth.js
-
 const BASE_URL = "http://localhost:8080/api/auth";
 
 export async function loginUser(username, password) {
