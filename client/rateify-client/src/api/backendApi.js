@@ -108,7 +108,22 @@ export function deleteReview(reviewId) {
 
 
 // *------------------ User ------------------* 
-export function getAllUsers() {}
+const userEndpoint = `${backendApiUrl}/user`;
+function rejectUserNotFound(userId) {
+        return Promise.reject(`404: User With ID:${userId} Not Found`); 
+}
+
+export function getAllUsers() {
+    return fetch(userEndpoint)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        });
+}
 
 export function getUserById(userId) {}
 
