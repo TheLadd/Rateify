@@ -150,7 +150,8 @@ begin
 
 	insert into `review` (user_id, music_id, message, posted_on, rating) values
 		(1, 1, "Great song about yearning and how it can lead us to give up too much of ourselves in the pursuit of love.", "2025-06-01 14:22:36", 4),
-		(3, 1, "Solid song! Love it!", "2025-07-01 10:30:36", 3);
+		(3, 1, "Solid song! Love it!", "2025-07-01 10:30:36", 3),
+		(3, 2, "Emineeeem!", "2025-10-01 12:30:36", 5);
 
         insert into audit_action (`name`) values
         ('CREATE'),
@@ -164,8 +165,19 @@ begin
 		(1, 1, "2025-06-02 01:01:01"),
 		(1, 2, "2025-06-02 01:01:01"),
 		(2, 2, "2025-06-02 01:01:01"),
+		(2, 3, "2025-06-02 01:01:01"),
 		(3, 2, "2025-06-02 01:01:01"),
 		(3, 1, "2025-06-01 15:47:12");
+    
+    
+    insert into tag (`name`) values
+		('calm'),
+		('light'),
+		('cozy');
+    
+	insert into review_tag (review_id, tag_id) values
+		(2,3),
+        (1,2);
 
  end //
  
@@ -174,9 +186,37 @@ begin
 select * from audit;
 select * from review;
 select * from music;
+select * from tag;
+select * from review_tag;
 select * from user;
+select * from `like`;
 select user_id, review_id, liked_at from `like` where review_id = 2;
 
 -- delete r from review r
 -- inner join music m on r.music_id = m.music_id
 -- where m.music_id = 1;
+
+-- delete l from `like` l 
+--         inner join (
+--         select r.review_id from review r
+--         inner join user u on r.user_id = u.user_id
+--         where u.user_id = 3
+--         ) c on l.review_id = c.review_id;
+
+-- delete l from `like` l 
+-- inner join review r on r.review_id = l.review_id 
+-- inner join user u on u.user_id = l.user_id
+-- where u.user_id = 2;
+-- delete from user where user_id = 4;
+
+-- select t.tag_id, t.name from tag t
+-- inner join review_tag tg on tg.tag_id = t.tag_id 
+-- inner join review r on tg.review_id = r.review_id;
+
+
+
+-- select r.review_id, r.user_id, r.music_id, r.rating, r.message, r.posted_on
+--                 from review r
+--                 inner join user u on l.user_id = u.user_id 
+--                 inner join `like` l on l.review_id = r.review_id
+--                 where u.user_id = 3;
