@@ -5,7 +5,9 @@ import ReviewCardList from "./ReviewCardList";
 function UserProfilePage() {
 
     //set state
-    const [userProfile, setUserProfile] = useState(null);
+    const [userProfile, setUserProfile] = useState("");
+    // const currentUser = localStorage.getItem(user);
+
     //base url
     const base_url = "http://localhost:8080/api/user";
 
@@ -39,25 +41,48 @@ function UserProfilePage() {
     }, [id]);
 
 
-    //
+    //delete user profile
+    const handleDeleteUser = (user) => {
+        
+        if (
+            window.confirm(`Are you sure you want to delete your profile?`)
+        ) {
+            const init = {
+                method: 'DELETE'
+            };
+
+            fetch(`${base_url}/${user.userId}`, init)
+                .then(response => {
+                    if(response.status === 204) {
+                        navigate('/login')
+                    }
+                    else {
+                        return Promise.reject(UNEXPECTED_STATUC(response.status));
+                    }
+                })
+                .catch(console.log)
+        }
+
+    }
 
     return (
         <>
         <section>
             <div className="text-center">
-                <h2>
-                    {`${userProfile.userName}`}
-                </h2>
+                <h1>My Profile</h1>
+                <h1>
+                    {`${userProfile.username}`}
+                </h1>
                 <h3>
-                    {`${userProfile.firstname} ${userProfile.lastname}
-                     ${userProfile.email}`}
+                    {`${userProfile.firstName} ${userProfile.lastName}`}
                 </h3>
+                <h3>{`${userProfile.email}`}</h3>
                 <Link className="btn btn-success mb-4" to={`/user/edit/${userProfile.userId}`}>Edit User Profile</Link>
             </div>
             <div className="container">
                 <ReviewCardList reviews={userProfile.userReviews} />
             </div>
-            <button className="btn btn-danger" onClick={() => handleDeleteUser(userProfile.userId)}>Delete</button>
+            <button className="btn btn-danger" onClick={() => handleDeleteUser(userProfile)}>Delete Account</button>
         </section>
         </>
     )

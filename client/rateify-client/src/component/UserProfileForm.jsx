@@ -1,12 +1,22 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-export default function UserProfile() {
-
+export default function UserProfileForm() {
+    const DEFAULT_USER = {
+        username: "",
+        passwordHash: "",
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: ""
+    };
 
     //set state
-    const [userProfile, setUserProfile] = useState();
+    const [userProfile, setUserProfile] = useState("");
     const [errors, setErrors] = useState([]);
+    
+    //current user
+    // const currentUser = localStorage.getItem(user);
 
     //base url
     const base_url = "http://localhost:8080/api/user";
@@ -17,8 +27,8 @@ export default function UserProfile() {
 
     const navigate = useNavigate();
 
-    const { id } = useParams(); //get id of current 
-    // const id = 1;
+    // const { id } = useParams(); //get id of current 
+    const id = 1;
 
 
     //to render user data when editing/updating
@@ -37,7 +47,10 @@ export default function UserProfile() {
                     setUserProfile(data);
                 })
                 .catch(console.log)
-        } 
+        }
+        else {
+            setUserProfile(DEFAULT_USER)
+        }
     }, [id]);
 
 
@@ -96,12 +109,8 @@ export default function UserProfile() {
         <section>
             <div className="mb-3 text-center">
                 <h2>
-                    {`${userProfile.username}`}
+                    {'Update Profile'}
                 </h2>
-                <h3>
-                    {`${userProfile.firstname} ${userProfile.lastname}
-                     ${userProfile.email}`}
-                </h3>
             </div>
 
             {/* errors */}
@@ -121,7 +130,7 @@ export default function UserProfile() {
             <form onSubmit={updateUserProfile}>
                 <fieldset className="form-group">
                     <label htmlFor="firstname">First Name</label>
-                    <input id="firstname" name="firstname" type="text" className="form-control" value={userProfile.firstname} onChange={handlechange}></input>
+                    <input id="firstname" name="firstname" type="text" className="form-control" value={userProfile.firstname} onChange={handleChange}></input>
                 </fieldset>
                 <fieldset className="form-group">
                     <label htmlFor="lastname">Last Name</label>

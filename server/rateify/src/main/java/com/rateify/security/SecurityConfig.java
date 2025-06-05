@@ -63,7 +63,7 @@ public class SecurityConfig {
                 // Define authorization rules for HTTP requests
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers("/api/auth/**").permitAll()
+                        .requestMatchers("/api/**").permitAll()
                         .requestMatchers("/api/review/**").permitAll()  // ✅ allow anonymous access
                         .anyRequest().authenticated()
                 )

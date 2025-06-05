@@ -12,8 +12,9 @@ export default function HomePage({ currentUser }) {
     </div>
 
     <section>
-      <UserProfilePage />
-      <LoginForm />
+      <UserProfile />
+      {/* <UserProfilePage /> */}
+      {/* <LoginForm /> */}
     </section>
     </>
   );
