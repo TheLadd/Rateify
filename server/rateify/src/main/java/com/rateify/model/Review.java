@@ -1,10 +1,16 @@
 package com.rateify.model;
 
-import com.rateify.domain.ErrorMessageUtil;
-
-import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.rateify.domain.ErrorMessageUtil;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 public class Review {
 
@@ -26,6 +32,7 @@ public class Review {
     private int likes;
 
     @NotNull(message = ErrorMessageUtil.postedOnRequired)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime postedOn;
 
     private List<Tag> tags; // populated from our bridge table

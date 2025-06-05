@@ -4,6 +4,10 @@ import Navbar from "./component/Navbar";
 import LoginForm from "./component/LoginForm";
 import HomePage from "./component/HomePage";
 import RegisterForm from "./component/RegisterForm";
+import Feed from "./component/Feed";
+// import { testSuite } from "./api/backendApiTest";
+import {getClientCredentialsToken, searchForMusic} from "./api/spotifyApi";
+import Search from "./component/Search";
 import UserProfile from "./component/UserProfileForm";
 import UserProfilePage from "./component/UserProfilePage";
 
@@ -43,6 +47,8 @@ export default function App() {
           <Route path="/" element={<HomePage currentUser={currentUser} />} />
           <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
           <Route path="/register" element={<RegisterForm />} />
+          <Route path="/feed" element={<Feed />} />
+          <Route path="/search" element={<Search />} />
           <Route path="*" element={<Navigate to="/" />} />
           <Route path="/user/edit/:id" element={<UserProfile />} />
         </Routes>

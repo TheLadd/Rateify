@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@CrossOrigin(origins = {})  // TODO
+@CrossOrigin(origins = {"http://localhost:3000"})  // TODO
 @RequestMapping("/api/music")
 public class MusicController {
 
