@@ -4,7 +4,7 @@ export default function MusicCardList({musics}) {
     return (
         <ul>
             {musics.map(music => <MusicCard 
-                key={music.musicId ? music.musicId : music.spotifyUri} 
+                key={(music.musicId && music.musicId !== -1) ? music.musicId : music.spotifyUri} 
                 music={music} 
             />)}
         </ul>

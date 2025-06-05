@@ -8,6 +8,7 @@ export default function ReviewCardList({ reviews }) {
   const [musics, setMusics] = useState({});
   const [likesCounts, setLikesCounts] = useState({});
 
+  console.log(reviews);
   useEffect(() => {
     const userIds = [...new Set(reviews.map((r) => r.userId))];
     getUsersByIds(userIds).then((users) => {
@@ -31,22 +32,28 @@ export default function ReviewCardList({ reviews }) {
     getLikesCounts(reviewIds).then(setLikesCounts);
   }, [reviews]);
 
-  return (
-    <ul>
-      {reviews.map((review) => (
-        <ReviewCard
-          key={review.reviewId}
-          review={review}
-          user={users[review.userId]}
-          music={musics[review.musicId]}
-          likesCount={likesCounts[review.reviewId] || 0}
-          refreshLikes={() => {
-            getLikesCounts([review.reviewId]).then((counts) =>
-              setLikesCounts((prev) => ({ ...prev, ...counts }))
-            );
-          }}
-        />
-      ))}
-    </ul>
+    return (
+    <div className="container-fluid px-3 px-md-5">
+      <div className="row justify-content-center g-4">
+        {reviews.map((review) => (
+          <div
+            key={review.reviewId}
+            className="col-12 col-md-6 col-lg-4 d-flex"
+          >
+            <ReviewCard
+              review={review}
+              user={users[review.userId]}
+              music={musics[review.musicId]}
+              likesCount={likesCounts[review.reviewId] || 0}
+              refreshLikes={() => {
+                getLikesCounts([review.reviewId]).then((counts) =>
+                  setLikesCounts((prev) => ({ ...prev, ...counts }))
+                );
+              }}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

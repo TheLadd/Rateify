@@ -18,23 +18,27 @@ import { testSuite } from "./api/backendApiTest";
 import UserProfile from "./component/UserProfileForm";
 import UserProfilePage from "./component/UserProfilePage";
 import UserProfileForm from "./component/UserProfileForm";
+import HomeRouter from "./component/HomeRouter";
+
 
 export default function App() {
   const { user, onLogin, logout } = useAuth();
+  const currentUser = user;
 
   return (
     <Router>
       <Navbar currentUser={user?.username} onLogout={logout} />
       <div className="container mt-4">
         <Routes>
-          <Route path="/" element={<HomePage currentUser={user?.username} />} />
+          <Route path="/" element={<HomeRouter currentUser={user?.username} />} />
           <Route path="/login" element={<LoginForm onLogin={onLogin} />} />
           <Route path="/register" element={<RegisterForm />} />
           <Route path="/login-success" element={<LoginSuccess />} />
           <Route path="/access-denied" element={<AccessDenied />} />
           <Route path="/feed" element={<Feed />} />
           <Route path="/search" element={<Search />} />
-          <Route path="/review/form" element={<ReviewSubmission currentUser={user} music={null}/>} />
+          <Route path="/review/form" element={<ReviewSubmission currentUser={currentUser} />} />
+          <Route path="/review/form/:reviewId" element={<ReviewSubmission currentUser={currentUser} />} />
           <Route path="*" element={<Navigate to="/" />} />
           <Route
             path="/admin"

@@ -22,9 +22,14 @@ public class LikeController {
     }
 
     @PostMapping
-    public ResponseEntity<Object> addLike(@RequestBody Like like) {
+    public ResponseEntity<?> addLike(@RequestBody Like like) {
         Result<Like> result = likeService.add(like);
-        return result.isSuccess() ? new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED) : ErrorResponse.build(result);
+
+        if (!result.isSuccess()) {
+            return ResponseEntity.badRequest().body(result.getErrorMessages());
+        }
+
+        return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);
     }
 
     @DeleteMapping
@@ -32,8 +37,8 @@ public class LikeController {
         return likeService.deleteLike(like) ? new ResponseEntity<>(HttpStatus.NO_CONTENT) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
-    @GetMapping("/count")
-    public ResponseEntity<Integer> getLikesCount(@RequestParam int reviewId) {
+    @GetMapping("/count/{reviewId}")
+    public ResponseEntity<Integer> getLikeCount(@PathVariable int reviewId) {
         int count = likeService.countLikesByReviewId(reviewId);
         return ResponseEntity.ok(count);
     }

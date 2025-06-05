@@ -1,26 +1,73 @@
-import { useState } from "react";
-import { postReview, putReview } from "../api/backendApi";
+import { useEffect, useState } from "react";
+import { getMusicBySpotifyUri, getReviewById, postMusic, postReview, putReview } from "../api/backendApi";
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import MusicCard from "./MusicCard";
 import Errors from "./Errors";
 import Music from "../api/Music";
+import { useAuth } from "../context/AuthContext";
 
 export default function ReviewSubmission() {
+    // Misc. Hooks
+    const navigate = useNavigate();
     const location = useLocation();
-    const music = Music.from(location.state);
+    const { userObject: activeUser } = useAuth();
+    
+    console.log(location);
+    // States
     const initReview = {
         rating: 0,
         message: ""
     };
-
-    console.log(location);
-    
-    const navigate = useNavigate();
+    const initMusic = Music.from(location.state);
     const {id} = useParams();
+    const [music, setMusic] = useState(initMusic);
     const [review, setReview] = useState(initReview);
     const [errors, setErrors] = useState([]);
 
+    console.log("Initial Music:");
+    console.log(music);
 
+    useEffect(() => {
+        const hackyMusic = Music.from(location.state);  // Avoids making this call anytime any attribute of music is changed
+        getMusicBySpotifyUri(hackyMusic.spotifyUri)
+            .then(data => {
+                // If song isn't found, post it
+                if (!data) {
+                    hackyMusic.musicId = undefined;
+                    postMusic(hackyMusic)
+                        .then(d => {
+                            if (d.musicId) {
+                                const postedMusic = Music.from(d);
+                                setMusic(postedMusic);
+                            }
+                            else {
+                                // Error on post music...
+                                console.log("Error posting music!")
+                                console.log(d);
+                            }
+                        })
+                }
+
+                // If it is, attach its musicId here
+                else {
+                    const existingMusic = Music.from({...hackyMusic});
+                    existingMusic.musicId = data.musicId;
+                    setMusic(existingMusic);
+                }
+            })
+            .catch(console.log);
+    }, []);
+
+    useEffect(() => {
+        if (id) {
+            getReviewById(id)
+                .then(setReview)
+                .catch(console.log);
+        } 
+    }, [id]);
+
+
+    // Form Handlers
     const handleFormChange = (event) => {
         const newReview = {...review};
         newReview[event.target.name] = event.target.value;
@@ -28,15 +75,20 @@ export default function ReviewSubmission() {
     };
 
 
-    const handleFormSubmit = (event) => {
+    const handleFormSubmit = async (event) => {
         event.preventDefault();
-
-
         
+        if (!activeUser) {
+            setErrors(["Please sign in to submit a review!"]);
+            return;
+        }
+
         if (!id) {
-            review.userId = 1;
+            let postedOnString = new Date().toISOString().substring(0, 16);
+            postedOnString = postedOnString.substring(0, 10) + " " + postedOnString.substring(11, 16);
+            review.userId = activeUser.userId;  
             review.musicId = music.musicId;
-            review.postedOn = Date.now();
+            review.postedOn = postedOnString;
         }
 
         (id ? putReview(review) : postReview(review))
@@ -51,7 +103,6 @@ export default function ReviewSubmission() {
     };
 
 
-
     return (
         <>
             <header>
@@ -60,7 +111,7 @@ export default function ReviewSubmission() {
 
             { errors.length > 0 && (<Errors errors={errors} />)}
 
-            <MusicCard music={music} />
+            {music && <MusicCard music={music} />}
 
             <form onSubmit={handleFormSubmit}>
                 <fieldset className="form-group">

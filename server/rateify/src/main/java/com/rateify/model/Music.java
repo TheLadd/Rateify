@@ -1,5 +1,6 @@
 package com.rateify.model;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.rateify.domain.ErrorMessageUtil;
 
 import jakarta.validation.constraints.*;
@@ -23,6 +24,7 @@ public class Music {
     private String genre;
 
     @NotNull(message = ErrorMessageUtil.releaseDateRequired)
+    @JsonFormat(pattern = "yyyy-MM-dd")
     private LocalDate releaseDate;
 
     @Size(max = 255, message = ErrorMessageUtil.spotifyUriTooLong)
