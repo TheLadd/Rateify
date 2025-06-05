@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import ReviewCard from "./ReviewCard";
 import {  getLikesCounts, getMusicById } from "../api/backendApi";
 import { useAuth } from "../context/AuthContext";
+import Music from "../api/Music";
 
 export default function UserProfilePage() {
 
