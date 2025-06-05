@@ -10,7 +10,7 @@ export default function Search() {
     const [albums, setAlbums] = useState([]);
     const [tracks, setTracks] = useState([]);
     const [users, setUsers] = useState([]);
-    const [currentCategory, setCurrentCategory] = useState(0);
+    const [currentCategory, setCurrentCategory] = useState(-1);
 
     function handleSearchCriteriaChange(event) {
         setSearchCriteria(event.target.value);
@@ -33,6 +33,8 @@ export default function Search() {
 
                 const newTracks = result.tracks.items.map(track => Music.from(track))
                 setTracks(newTracks);
+
+                setCurrentCategory(0);
             })
             .catch(console.log);
     }
@@ -60,11 +62,13 @@ export default function Search() {
             </fieldset>
         </form>
 
-        <section>
-            <button onClick={() => setCurrentCategory(0)}>Artists</button>
-            <button onClick={() => setCurrentCategory(1)}>Albums</button>
-            <button onClick={() => setCurrentCategory(2)}>Tracks</button>
-        </section>
+        {currentCategory !== -1 && (
+            <section id="categoryButtons">
+                <button onClick={() => setCurrentCategory(0)}>Artists</button>
+                <button onClick={() => setCurrentCategory(1)}>Albums</button>
+                <button onClick={() => setCurrentCategory(2)}>Tracks</button>
+            </section>
+        )}
 
         {currentCategory === 0 && (
             <section id="artistResults">
