@@ -8,6 +8,8 @@ import Feed from "./component/Feed";
 // import { testSuite } from "./api/backendApiTest";
 import {getClientCredentialsToken, searchForMusic} from "./api/spotifyApi";
 import Search from "./component/Search";
+import ReviewSubmission from "./component/ReviewSubmission";
+import { testSuite } from "./api/backendApiTest";
 
 export default function App() {
   const [jwt, setJwt] = useState(localStorage.getItem("jwt"));
@@ -47,6 +49,7 @@ export default function App() {
           <Route path="/register" element={<RegisterForm />} />
           <Route path="/feed" element={<Feed />} />
           <Route path="/search" element={<Search />} />
+          <Route path="/review/form" element={<ReviewSubmission currentUser={currentUser} music={null}/>} />
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
       </div>

@@ -97,15 +97,15 @@ export function testSuite() {
 
 
     // Find User By Id
-    // getUserById(1)
-    //     .then(data => {
-    //         console.log("Get User By ID Succeeded:")
-    //         console.log(data);
-    //     })
-    //     .catch(reject => {
-    //         console.log("Get User By ID Failed:")
-    //         console.log(reject);
-    //     })
+    getUserById(1)
+        .then(data => {
+            console.log("Get User By ID Succeeded:")
+            console.log(data);
+        })
+        .catch(reject => {
+            console.log("Get User By ID Failed:")
+            console.log(reject);
+        })
 
     
     // Post User
@@ -159,15 +159,15 @@ export function testSuite() {
 
 
     // Find All Music
-    getAllMusic()
-        .then(data => {
-            console.log("Find Music Succeeded:")
-            console.log(data);
-        })
-        .catch(reject => {
-            console.log("Find Music Failed:")
-            console.log(reject);
-        });
+    // getAllMusic()
+    //     .then(data => {
+    //         console.log("Find Music Succeeded:")
+    //         console.log(data);
+    //     })
+    //     .catch(reject => {
+    //         console.log("Find Music Failed:")
+    //         console.log(reject);
+    //     });
 
     // Find Music By ID
     // getMusicById(1)
