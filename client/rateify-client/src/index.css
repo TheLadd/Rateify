@@ -734,3 +734,34 @@ code {
   margin-bottom: 1.5rem;
   border-radius: 6px;
 }
+
+
+.access-denied-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #0f0f0f;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.access-denied-card {
+  max-width: 420px;
+  width: 100%;
+  padding: 2rem;
+  background-color: #1a1a1a;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #00ff8899;
+}
+
+.access-denied-title {
+  color: #00ff88;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.access-denied-message {
+  color: #33ffaa;
+  text-align: center;
+  margin-bottom: 2rem;
+}

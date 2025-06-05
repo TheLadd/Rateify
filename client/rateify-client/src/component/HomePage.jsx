@@ -23,9 +23,6 @@ function HomePage() {
           <Link to="/register" className="btn like-btn liked">
             Sign Up
           </Link>
-          <Link to="/reviews" className="btn like-btn not-liked">
-            Browse Reviews
-          </Link>
         </div>
       </section>
 
