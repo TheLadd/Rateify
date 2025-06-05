@@ -1,3 +1,9 @@
+
+import LoginForm from "./LoginForm";
+import UserProfile from "./UserProfileForm";
+import UserProfilePage from "./UserProfilePage";
+import { useAuth } from "../context/AuthContext";
+
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -22,6 +28,7 @@ function HomePage() {
           </Link>
         </div>
       </section>
+
 
       {/* Features Section */}
       <section className="row text-center mb-5">
@@ -70,6 +77,8 @@ function HomePage() {
         </div>
       </section>
 
+
+
       {/* Spotify OAuth Tease */}
       <section className="alert spotify-alert mt-5">
         <strong>Connect your Spotify account</strong> after signing in to review your favorite music directly from your library!
@@ -93,6 +102,7 @@ function HomePage() {
       </footer>
 
     </div>
+    </>
   );
 }
 
