@@ -15,6 +15,9 @@ import {getClientCredentialsToken, searchForMusic} from "./api/spotifyApi";
 import Search from "./component/Search";
 import ReviewSubmission from "./component/ReviewSubmission";
 import { testSuite } from "./api/backendApiTest";
+import UserProfile from "./component/UserProfileForm";
+import UserProfilePage from "./component/UserProfilePage";
+import UserProfileForm from "./component/UserProfileForm";
 
 export default function App() {
   const { user, onLogin, logout } = useAuth();
@@ -41,6 +44,8 @@ export default function App() {
               </RequireAdmin>
             }
           />
+          <Route path="/user/edit/:id" element={<UserProfileForm />} />
+          <Route path="/user/:id" element={<UserProfilePage />} />
         </Routes>
       </div>
     </Router>

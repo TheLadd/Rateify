@@ -105,7 +105,7 @@ public class ReviewJdbcRepository implements ReviewRepository{
         return jdbcTemplate.update("delete from review where review_id = ?;", reviewId) > 0;
     }
 
-//    @Override
+//    @Override//TODO: CLEAN UP
 //    public List<Review> likedReviews(int userId) {
 //        final String sql = "select review_id, user_id, music_id, rating, message, posted_on " +
 //                "from review " +

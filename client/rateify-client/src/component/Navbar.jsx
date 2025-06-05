@@ -26,6 +26,7 @@ export default function Navbar() {
         <Link className="navbar-brand fw-bold" to="/">
           Rateify
         </Link>
+        {/* <Link to={`/user/${currentUser.userId}`}>My profile</Link> */}
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav ms-auto align-items-center">
             {!user ? (
