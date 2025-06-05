@@ -38,7 +38,7 @@ code {
   display: contents; /* so that ReviewCard <li> can be grid items */
 }
 
-/* Make sure each ReviewCard fills its grid cell nicely */
+/* This makes sure each ReviewCard fills its grid cell nicely */
 .review-list-grid > li {
   width: 100%;
   display: flex;
@@ -296,7 +296,7 @@ code {
 }
 
 .music-grid ul.music-card-list > li {
-  display: block; /* or flex if your MusicCard needs it */
+  display: block; 
   width: 100%;
 }
 
@@ -367,3 +367,32 @@ code {
   box-shadow: 0 0 12px #00ff88;
   outline: none;
 }
+
+.navbar-nav .nav-link {
+  color: #00ff88 !important;
+  font-weight: 500;
+  transition: color 0.3s ease, border-bottom 0.3s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #b3ffcc !important;
+  border-bottom: 2px solid #00ff88;
+}
+
+.navbar .btn-outline-success,
+.navbar .btn-outline-danger {
+  transition: all 0.3s ease;
+}
+
+.navbar .btn-outline-success:hover {
+  background-color: #00ff88;
+  color: #0f0f0f;
+}
+
+.navbar .btn-outline-danger:hover {
+  background-color: #ff4d4f;
+  color: white;
+}
+

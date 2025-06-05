@@ -102,7 +102,6 @@ function HomePage() {
       </footer>
 
     </div>
-    
   );
 }
 

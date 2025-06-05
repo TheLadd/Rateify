@@ -1,17 +1,11 @@
 import MusicCard from "./MusicCard";
 import { useState, useEffect } from "react";
-import { addLikeToReview, getLikesCount } from "../api/backendApi";
+import { addLikeToReview, deleteReview, getLikesCount } from "../api/backendApi";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router";
 
 export default function ReviewCard({ review, user, music, likesCount }) {
-  console.log(review);
-  console.log(user);
-
   const { userObject: activeUser } = useAuth();
-
-  console.log(activeUser);
-
   const [likes, setLikes] = useState(likesCount || 0);
   const [hasLiked, setHasLiked] = useState(
     review.likedUserIds?.includes(activeUser?.userId) || false
@@ -51,6 +45,12 @@ export default function ReviewCard({ review, user, music, likesCount }) {
     }
   }
 
+  async function handleDelete(reviewId) {
+    deleteReview(reviewId)
+      .then(() => {window.location.reload()})
+      .catch(console.log);
+  }
+
   return (
     <div
       className="review-card card shadow-sm border-0"
@@ -66,7 +66,14 @@ export default function ReviewCard({ review, user, music, likesCount }) {
 
         {music && <div className="mt-3"><MusicCard music={music} /></div>}
 
-        <p className="card-text review-message mt-3">{review.message}</p>
+        <p className="card-text review-message mt-3">
+          {[...Array(5)].map((_, i) => (
+            <span key={i} style={{ color: i < review.rating ? "#FFD700" : "#444" }}>
+              ★
+            </span>
+          ))}
+        </p>
+        <p className="card-text review-message mt-1">{review.message}</p>
       </div>
 
       <div className="d-flex align-items-center justify-content-between mt-4">
@@ -80,16 +87,21 @@ export default function ReviewCard({ review, user, music, likesCount }) {
         </button>
 
         {activeUser && user && activeUser.userId === user.userId && (
-          // <button className="btn btn-outline-light options-btn">
-          //   Options
-          // </button>
-          <Link 
-            to={`/review/form/${review.reviewId}`}
-            state={music}
-            className="btn write-review-btn"
-          >
-            Edit
-          </Link>
+          <>
+            <Link 
+              to={`/review/form/${review.reviewId}`}
+              state={music}
+              className="btn btn-outline-warning"
+            >
+              Edit
+            </Link>
+            <button 
+              className="btn btn-outline-danger"
+              onClick={() => {handleDelete(review.reviewId)}}
+            >
+                Delete
+            </button>
+          </>
         )}
       </div>
 
