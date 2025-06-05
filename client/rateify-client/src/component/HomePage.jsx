@@ -1,8 +1,8 @@
 import { useAuth } from "../context/AuthContext"
 
 export default function HomePage() {
-  const { user } = useAuth();
-
+  const { user, userObject } = useAuth();
+  
   return (
     <div className="text-center mt-5">
       <h1>Welcome to Rateify</h1>
