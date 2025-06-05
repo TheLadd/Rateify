@@ -24,7 +24,7 @@ export default function RegisterForm() {
     try {
       const response = await registerUser(formData);
       console.log("User created:", response);
-      navigate("/"); // or wherever you want to redirect
+      navigate("/"); // or wherever 
     } catch (err) {
       console.error("Registration failed:", err);
       setError("Registration failed. Please try again.");

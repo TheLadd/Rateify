@@ -1,18 +1,21 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { loginUser } from "../api/auth";
+import { useAuth } from "../context/AuthContext"; 
 
-export default function LoginForm({ onLogin }) {
+export default function LoginForm() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
+  const { onLogin } = useAuth(); 
+
   async function handleSubmit(e) {
     e.preventDefault();
     try {
       const token = await loginUser(username, password);
-      onLogin(token); // updates jwt + currentUser in App
+      onLogin(token); 
       navigate("/");
     } catch (err) {
       setError("Invalid credentials");

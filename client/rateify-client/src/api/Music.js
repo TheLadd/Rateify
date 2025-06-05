@@ -30,14 +30,19 @@ export default class Music {
             // Is not a Music object, but rather a SpotifyMusicObject.item
             return music.uri.split(":")[1];
         }
-        return music.spotifyUri.split(":")[1]; 
+        return music.spotifyUri.split(":")[1];
     }
 
     static getEndpoint(uri) {
+        if (!uri || typeof uri !== "string" || !uri.includes(":")) {
+            console.error("Invalid Spotify URI passed to getEndpoint:", uri);
+            return null;
+        }
+
         const uriComponents = uri.split(":");
         const type = uriComponents[1];
         const id = uriComponents[2];
-        return `${spotifyApiUrl}/${type}s/${id}`; 
+        return `${spotifyApiUrl}/${type}s/${id}`;
     }
 
     /* SpotifyResponseItem-or-BackendModel to FrontendModel Converters */
@@ -45,7 +50,7 @@ export default class Music {
         // Is Spotify Response Object
         if (music.uri) {
             const type = Music.typeOfMusic(music);
-            switch(type) {
+            switch (type) {
                 case "artist":
                     return Music.artistToMusic(music);
                 case "album":
@@ -62,10 +67,10 @@ export default class Music {
             return Music.backendModelToFrontendModel(music);
         }
     }
-    
+
     static backendModelToFrontendModel(music) {
         const m = new Music();
-        m.title = music.title; 
+        m.title = music.title;
         m.artist = music.artist;
         m.album = music.album;
         m.genre = music.genre;
@@ -76,7 +81,7 @@ export default class Music {
         return m;
 
     }
-    
+
     static albumToMusic(album) {
         const musicImage = album.images.find(img => img.height === 300);
         const m = new Music();
@@ -109,7 +114,7 @@ export default class Music {
     static trackToMusic(track) {
         const musicImage = track.album ? track.album.images.find(img => img.height === 300) : undefined;
         const m = new Music();
-        m.title =  track.name;
+        m.title = track.name;
         m.artist = track.artists[0].name;
         m.album = track.album.name;
         m.genre = "Unknown";

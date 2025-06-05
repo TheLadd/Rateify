@@ -24,7 +24,6 @@ public class ErrorMessageUtil {
     public static final String lastNameTooLong = "Last Name must be less than 255 characters";
     public static final String emailTooLong = "Email must be less than 255 characters";
     public static final String phoneTooLong = "Phone must be less than 20 characters";
-
     public static final String auditedOnRequired = "AuditedOn timestamp is required.";
     public static final String artistRequired = "Artist is required.";
     public static final String releaseDateRequired = "Release Date is Required";
@@ -32,10 +31,7 @@ public class ErrorMessageUtil {
     public static final String usernameRequired = "Username is required.";
     public static final String passwordRequired = "Password is required";
     public static final String emailIsRequired = "Email is required";
-
-
-
     public static final String invalidRating = "Rating should be between 1 and 5";
-
     public static final String invalidEmail = "Email must be a valid email address";
+    public static final String likedOn = "LikedOn timestamp is required.";
 }

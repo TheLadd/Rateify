@@ -306,3 +306,80 @@ export function postMusic(music) {
             }
         });
 }
+
+/* -------Likes ----------*/
+export async function addLikeToReview(reviewId, userId) {
+  console.log("Sending like for review:", reviewId, "by user:", userId);
+
+  const payload = {
+    reviewId,
+    userId,
+    likedOn: new Date().toISOString(),
+  };
+
+  const res = await fetch("http://localhost:8080/api/like", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+
+  if (!res.ok) {
+    // Try to parse error message JSON from backend
+    let errorMessage = "Failed to add like";
+    try {
+      const errorData = await res.json();
+      if (Array.isArray(errorData) && errorData.length > 0) {
+        errorMessage = errorData.join(", "); // your backend sends an array of messages
+      } else if (errorData.message) {
+        errorMessage = errorData.message;
+      }
+    } catch {
+      // fallback: do nothing
+    }
+    console.error("Like API error:", res.status, errorMessage);
+    throw new Error(errorMessage);
+  }
+
+  return await res.json();
+}
+
+
+
+
+export async function deleteLike(reviewId, userId) {
+    const response = await fetch(`${backendApiUrl}/like`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ reviewId, userId })
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to unlike review");
+    }
+}
+
+// Get likes count for a single review
+export async function getLikesCount(reviewId) {
+  const res = await fetch(`http://localhost:8080/api/like/count/${reviewId}`);
+
+  if (!res.ok) {
+    const errorText = await res.text();
+    console.error("Like count API error:", res.status, errorText);
+    throw new Error("Failed to get likes count");
+  }
+
+  return await res.json(); // should be an integer
+}
+
+
+// Get likes counts for multiple review IDs
+export async function getLikesCounts(reviewIds) {
+  const params = new URLSearchParams();
+  reviewIds.forEach(id => params.append("reviewIds", id));
+  const response = await fetch(`/api/like/counts?${params.toString()}`);
+  if (!response.ok) throw new Error("Failed to get likes counts");
+  return response.json(); // returns { [reviewId]: count }
+}
+

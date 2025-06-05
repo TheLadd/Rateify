@@ -86,7 +86,7 @@ public class UserService {
         if (!result.isSuccess()) return result;
 
         //TODO:duplicate usernames? emails?
-        duplicateCheck(user, result, "update");
+//        duplicateCheck(user, result, "update");
 
         if (!userRepository.update(user)) {
             result.addMessage(String.format("userId: %d does not exist!", user.getUserId()), ResultType.INVALID);

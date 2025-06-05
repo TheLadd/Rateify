@@ -8,6 +8,8 @@ import org.springframework.stereotype.Repository;
 import java.sql.PreparedStatement;
 import java.sql.Timestamp;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Repository
 public class LikeJdbcRepository implements LikeRepository{
@@ -69,6 +71,34 @@ public class LikeJdbcRepository implements LikeRepository{
     @Override
     public boolean deleteByUserAndReviewId(int userId, int reviewId) {
         return jdbcTemplate.update("delete from `like` where user_id = ? AND review_id = ?;", userId, reviewId) > 0;
+    }
+
+    // single count method
+    @Override
+    public int countByReviewId(int reviewId) {
+        final String sql = "select count(*) from `like` where review_id = ?;";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, reviewId);
+        return count != null ? count : 0;
+    }
+
+    // batch count method
+    @Override
+    public Map<Integer, Integer> countByReviewIds(List<Integer> reviewIds) {
+        if (reviewIds == null || reviewIds.isEmpty()) {
+            return Map.of();
+        }
+
+        final String sql = String.format(
+                "select review_id, count(*) as like_count from `like` where review_id in (%s) group by review_id",
+                reviewIds.stream().map(id -> "?").collect(Collectors.joining(","))
+        );
+
+        List<Map<String, Object>> rows = jdbcTemplate.queryForList(sql, reviewIds.toArray());
+
+        return rows.stream().collect(Collectors.toMap(
+                row -> (Integer) row.get("review_id"),
+                row -> ((Long) row.get("like_count")).intValue()
+        ));
     }
 
 }
