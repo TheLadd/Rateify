@@ -37,7 +37,8 @@ export default function App() {
           <Route path="/access-denied" element={<AccessDenied />} />
           <Route path="/feed" element={<Feed />} />
           <Route path="/search" element={<Search />} />
-          <Route path="/review/form" element={<ReviewSubmission currentUser={currentUser} music={null}/>} />
+          <Route path="/review/form" element={<ReviewSubmission currentUser={currentUser} />} />
+          <Route path="/review/form/:reviewId" element={<ReviewSubmission currentUser={currentUser} />} />
           <Route path="*" element={<Navigate to="/" />} />
           <Route
             path="/admin"
