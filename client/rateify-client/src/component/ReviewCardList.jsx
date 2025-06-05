@@ -31,9 +31,7 @@ export default function ReviewCardList({reviews}) {
 
     return (
         <ul>
-            {reviews.map(review => ( 
-                <ReviewCard key={review.reviewId} review={review} user={users[review.userId]} music={musics[review.musicId]}/>
-            ))}
+            {reviews.map(review => <ReviewCard key={review.reviewId} review={review} user={users[review.userId]} music={musics[review.musicId]}/>)}
         </ul>
     );
 }

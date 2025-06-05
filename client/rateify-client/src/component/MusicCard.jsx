@@ -1,27 +1,33 @@
 import { useEffect, useState } from "react";
 import { getSpotifyImage } from "../api/spotifyApi";
+import { Link } from "react-router";
 
 export default function MusicCard({music}) {
-    const [imgHref, setImgHref] = useState("");
+    const [imgSrc, setImgSrc] = useState("");
 
     useEffect(() => {
         getSpotifyImage(music.spotifyUri)
             .then(img => { 
-                setImgHref(img.url); 
+                if (img) {
+                    setImgSrc(img.url); 
+                }
             })
             .catch(console.log);
     }, [music]);
 
+    const defaultImgSrc = "https://researchictafrica.net/wp-content/uploads/2016/10/default-profile-pic.jpg";
 
     return (
-        <div>
-            {imgHref && <img src={imgHref} />}
-            <span>
-                <h1>{music.title}</h1>
-                {music.getType() === "track" && <h2>{music.album}</h2>}
-                {music.getType() !== "artist" && <h2>{music.artist}</h2>}
-                <p>{music.message}</p>
+        <div className="border mb-4">
+            {<img src={imgSrc ? imgSrc : defaultImgSrc} />}
+            <span> 
+                <h3>{music.title}</h3>
+                {music.getType() === "track" && <h4>{music.album}</h4>}
+                {music.getType() !== "artist" && <h4>{music.artist}</h4>}
             </span>
+            <Link to={""}>
+                Write Review
+            </Link>
         </div>
     );
 }

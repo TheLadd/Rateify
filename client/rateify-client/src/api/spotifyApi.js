@@ -4,7 +4,7 @@ import Music from './Music';
 export const spotifyApiUrl = "https://api.spotify.com/v1";
 
 /* Public API Methods */
-export async function searchForMusic(criteria) {
+export async function getSpotifySearch(criteria) {
     const token = localStorage.getItem("spotifyClientCredentialsToken");
     if (!token) {
         return Promise.reject("searchForMusic() Failure: Can't access Spotify API because Client Credentials token isn't set!");
@@ -29,13 +29,6 @@ export async function searchForMusic(criteria) {
                 return rejectUnexpectedStatusCode("searchForMusic", response.status);
             }
         })
-        .then(data => {
-            const music = []
-            data.albums.items.forEach(spotifyAlbumObject => { music.push(Music.albumToMusic(spotifyAlbumObject)); })
-            data.artists.items.forEach(spotifyArtistObject => { music.push(Music.artistToMusic(spotifyArtistObject)); })       
-            data.tracks.items.forEach(spotifyTrackObject => { music.push(Music.trackToMusic(spotifyTrackObject)); })
-            return music;
-        });
 }
 
 export function getSpotifyImage(spotifyUri) {
@@ -59,9 +52,14 @@ export function getSpotifyImage(spotifyUri) {
             if (data.type === "track") {
                 data = data.album;
             }
-            
-            const img = data.images.find(i => i.height === 300);
-            if (!img) {
+
+            if (data.images.length === 0) {
+                // Default image set
+                return null;
+            }
+
+            let img = data.images.find(i => i.height === 300);
+            if (img === undefined) {
                 img = data.images[0];
             }
             return img

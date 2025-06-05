@@ -4,6 +4,7 @@ import ReviewCardList from "./ReviewCardList.jsx";
 
 export default function Feed() {    
     const [reviews, setReviews] = useState([]);
+    const [activeCategory, setActiveCategory] = useState(0);
 
     useEffect(() => {
         getAllReviews()

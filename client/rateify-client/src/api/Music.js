@@ -11,10 +11,10 @@ export default class Music {
     image;
 
     getType() {
-        if (!this.artist) {
+        if (!this.album) {
             return "artist";
         }
-        else if (!this.album) {
+        else if (this.title === this.album) {
             return "album";
         }
         else {
@@ -23,7 +23,10 @@ export default class Music {
     }
 
     static typeOfMusic(music) {
-       return music.spotifyUri.split(":")[1]; 
+        if (music.uri) {
+            return music.uri.split(":")[1];
+        }
+        return music.spotifyUri.split(":")[1]; 
     }
 
 
@@ -38,7 +41,8 @@ export default class Music {
     static from(music) {
         // Is Spotify Response Object
         if (music.uri) {
-            switch(Music.typeOfMusic(music)) {
+            const type = Music.typeOfMusic(music);
+            switch(type) {
                 case "artist":
                     return Music.artistToMusic(music);
                 case "album":
@@ -50,7 +54,7 @@ export default class Music {
             }
         }
 
-        // Is backend modle object
+        // Is backend model object
         else {
             return this.backendModelToFrontendModel(music);
         }
@@ -102,7 +106,6 @@ export default class Music {
         m.title =  track.name;
         m.artist = track.artists[0].name;
         m.album = track.album.name;
-        m.track = track.name;
         m.genre = "Unknown";
         m.releaseDate = track.album.release_date;
         m.spotifyUri = track.uri;
