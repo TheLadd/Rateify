@@ -3,10 +3,11 @@ import { postReview, putReview } from "../api/backendApi";
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import MusicCard from "./MusicCard";
 import Errors from "./Errors";
+import Music from "../api/Music";
 
 export default function ReviewSubmission() {
     const location = useLocation();
-    const music = location.state;
+    const music = Music.from(location.state);
     const initReview = {
         rating: 0,
         message: ""
@@ -31,6 +32,7 @@ export default function ReviewSubmission() {
         event.preventDefault();
 
 
+        
         if (!id) {
             review.userId = 1;
             review.musicId = music.musicId;
@@ -58,7 +60,7 @@ export default function ReviewSubmission() {
 
             { errors.length > 0 && (<Errors errors={errors} />)}
 
-            {/* <MusicCard music={music} /> */}
+            <MusicCard music={music} />
 
             <form onSubmit={handleFormSubmit}>
                 <fieldset className="form-group">

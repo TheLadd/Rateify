@@ -25,7 +25,6 @@ export default function MusicCard({music}) {
                 {music.getType() === "track" && <h4>{music.album}</h4>}
                 {music.getType() !== "artist" && <h4>{music.artist}</h4>}
             </span>
-            <p>{JSON.stringify({...music})}</p>
             <Link to="/review/form" state={music}>
                 Write Review
             </Link>
