@@ -25,6 +25,7 @@ export async function getReviews() {
 }
 
 export async function deleteUser(userId) {
+  console.log("USER_ID" + userId);
   const res = await fetch(`${API_USER}/${userId}`, {
     method: "DELETE",
     headers: authHeaders(),

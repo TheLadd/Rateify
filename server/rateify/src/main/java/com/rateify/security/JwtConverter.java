@@ -2,11 +2,14 @@ package com.rateify.security;
 
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.*;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 import org.springframework.security.core.userdetails.User;
 
+import java.nio.charset.StandardCharsets;
 import java.security.Key;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -14,7 +17,15 @@ import java.util.stream.Collectors;
 @Component
 public class JwtConverter {
     // Secret key used to sign and verify JWTs - generated once when this bean is created
-    private Key key = Keys.secretKeyFor(SignatureAlgorithm.HS256);
+    @Value("${jwt.secret}")
+    private String jwtSecret;
+
+    private Key key;
+
+    @PostConstruct
+    public void init() {
+        this.key = Keys.hmacShaKeyFor(jwtSecret.getBytes(StandardCharsets.UTF_8));
+    }
 
     // Issuer name to identify your tokens
     private final String ISSUER = "rateify";
@@ -76,6 +87,7 @@ public class JwtConverter {
             return new User(username, username, authorities);
         } catch (JwtException e) {
             // Token invalid (expired, tampered, etc.) - log and return null
+            e.printStackTrace();
             System.out.println(e);
             return null;
         }

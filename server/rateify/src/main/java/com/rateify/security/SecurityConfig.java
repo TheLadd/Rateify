@@ -64,7 +64,7 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers("/api/**").permitAll()
-                        //.requestMatchers("/api/review/**").permitAll()  // ✅ allow anonymous access
+                        .requestMatchers("/**").permitAll()  // ✅ allow anonymous access
                         .anyRequest().authenticated()
                 )
 
@@ -128,7 +128,9 @@ public class SecurityConfig {
         // Specify the allowed origins (domains) that can access the backend.
         // Here, only requests from "http://localhost:3000" (our frontend app) are allowed.
         // Use List.of() for an immutable list of allowed origins.
-        config.setAllowedOrigins(List.of("http://localhost:3000"));
+        config.setAllowedOrigins(List.of(
+                "http://localhost:3000",
+                "http://127.0.0.1:3000"));
 
         // Define the HTTP methods that are permitted for cross-origin requests.
         // This includes common methods: GET, POST, PUT, DELETE, and OPTIONS (used for preflight requests).

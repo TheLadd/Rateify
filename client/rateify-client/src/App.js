@@ -1,50 +1,27 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { useAuth } from "./context/AuthContext";
+
 import Navbar from "./component/Navbar";
 import LoginForm from "./component/LoginForm";
 import HomePage from "./component/HomePage";
 import RegisterForm from "./component/RegisterForm";
 import AdminPage from "./component/AdminPage";
-import { getUserFromToken } from "./context/AuthContext";
 import AccessDenied from "./component/AccessDenied";
 import RequireAdmin from "./component/RequireAdmin";
+import LoginSuccess from "./component/LoginSuccess";
 
 export default function App() {
-  const [jwt, setJwt] = useState(localStorage.getItem("jwt"));
-  const [currentUser, setCurrentUser] = useState(null);
-
-  // Decode user info from JWT
-  useEffect(() => {
-    if (jwt) {
-      try {
-        const payload = JSON.parse(atob(jwt.split('.')[1]));
-        setCurrentUser(payload.sub || payload.username || null);
-      } catch {
-        setCurrentUser(null);
-      }
-    } else {
-      setCurrentUser(null);
-    }
-  }, [jwt]);
-
-  function handleLogin(token) {
-    localStorage.setItem("jwt", token);
-    setJwt(token);
-  }
-
-  function handleLogout() {
-    localStorage.removeItem("jwt");
-    setJwt(null);
-  }
+  const { user, onLogin, logout } = useAuth();
 
   return (
     <Router>
-      <Navbar currentUser={currentUser} onLogout={handleLogout} />
+      <Navbar currentUser={user?.username} onLogout={logout} />
       <div className="container mt-4">
         <Routes>
-          <Route path="/" element={<HomePage currentUser={currentUser} />} />
-          <Route path="/login" element={<LoginForm onLogin={handleLogin} />} />
+          <Route path="/" element={<HomePage currentUser={user?.username} />} />
+          <Route path="/login" element={<LoginForm onLogin={onLogin} />} />
           <Route path="/register" element={<RegisterForm />} />
+          <Route path="/login-success" element={<LoginSuccess />} />
           <Route path="/access-denied" element={<AccessDenied />} />
           <Route
             path="/admin"

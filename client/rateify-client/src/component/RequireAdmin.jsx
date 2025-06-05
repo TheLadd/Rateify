@@ -8,7 +8,7 @@ export default function RequireAdmin({ children }) {
 
     // Still checking (user hasn't loaded yet)
     if (user === null) {
-        const token = localStorage.getItem("jwt");
+        const token = localStorage.getItem("jwt_token");
         if (!token) {
             // Not logged in at all
             return <Navigate to="/login" replace />;

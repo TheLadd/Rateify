@@ -8,7 +8,7 @@ export function AuthProvider({ children }) {
 
   // On mount, check for token and decode user
   useEffect(() => {
-    const token = localStorage.getItem("jwt");
+    const token = localStorage.getItem("jwt_token");
     if (token) {
       try {
         const decoded = jwtDecode(token);
@@ -25,8 +25,9 @@ export function AuthProvider({ children }) {
   }, []);
 
   // Login receives JWT token, decode and set user
-  function login(token) {
-    localStorage.setItem("jwt", token);
+  function onLogin(token) {
+    localStorage.setItem("jwt_token", token);
+    
     try {
       const decoded = jwtDecode(token);
       const user = {
@@ -36,6 +37,7 @@ export function AuthProvider({ children }) {
           : decoded.authorities || [],
       };
       setUser(user);
+      console.log(user);
     } catch (err) {
       console.error("Invalid token", err);
       setUser(null);
@@ -44,12 +46,12 @@ export function AuthProvider({ children }) {
 
 
   function logout() {
-    localStorage.removeItem("jwt");
+    localStorage.removeItem("jwt_token");
     setUser(null);
   }
 
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, onLogin, logout }}>
       {children}
     </AuthContext.Provider>
   );
