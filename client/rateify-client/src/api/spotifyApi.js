@@ -114,7 +114,8 @@ export function getClientCredentialsToken() {
 
 /* API Promise Rejections */
 function rejectSpotifyErrorResponse(response) {
-    return Promise.reject(`Response Status ${response.status}: ${response.message}`);
+    // return Promise.reject(`Response Status ${response.status}: ${response.message}`);
+    return Promise.reject(`Response: ${response}`); 
 }
 
 function rejectUnexpectedStatusCode(funcName, status) {
