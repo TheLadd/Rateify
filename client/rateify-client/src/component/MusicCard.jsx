@@ -6,6 +6,7 @@ export default function MusicCard({music}) {
     const [imgSrc, setImgSrc] = useState("");
 
     useEffect(() => {
+        console.log("refetching image");
         getSpotifyImage(music.spotifyUri)
             .then(img => { 
                 if (img) {

@@ -11,7 +11,7 @@ export default function ReviewCard({review, user, music}) {
             <div>
                 {/* Need to figure out how to check if activeUser has liked this post */}
                 <button>Likes: {review.likes}</button>
-                <button>Options</button>
+                {false && <button>Options</button>}
             </div>
         </li>
     );
