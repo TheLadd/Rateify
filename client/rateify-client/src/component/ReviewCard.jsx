@@ -66,7 +66,8 @@ export default function ReviewCard({ review, user, music, likesCount }) {
 
         {music && <div className="mt-3"><MusicCard music={music} /></div>}
 
-        <p className="card-text review-message mt-3">{review.message}</p>
+        <p className="card-text review-message mt-3">{review.rating}/5</p>
+        <p className="card-text review-message mt-1">{review.message}</p>
       </div>
 
       <div className="d-flex align-items-center justify-content-between mt-4">
@@ -80,9 +81,6 @@ export default function ReviewCard({ review, user, music, likesCount }) {
         </button>
 
         {activeUser && user && activeUser.userId === user.userId && (
-          // <button className="btn btn-outline-light options-btn">
-          //   Options
-          // </button>
           <Link 
             to={`/review/form/${review.reviewId}`}
             state={music}
