@@ -57,7 +57,7 @@ export default function Navbar() {
               </>
             ) : (
               <>
-                <li className="nav-item text-light">
+                <li className="nav-item text-light mr-2">
                   Welcome, <strong style={{ color: "#00ff88" }}>{user.username}</strong>
                 </li>
 
