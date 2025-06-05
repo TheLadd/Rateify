@@ -4,6 +4,7 @@ import ReviewCardList from "./ReviewCardList";
 import ReviewCard from "./ReviewCard";
 import { getUserById, getLikesCounts, getMusicById } from "../api/backendApi";
 import Card from "./Card";
+import Music from "../api/Music";
 
 export default function UserProfilePage() {
 
@@ -141,7 +142,7 @@ export default function UserProfilePage() {
                                 key={review.reviewId}
                                 review={review}
                                 user={userProfile}
-                                music={getMusicById(review.musicId)}
+                                music={Music.from(getMusicById(review.musicId))}
                                 likesCount={review.likes || 0}
                                 refreshLikes={() => {
                                 getLikesCounts([review.reviewId]).then((counts) =>
