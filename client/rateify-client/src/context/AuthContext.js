@@ -1,10 +1,13 @@
 import React, { createContext, useState, useContext, useEffect } from "react";
 import { jwtDecode } from "jwt-decode"; // fixed import
+import { getClientCredentialsToken } from "../api/spotifyApi";
 
 const AuthContext = createContext(null);
 
+// Provider component to wrap your app
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(null); // store user info here
+  const [clientCredentialsToken, setClientCredentialsToken] = useState(null);
 
   // On mount, check for token and decode user
   useEffect(() => {
@@ -27,7 +30,7 @@ export function AuthProvider({ children }) {
   // Login receives JWT token, decode and set user
   function onLogin(token) {
     localStorage.setItem("jwt_token", token);
-    
+
     try {
       const decoded = jwtDecode(token);
       const user = {
@@ -50,13 +53,26 @@ export function AuthProvider({ children }) {
     setUser(null);
   }
 
+  async function refreshClientCredentialsToken() {
+    return getClientCredentialsToken()
+      .then(token => {
+        localStorage.setItem("spotifyClientCredentialsToken", token);
+        setClientCredentialsToken(token);
+      });
+  }
+
+  useEffect(() => {
+    refreshClientCredentialsToken();
+  }, []);
+
   return (
-    <AuthContext.Provider value={{ user, onLogin, logout }}>
+    <AuthContext.Provider value={{ user, clientCredentialsToken, onLogin, logout, refreshClientCredentialsToken }}>
       {children}
     </AuthContext.Provider>
   );
 }
 
+// Custom hook for convenience
 export function useAuth() {
   return useContext(AuthContext);
 }

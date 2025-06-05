@@ -9,7 +9,6 @@ public class Audit {
 
     private int auditId;
 
-    @Positive(message = ErrorMessageUtil.auditIdShouldBePositive)
     private AuditAction auditAction;
 
     @Positive(message = ErrorMessageUtil.userIdShouldBePositive)

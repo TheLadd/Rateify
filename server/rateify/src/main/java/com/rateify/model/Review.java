@@ -1,10 +1,16 @@
 package com.rateify.model;
 
-import com.rateify.domain.ErrorMessageUtil;
-
-import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.rateify.domain.ErrorMessageUtil;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 public class Review {
 
@@ -23,9 +29,10 @@ public class Review {
     @Max(value = 5, message = ErrorMessageUtil.invalidRating)
     private int rating; // 1-5
 
-    private int likes;//TODO: attach likes to review?
+    private int likes;
 
     @NotNull(message = ErrorMessageUtil.postedOnRequired)
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm")
     private LocalDateTime postedOn;
 
     private List<Tag> tags; // populated from our bridge table
@@ -103,5 +110,49 @@ public class Review {
 
     public void setLikes(int likes) {
         this.likes = likes;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof Review review)) return false;
+
+        if (getReviewId() != review.getReviewId()) return false;
+        if (getUserId() != review.getUserId()) return false;
+        if (getMusicId() != review.getMusicId()) return false;
+        if (getRating() != review.getRating()) return false;
+        if (getLikes() != review.getLikes()) return false;
+        if (getMessage() != null ? !getMessage().equals(review.getMessage()) : review.getMessage() != null)
+            return false;
+        if (getPostedOn() != null ? !getPostedOn().equals(review.getPostedOn()) : review.getPostedOn() != null)
+            return false;
+        return getTags() != null ? getTags().equals(review.getTags()) : review.getTags() == null;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = getReviewId();
+        result = 31 * result + getUserId();
+        result = 31 * result + getMusicId();
+        result = 31 * result + (getMessage() != null ? getMessage().hashCode() : 0);
+        result = 31 * result + getRating();
+        result = 31 * result + getLikes();
+        result = 31 * result + (getPostedOn() != null ? getPostedOn().hashCode() : 0);
+        result = 31 * result + (getTags() != null ? getTags().hashCode() : 0);
+        return result;
+    }
+
+    @Override
+    public String toString() {
+        return "Review{" +
+                "reviewId=" + reviewId +
+                ", userId=" + userId +
+                ", musicId=" + musicId +
+                ", message='" + message + '\'' +
+                ", rating=" + rating +
+                ", likes=" + likes +
+                ", postedOn=" + postedOn +
+                ", tags=" + tags +
+                '}';
     }
 }

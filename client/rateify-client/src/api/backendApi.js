@@ -23,6 +23,8 @@ export function getAllReviews() {
         });
 }
 
+
+
 export function getReviewById(reviewId) {
     return fetch(`${reviewEndpoint}/${reviewId}`)
         .then(response => {
@@ -38,6 +40,15 @@ export function getReviewById(reviewId) {
         });
 } 
 
+export function getReviewsByIds(reviewIds) {
+    getAllReviews()
+        .then(reviews => {
+            const identifiedReviews = reviews.filter(review => reviewIds.includes);
+            return Promise.resolve(identifiedReviews);
+        })
+}
+
+
 export function postReview(review) {
     const init = {
         method: 'POST',
@@ -47,7 +58,7 @@ export function postReview(review) {
         body: JSON.stringify(review)
     };
 
-    return fetch(reviewEndpoint)
+    return fetch(reviewEndpoint, init)
         .then(response => {
             if (response.status === 201 || response.status === 400) {
                 return response.json();
@@ -67,7 +78,7 @@ export function putReview(review) {
         body: JSON.stringify(review)
     };
 
-    return fetch(`${reviewEndpoint}/${review.id}`)
+    return fetch(`${reviewEndpoint}/${review.reviewId}`, init)
         .then(response => {
             if (response.status === 204) {
                 return review;
@@ -89,7 +100,7 @@ export function deleteReview(reviewId) {
         method: 'DELETE'
     }
 
-    return fetch(`${reviewEndpoint}/${reviewId}`)
+    return fetch(`${reviewEndpoint}/${reviewId}`, init)
         .then(response => {
             if (response.status === 204) {
                 return null;
@@ -106,17 +117,6 @@ export function deleteReview(reviewId) {
 
 
 // *------------------ User ------------------* 
-export function getAllUsers() {}
-
-export function getUserById(userId) {}
-
-export function postUser(user) {}
-
-export function putUser(user) {}
-
-export function deleteUser(user) {}
-
-
 // Register User
 export async function registerUser(user) {
   const response = await fetch("http://localhost:8080/api/auth/register", {
@@ -130,4 +130,144 @@ export async function registerUser(user) {
   }
 
   return await response.json();
+}
+
+const userEndpoint = `${backendApiUrl}/user`;
+function rejectUserNotFound(userId) {
+        return Promise.reject(`404: User With ID:${userId} Not Found`); 
+}
+
+export function getAllUsers() {
+    return fetch(userEndpoint)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        });
+}
+
+export function getUserById(userId) {
+    return fetch(`${userEndpoint}/${userId}`)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            else if (response.status === 404) {
+                return rejectUserNotFound(userId);
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+}
+
+export function getUsersByIds(userIds) {
+    return getAllUsers()
+        .then(users => {
+            const identifiedUsers = users.filter(user => userIds.includes(user.userId));
+            return Promise.resolve(identifiedUsers);
+        })
+}
+
+
+export function postUser(user) {
+    const init = {
+        method: 'POST',
+        headers: {
+            "Content-type": "application/json"
+        },
+        body: JSON.stringify(user)
+    };
+
+    return fetch(userEndpoint, init)
+        .then(response => {
+            if (response.status === 201 || response.status === 400) {
+                return response.json();
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+}
+
+export function putUser(user) {
+    const init = {
+        method: 'PUT',
+        headers: {
+            "Content-type": "application/json"
+        },
+        body: JSON.stringify(user)
+    };
+
+    return fetch(`${userEndpoint}/${user.userId}`, init)
+        .then(response => {
+            if (response.status === 204 || response.status === 400) {
+                return response.json();
+            }
+            else if (response.status === 404) {
+                return rejectUserNotFound(user.userId);
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        });
+}
+
+export function deleteUser(userId) {
+    const init = {
+        method: 'DELETE'
+    };
+
+    return fetch(`${userEndpoint}/${userId}`, init)
+        .then(response => {
+            if (response.status === 204) {
+                return null;
+            }
+            else if (response.status === 404) {
+                return rejectUserNotFound(userId);
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+}
+
+
+
+/* -------------------- Music -------------------- */
+const musicEndpoint = `${backendApiUrl}/music`
+
+export function getAllMusic() {
+    return fetch(musicEndpoint)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+}
+
+export function getMusicById(musicId) {
+    return fetch(`${musicEndpoint}/${musicId}`)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+} 
+
+export function getMusicsByIds(musicIds) {
+    return getAllMusic()
+        .then(musics => {
+            const identifiedMusics = musics.filter(music => musicIds.includes(music.musicId));
+            return Promise.resolve(identifiedMusics);
+        });
 }

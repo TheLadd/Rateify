@@ -10,6 +10,7 @@ import java.util.List;
 public class AuditService {
 
     private final AuditRepository auditRepository;
+    private final ValidationService<Audit> validator = new ValidationService<>();
 
     public AuditService(AuditRepository auditRepository) {
         this.auditRepository = auditRepository;
@@ -29,8 +30,9 @@ public class AuditService {
             result.addMessage("auditId cannot be set for add operation", ResultType.INVALID);
             return result;
         }
-
-        //TODO validations api
+        //validations api
+        validator.validate(audit, result);
+        if (!result.isSuccess()) return result;
 
         audit = auditRepository.add(audit);
         result.setPayload(audit);
@@ -45,11 +47,14 @@ public class AuditService {
             return result;
         }
 
-        if (auditRepository.update(audit)) {
+        //validations api
+        validator.validate(audit, result);
+        if (!result.isSuccess()) return result;
+
+        if (!auditRepository.update(audit)) {
             result.addMessage(String.format("auditId: %d does not exist", audit.getAuditId()), ResultType.NOT_FOUND);
             return result;
         }
-
         return result;
     }
 

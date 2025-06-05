@@ -38,11 +38,11 @@ public class UserController {
     @PostMapping
     public ResponseEntity<?> add(@RequestBody User user) {
         Result<User> result = userService.add(user);
-        if (result.getResultType() == ResultType.INVALID) {
-            return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
-        }
+//        if (result.getResultType() == ResultType.INVALID) {//TODO CLEAN UP CODE
+//            return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
+//        }
 
-        return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);
+        return result.isSuccess() ? new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED) : ErrorResponse.build(result);
     }
 
     @PutMapping("/{userId}")
@@ -52,14 +52,14 @@ public class UserController {
         }
 
         Result<User> result = userService.update(user);
-        if (result.getResultType() == ResultType.INVALID) {
-            return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
-        }
-        if (result.getResultType() == ResultType.NOT_FOUND) {
-            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
-        }
+//        if (result.getResultType() == ResultType.INVALID) {//TODO CLEAN UP CODE
+//            return new ResponseEntity<>(result.getErrorMessages(), HttpStatus.BAD_REQUEST);
+//        }
+//        if (result.getResultType() == ResultType.NOT_FOUND) {
+//            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+//        }
 
-        return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        return result.isSuccess() ? new ResponseEntity<>(HttpStatus.NO_CONTENT) : ErrorResponse.build(result);
     }
 
     @DeleteMapping("/{userId}")

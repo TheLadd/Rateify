@@ -1,6 +1,6 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { useAuth } from "./context/AuthContext";
-
 import Navbar from "./component/Navbar";
 import LoginForm from "./component/LoginForm";
 import HomePage from "./component/HomePage";
@@ -9,6 +9,10 @@ import AdminPage from "./component/AdminPage";
 import AccessDenied from "./component/AccessDenied";
 import RequireAdmin from "./component/RequireAdmin";
 import LoginSuccess from "./component/LoginSuccess";
+import Feed from "./component/Feed";
+// import { testSuite } from "./api/backendApiTest";
+import {getClientCredentialsToken, searchForMusic} from "./api/spotifyApi";
+import Search from "./component/Search";
 
 export default function App() {
   const { user, onLogin, logout } = useAuth();
@@ -23,6 +27,9 @@ export default function App() {
           <Route path="/register" element={<RegisterForm />} />
           <Route path="/login-success" element={<LoginSuccess />} />
           <Route path="/access-denied" element={<AccessDenied />} />
+          <Route path="/feed" element={<Feed />} />
+          <Route path="/search" element={<Search />} />
+          <Route path="*" element={<Navigate to="/" />} />
           <Route
             path="/admin"
             element={

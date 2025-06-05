@@ -117,8 +117,6 @@ public class MusicJdbcRepository implements MusicRepository{
                 "spotify_uri = ? " +
                 "where music_id = ?;";
 
-        //TODO: more update fields?
-
         return jdbcTemplate.update(sql,
                 music.getGenre(),
                 music.getAlbum(),
