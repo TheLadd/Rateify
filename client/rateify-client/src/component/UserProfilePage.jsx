@@ -1,16 +1,27 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import ReviewCard from "./ReviewCard";
-import {  getLikesCounts, getMusicById } from "../api/backendApi";
+import { getUserById, getLikesCounts, getMusicById, getMusicsByIds } from "../api/backendApi";
+// import Card from "./Card";
 import { useAuth } from "../context/AuthContext";
 import Music from "../api/Music";
 
 export default function UserProfilePage() {
-  const navigate = useNavigate();
+    const navigate = useNavigate();
+    const DEFAULT_USER = {
+        username: "",
+        passwordHash: "",
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: ""
+    };
 
     //set state
     const [userProfile, setUserProfile] = useState({});
     const [likesCount, setLikesCounts] = useState([]);
+    const [reviews, setReviews] = useState([]);
+    const [musics, setMusics] = useState([]);
     const { userObject: activeUser } = useAuth();
 
     //base url
@@ -20,26 +31,32 @@ export default function UserProfilePage() {
         return `Unexpected Status Code: ${statusCode}`;
     }
 
+    // const id = activeUser?.userId;
     const id = activeUser?.userId;
 
     //render user data on mount
     useEffect(() => {
-
-            fetch(`${base_url}/${id}`)
-                .then((response) => {
-                    if(response.status === 200) {
-                        return response.json();
-                    }
-                    else {
-                        return Promise.reject(UNEXPECTED_STATUS(response.status));
-                    }
-                })
-                .then(data => 
+            getUserById(id)
+                .then(data => {
                     setUserProfile(data)
-                )
+                    setReviews(data.userReviews)
+                })
                 .catch(console.log)
     }, []);
 
+    // render musics when user data is available
+    useEffect(() => {
+        const musicIds = [...new Set(reviews.map((r) => r.musicId))];
+        getMusicsByIds(musicIds)
+            .then((musics) => {
+                const musicById = {};
+                musics.forEach((music) => {
+                    musicById[music.musicId] = Music.from(music);
+                })
+                setMusics(musicById);
+            });
+    }, [reviews]);
+    
   const handleDeleteUser = (userId) => {
     if (window.confirm("Are you sure you want to delete your profile?")) {
       fetch(`${base_url}/${userId}`, { method: "DELETE" })
@@ -54,42 +71,51 @@ export default function UserProfilePage() {
     }
   };
 
-  const reviews = userProfile.userReviews?.filter((review) => review != null) || [];
 
-  return (
-    <section className="profile-container">
-      <div className="profile-header text-center mb-4">
-        <h1 className="profile-title">My Profile</h1>
-        <h2 className="profile-username">@{userProfile.username}</h2>
-        <p className="profile-name">{userProfile.firstName} {userProfile.lastName}</p>
-        <p className="profile-email">{userProfile.email}</p>
-        <Link className="btn btn-outline-success me-2" to={`/user/edit/${userProfile.userId}`}>
-          Edit Profile
-        </Link>
-        <button className="btn btn-outline-danger" onClick={() => handleDeleteUser(id)}>
-          Delete Account
-        </button>
-      </div>
+    return (
+        <>
+        <section>
+            <div className="text-center">
+                <h1>My Profile</h1>
+                {console.log(userProfile)}
+                {console.log(userProfile.userReviews)}
+                <h1>
+                    {`${userProfile.username}`}
+                </h1>
+                <h3>
+                    {`${userProfile.firstName} ${userProfile.lastName}`}
+                </h3>
+                <h3>{`${userProfile.email}`}</h3>
+                {userProfile.phone && <h3>{userProfile.phone}</h3>}
+                <Link className="btn btn-success mb-4" to={`/user/edit/${userProfile.userId}`}>Edit User Profile</Link>
+            </div>
+            <div className="card">
+                <ul>
+                    {userProfile.userReviews?.filter(review => review != null).map((review, index) => (
+                        <div key={index}>
+                            {console.log(review)}
+                            {console.log(Music.from(getMusicById(review.musicId)))}
+                            {console.log(getMusicById(review.musicId))}
 
-      <div className="review-section">
-        <h3 className="text-light mb-3">Your Reviews</h3>
-        <div className="review-grid">
-          {reviews.map((review) => (
-            <ReviewCard
-              key={review.reviewId}
-              review={review}
-              user={userProfile}
-              music={Music.from(getMusicById(review.musicId))}
-              likesCount={review.likes || 0}
-              refreshLikes={() => {
-                getLikesCounts([review.reviewId]).then((counts) =>
-                  setLikesCounts((prev) => ({ ...prev, ...counts }))
-                );
-              }}
-            />
-          ))}
-        </div>
-      </div>
-    </section>
-  );
+                            <ReviewCard
+                                key={review.reviewId}
+                                review={review}
+                                user={userProfile}
+                                music={musics[review.musicId]}
+                                likesCount={review.likes || 0}
+                                refreshLikes={() => {
+                                getLikesCounts([review.reviewId]).then((counts) =>
+                                    setLikesCounts((prev) => ({ ...prev, ...counts }))
+                            );
+                          }}
+                        />
+                        </div>
+                        ))}
+
+                    </ul>
+            </div>
+            <button className="btn btn-danger" onClick={() => handleDeleteUser(id)}>Delete Account</button>
+        </section>
+        </>
+    );
 }
