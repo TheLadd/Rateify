@@ -98,7 +98,7 @@ export function putReview(review) {
 export function deleteReview(reviewId) {
     const init = {
         method: 'DELETE'
-    }
+    };
 
     return fetch(`${reviewEndpoint}/${reviewId}`, init)
         .then(response => {
