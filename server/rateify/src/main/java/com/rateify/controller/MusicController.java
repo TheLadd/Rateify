@@ -32,6 +32,12 @@ public class MusicController {
         return music != null ? ResponseEntity.ok(music) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
 
+    @GetMapping("/spotify_uri/{spotifyUri}")
+    public ResponseEntity<Music> findMusicBySpotifyUri(@PathVariable String spotifyUri) {
+        Music music = service.findBySpotifyUri(spotifyUri);
+        return music != null ? ResponseEntity.ok(music) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
     @PostMapping
     public ResponseEntity<Object> addMusic(@RequestBody Music music) {
         Result<Music> result = service.add(music);

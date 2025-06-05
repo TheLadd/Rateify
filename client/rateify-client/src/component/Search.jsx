@@ -18,11 +18,9 @@ export default function Search() {
 
     async function handleSubmit(event) {
         event.preventDefault();
-
         if (searchCriteria === "") {
             return;
         }
-
         getSpotifySearch(searchCriteria)
             .then(result => {
                 const newArtists = result.artists.items.map(artist => Music.from(artist));
@@ -34,20 +32,17 @@ export default function Search() {
                 const newTracks = result.tracks.items.map(track => Music.from(track))
                 setTracks(newTracks);
 
+                // Make category buttens visible
                 setCurrentCategory(0);
             })
             .catch(console.log);
-    }
-
-    function changeCurrentCategory(newCategoryId) {
-        setCurrentCategory(newCategoryId);
     }
 
     return (
         <>
         <form onSubmit={handleSubmit}>
             <fieldset>
-                {/* <label htmlFor="searchCriteria"></label> */}
+                <label htmlFor="searchCriteria"></label>
                 <input 
                     type="text" 
                     id="searchCriteria"
@@ -62,6 +57,7 @@ export default function Search() {
             </fieldset>
         </form>
 
+        {/* Hide category buttons until a search has occurred */}
         {currentCategory !== -1 && (
             <section id="categoryButtons">
                 <button onClick={() => setCurrentCategory(0)}>Artists</button>

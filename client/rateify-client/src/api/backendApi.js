@@ -264,10 +264,45 @@ export function getMusicById(musicId) {
         })
 } 
 
+export function getMusicBySpotifyUri(spotifyUri) {
+    return fetch(`${musicEndpoint}/spotify_uri/${spotifyUri}`)
+        .then(response => {
+            if (response.status === 200) {
+                return response.json();
+            }
+            else if (response.status === 404) {
+                return null;
+            }
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
+        })
+} 
+
 export function getMusicsByIds(musicIds) {
     return getAllMusic()
         .then(musics => {
             const identifiedMusics = musics.filter(music => musicIds.includes(music.musicId));
             return Promise.resolve(identifiedMusics);
+        });
+}
+
+export function postMusic(music) {
+    const init = {
+        method: 'POST',
+        headers: {
+            "Content-type": "application/json"
+        },
+        body: JSON.stringify(music)
+    };
+
+    return fetch(`${musicEndpoint}`, init)
+        .then(response => {
+            if (response.status === 201 || response.status === 400) {
+                return response.json();
+            } 
+            else {
+                return rejectUnexpectedStatus(response.status);
+            }
         });
 }

@@ -13,7 +13,7 @@ export default function MusicCard({music}) {
                 }
             })
             .catch(console.log);
-    }, [music]);
+    }, []);
 
     const defaultImgSrc = "https://researchictafrica.net/wp-content/uploads/2016/10/default-profile-pic.jpg";
 

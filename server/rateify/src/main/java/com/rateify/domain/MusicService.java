@@ -39,6 +39,10 @@ public class MusicService {
         return findAll().stream().filter(m -> m.getReleaseDate().isEqual(date)).collect(Collectors.toList());
     }
 
+    public Music findBySpotifyUri(String spotifyUri) {
+        return findAll().stream().filter(m -> m.getSpotifyUri().equals(spotifyUri)).findAny().orElse(null);
+    }
+
     public Result<Music> add(Music music) {
         Result<Music> result = new Result<>();
         if (music.getMusicId() !=0){
