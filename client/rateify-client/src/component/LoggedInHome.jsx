@@ -56,7 +56,7 @@ function LoggedInHome({ user }) {
         <p className="lead home-hero-subtitle">
           Ready to rate some music or check out the latest reviews?
         </p>
-        <Link to="/reviews/new" className="btn like-btn liked mt-3">
+        <Link to="/feed" className="btn like-btn liked mt-3">
           Write a New Review
         </Link>
       </section>

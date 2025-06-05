@@ -3,7 +3,7 @@ import { getMusicsByIds, getUsersByIds, getLikesCounts } from "../api/backendApi
 import Music from "../api/Music";
 import ReviewCard from "./ReviewCard";
 
-export default function ReviewCardList({ reviews }) {
+export default function ReviewCardList({ reviews, onReviewDeleted }) {
   const [users, setUsers] = useState({});
   const [musics, setMusics] = useState({});
   const [likesCounts, setLikesCounts] = useState({});
@@ -41,6 +41,7 @@ export default function ReviewCardList({ reviews }) {
           >
             <ReviewCard
               review={review}
+              onDelete={onReviewDeleted}
               user={users[review.userId]}
               music={musics[review.musicId]}
               likesCount={likesCounts[review.reviewId] || 0}
