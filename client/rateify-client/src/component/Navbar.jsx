@@ -69,6 +69,19 @@ export default function Navbar() {
                   </li>
                 )}
 
+                
+                <li className="nav-item">
+                  <NavLink to="/feed" className="nav-link text-light">
+                    Feed
+                  </NavLink>
+                </li>
+                <li className="nav-item">
+                  <NavLink to="/search" className="nav-link text-light">
+                    Search 
+                  </NavLink>
+                </li>
+
+
                 {!userObject?.spotifyUserId ? (
                   <li className="nav-item">
                     <button

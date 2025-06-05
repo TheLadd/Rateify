@@ -19,7 +19,7 @@ export default function ReviewSubmission() {
         message: ""
     };
     const initMusic = Music.from(location.state);
-    const {id} = useParams();
+    const {reviewId} = useParams();
     const [music, setMusic] = useState(initMusic);
     const [review, setReview] = useState(initReview);
     const [errors, setErrors] = useState([]);
@@ -59,12 +59,14 @@ export default function ReviewSubmission() {
     }, []);
 
     useEffect(() => {
-        if (id) {
-            getReviewById(id)
+        if (reviewId) {
+            console.log()
+            console.log("Editting");
+            getReviewById(reviewId)
                 .then(setReview)
                 .catch(console.log);
         } 
-    }, [id]);
+    }, [reviewId]);
 
 
     // Form Handlers
@@ -83,7 +85,7 @@ export default function ReviewSubmission() {
             return;
         }
 
-        if (!id) {
+        if (!reviewId) {
             let postedOnString = new Date().toISOString().substring(0, 16);
             postedOnString = postedOnString.substring(0, 10) + " " + postedOnString.substring(11, 16);
             review.userId = activeUser.userId;  
@@ -91,7 +93,7 @@ export default function ReviewSubmission() {
             review.postedOn = postedOnString;
         }
 
-        (id ? putReview(review) : postReview(review))
+        (reviewId ? putReview(review) : postReview(review))
             .then(data => {
                 if (data.reviewId) {
                     navigate('/feed');
@@ -106,7 +108,7 @@ export default function ReviewSubmission() {
     return (
         <>
             <header>
-                <h1>{id > 0 ? "Update Review" : "Add Review"}</h1>
+                <h1>{reviewId > 0 ? "Update Review" : "Add Review"}</h1>
             </header>
 
             { errors.length > 0 && (<Errors errors={errors} />)}
@@ -141,7 +143,7 @@ export default function ReviewSubmission() {
                         type="submit"
                         className="btn btn-outline-success mr-4"
                     >
-                        {id > 0 ? "Update" : "Add"}
+                        {reviewId > 0 ? "Update" : "Add"}
                     </button>
                     <Link to={'/feed'} className="btn btn-outline">
                         Cancel
