@@ -12,6 +12,7 @@ export default function ReviewSubmission() {
     const location = useLocation();
     const { userObject: activeUser } = useAuth();
     
+    console.log(location);
     // States
     const initReview = {
         rating: 0,

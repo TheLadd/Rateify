@@ -2,9 +2,15 @@ import MusicCard from "./MusicCard";
 import { useState, useEffect } from "react";
 import { addLikeToReview, getLikesCount } from "../api/backendApi";
 import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router";
 
 export default function ReviewCard({ review, user, music, likesCount }) {
+  console.log(review);
+  console.log(user);
+
   const { userObject: activeUser } = useAuth();
+
+  console.log(activeUser);
 
   const [likes, setLikes] = useState(likesCount || 0);
   const [hasLiked, setHasLiked] = useState(
@@ -73,29 +79,21 @@ export default function ReviewCard({ review, user, music, likesCount }) {
           👍 {likes} Like{likes !== 1 ? "s" : ""}
         </button>
 
-        <button className="btn btn-outline-light options-btn">
-          Options
-        </button>
+        {activeUser && user && activeUser.userId === user.userId && (
+          // <button className="btn btn-outline-light options-btn">
+          //   Options
+          // </button>
+          <Link 
+            to={`/review/form/${review.reviewId}`}
+            state={music}
+            className="btn write-review-btn"
+          >
+            Edit
+          </Link>
+        )}
       </div>
 
       {error && <div className="alert error-alert">{error}</div>}
     </div>
   );
 }
-
-// export default function ReviewCard({review, user, music}) {
-//     return (
-//         <li key={review.reviewId}>
-//             <h2>{user && user.username}</h2>
-//             <div>
-//                 <div>{music && <MusicCard music={music}/>}</div>
-//                 <p>{review.message}</p>
-//             </div>
-//             <div>
-//                 {/* Need to figure out how to check if activeUser has liked this post */}
-//                 <button>Likes: {review.likes}</button>
-//                 {false && <button>Options</button>}
-//             </div>
-//         </li>
-//     );
-// }

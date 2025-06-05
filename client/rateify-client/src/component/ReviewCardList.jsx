@@ -8,6 +8,7 @@ export default function ReviewCardList({ reviews }) {
   const [musics, setMusics] = useState({});
   const [likesCounts, setLikesCounts] = useState({});
 
+  console.log(reviews);
   useEffect(() => {
     const userIds = [...new Set(reviews.map((r) => r.userId))];
     getUsersByIds(userIds).then((users) => {
