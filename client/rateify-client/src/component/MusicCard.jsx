@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { getSpotifyImage } from "../api/spotifyApi";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 export default function MusicCard({music}) {
     const [imgSrc, setImgSrc] = useState("");
@@ -25,7 +25,7 @@ export default function MusicCard({music}) {
                 {music.getType() === "track" && <h4>{music.album}</h4>}
                 {music.getType() !== "artist" && <h4>{music.artist}</h4>}
             </span>
-            <Link to={""}>
+            <Link to="/review/form" state={music}>
                 Write Review
             </Link>
         </div>
