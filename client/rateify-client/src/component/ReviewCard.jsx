@@ -1,17 +1,11 @@
 import MusicCard from "./MusicCard";
 import { useState, useEffect } from "react";
-import { addLikeToReview, getLikesCount } from "../api/backendApi";
+import { addLikeToReview, deleteReview, getLikesCount } from "../api/backendApi";
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router";
 
 export default function ReviewCard({ review, user, music, likesCount }) {
-  console.log(review);
-  console.log(user);
-
   const { userObject: activeUser } = useAuth();
-
-  console.log(activeUser);
-
   const [likes, setLikes] = useState(likesCount || 0);
   const [hasLiked, setHasLiked] = useState(
     review.likedUserIds?.includes(activeUser?.userId) || false
@@ -51,6 +45,12 @@ export default function ReviewCard({ review, user, music, likesCount }) {
     }
   }
 
+  async function handleDelete(reviewId) {
+    deleteReview(reviewId)
+      .then(() => {window.location.reload()})
+      .catch(console.log);
+  }
+
   return (
     <div
       className="review-card card shadow-sm border-0"
@@ -81,13 +81,21 @@ export default function ReviewCard({ review, user, music, likesCount }) {
         </button>
 
         {activeUser && user && activeUser.userId === user.userId && (
-          <Link 
-            to={`/review/form/${review.reviewId}`}
-            state={music}
-            className="btn write-review-btn"
-          >
-            Edit
-          </Link>
+          <>
+            <Link 
+              to={`/review/form/${review.reviewId}`}
+              state={music}
+              className="btn btn-outline-warning"
+            >
+              Edit
+            </Link>
+            <button 
+              className="btn btn-outline-danger"
+              onClick={() => {handleDelete(review.reviewId)}}
+            >
+                Delete
+            </button>
+          </>
         )}
       </div>
 

@@ -12,7 +12,6 @@ export default function ReviewSubmission() {
     const location = useLocation();
     const { userObject: activeUser } = useAuth();
     
-    console.log(location);
     // States
     const initReview = {
         rating: 0,
@@ -23,9 +22,6 @@ export default function ReviewSubmission() {
     const [music, setMusic] = useState(initMusic);
     const [review, setReview] = useState(initReview);
     const [errors, setErrors] = useState([]);
-
-    console.log("Initial Music:");
-    console.log(music);
 
     useEffect(() => {
         const hackyMusic = Music.from(location.state);  // Avoids making this call anytime any attribute of music is changed
@@ -41,9 +37,8 @@ export default function ReviewSubmission() {
                                 setMusic(postedMusic);
                             }
                             else {
-                                // Error on post music...
-                                console.log("Error posting music!")
-                                console.log(d);
+                                // Error on post music... do NOT let them post a review...
+                                navigate('/')
                             }
                         })
                 }
@@ -60,8 +55,6 @@ export default function ReviewSubmission() {
 
     useEffect(() => {
         if (reviewId) {
-            console.log()
-            console.log("Editting");
             getReviewById(reviewId)
                 .then(setReview)
                 .catch(console.log);
