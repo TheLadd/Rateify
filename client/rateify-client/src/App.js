@@ -10,6 +10,7 @@ import {getClientCredentialsToken, searchForMusic} from "./api/spotifyApi";
 import Search from "./component/Search";
 import UserProfile from "./component/UserProfileForm";
 import UserProfilePage from "./component/UserProfilePage";
+import UserProfileForm from "./component/UserProfileForm";
 
 export default function App() {
   const [jwt, setJwt] = useState(localStorage.getItem("jwt"));
@@ -50,7 +51,8 @@ export default function App() {
           <Route path="/feed" element={<Feed />} />
           <Route path="/search" element={<Search />} />
           <Route path="*" element={<Navigate to="/" />} />
-          <Route path="/user/edit/:id" element={<UserProfile />} />
+          <Route path="/user/edit/:id" element={<UserProfileForm />} />
+          <Route path="/user/:id" element={<UserProfilePage />} />
         </Routes>
       </div>
     </Router>

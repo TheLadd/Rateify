@@ -1,8 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import ReviewCardList from "./ReviewCardList";
+import ReviewCard from "./ReviewCard";
+import { getUserById } from "../api/backendApi";
 
 function UserProfilePage() {
+
+    const DEFAULT_USER = {
+        username: "",
+        passwordHash: "",
+        firstName: "",
+        lastName: "",
+        email: "",
+        phone: ""
+    };
 
     //set state
     const [userProfile, setUserProfile] = useState("");
@@ -11,7 +22,7 @@ function UserProfilePage() {
     //base url
     const base_url = "http://localhost:8080/api/user";
 
-    const UNEXPECTED_STATUC = (statusCode) => {
+    const UNEXPECTED_STATUS = (statusCode) => {
         return `Unexpected Status Code: ${statusCode}`;
     }
 
@@ -22,6 +33,26 @@ function UserProfilePage() {
     const id = 1;
 
     //render user data on mount
+    // useEffect(() => {
+    //     // if(id) {
+    //         console.log(id)
+    //         fetch(`${base_url}/${id}`)
+    //             .then(response => {
+    //                 if(response.status === 200) {
+    //                     return response.json();
+    //                 }
+    //                 else {
+    //                     return Promise.reject(UNEXPECTED_STATUS(response.status));
+    //                 }
+    //             })
+    //             .then(data => {
+    //                 console.log(data)
+    //                 setUserProfile(data);
+    //             })
+    //             .catch(console.log)
+    //     // } 
+    // }, []);
+
     useEffect(() => {
         if(id) {
             fetch(`${base_url}/${id}`)
@@ -30,14 +61,17 @@ function UserProfilePage() {
                         return response.json();
                     }
                     else {
-                        return Promise.reject(UNEXPECTED_STATUC(response.status));
+                        return Promise.reject(UNEXPECTED_STATUS(response.status));
                     }
                 })
                 .then(data => {
                     setUserProfile(data);
                 })
                 .catch(console.log)
-        } 
+        }
+        else {
+            setUserProfile(DEFAULT_USER)
+        }
     }, [id]);
 
 
@@ -57,7 +91,7 @@ function UserProfilePage() {
                         navigate('/login')
                     }
                     else {
-                        return Promise.reject(UNEXPECTED_STATUC(response.status));
+                        return Promise.reject(UNEXPECTED_STATUS(response.status));
                     }
                 })
                 .catch(console.log)
@@ -80,7 +114,10 @@ function UserProfilePage() {
                 <Link className="btn btn-success mb-4" to={`/user/edit/${userProfile.userId}`}>Edit User Profile</Link>
             </div>
             <div className="container">
+                {console.log(userProfile)}
                 <ReviewCardList reviews={userProfile.userReviews} />
+
+                {/* {userProfile.userReviews.map(review => <ReviewCard key={review.reviewId} review={review} user={review.userId} music={review.musicId}/>)} */}
             </div>
             <button className="btn btn-danger" onClick={() => handleDeleteUser(userProfile)}>Delete Account</button>
         </section>

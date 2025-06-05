@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 
-export default function UserProfileForm() {
-    const DEFAULT_USER = {
+
+
+const DEFAULT_USER = {
         username: "",
         passwordHash: "",
         firstName: "",
@@ -11,8 +12,11 @@ export default function UserProfileForm() {
         phone: ""
     };
 
+
+export default function UserProfileForm() {
+
     //set state
-    const [userProfile, setUserProfile] = useState("");
+    const [userProfile, setUserProfile] = useState(DEFAULT_USER);
     const [errors, setErrors] = useState([]);
     
     //current user
@@ -21,7 +25,7 @@ export default function UserProfileForm() {
     //base url
     const base_url = "http://localhost:8080/api/user";
 
-    const UNEXPECTED_STATUC = (statusCode) => {
+    const UNEXPECTED_STATUS = (statusCode) => {
         return `Unexpected Status Code: ${statusCode}`;
     }
 
@@ -40,7 +44,7 @@ export default function UserProfileForm() {
                         return response.json();
                     }
                     else {
-                        return Promise.reject(UNEXPECTED_STATUC(response.status));
+                        return Promise.reject(UNEXPECTED_STATUS(response.status));
                     }
                 })
                 .then(data => {
@@ -84,15 +88,16 @@ export default function UserProfileForm() {
                     return null;//no content
                 }
                 else if(response.status === 400) {
-                    return response.status.json();
+                    return response.json();
                 }
                 else {
-                    return Promise.reject(UNEXPECTED_STATUC(response.status));
+                    return Promise.reject(UNEXPECTED_STATUS(response.status));
                 }
             })
             .then(data => {
                 if(!data) {
-                    navigate(`/user/${id}`);
+                    // navigate(`/user/${id}`);
+                    navigate('/register')
                 }
                 else {
                     setErrors(data);
@@ -130,11 +135,11 @@ export default function UserProfileForm() {
             <form onSubmit={updateUserProfile}>
                 <fieldset className="form-group">
                     <label htmlFor="firstname">First Name</label>
-                    <input id="firstname" name="firstname" type="text" className="form-control" value={userProfile.firstname} onChange={handleChange}></input>
+                    <input id="firstname" name="firstname" type="text" className="form-control" value={userProfile.firstName} onChange={handleChange}></input>
                 </fieldset>
                 <fieldset className="form-group">
                     <label htmlFor="lastname">Last Name</label>
-                    <input id="lastname" name="lastname" type="text" className="form-control" value={userProfile.lastname} onChange={handleChange}></input>
+                    <input id="lastname" name="lastname" type="text" className="form-control" value={userProfile.lastName} onChange={handleChange}></input>
                 </fieldset>
                 <fieldset className="form-group">
                     <label htmlFor="username">Username</label>
