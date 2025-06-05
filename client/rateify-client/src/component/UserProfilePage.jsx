@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import ReviewCardList from "./ReviewCardList";
+import { Link, useNavigate } from "react-router-dom";
 import ReviewCard from "./ReviewCard";
 import { getUserById, getLikesCounts, getMusicById, getMusicsByIds } from "../api/backendApi";
-import Card from "./Card";
+// import Card from "./Card";
+import { useAuth } from "../context/AuthContext";
 import Music from "../api/Music";
 
 export default function UserProfilePage() {
@@ -22,6 +22,7 @@ export default function UserProfilePage() {
     const [likesCount, setLikesCounts] = useState([]);
     const [reviews, setReviews] = useState([]);
     const [musics, setMusics] = useState([]);
+    const { userObject: activeUser } = useAuth();
 
     //base url
     const base_url = "http://localhost:8080/api/user";
@@ -30,7 +31,8 @@ export default function UserProfilePage() {
         return `Unexpected Status Code: ${statusCode}`;
     }
 
-    const id = 1;
+    // const id = activeUser?.userId;
+    const id = activeUser?.userId;
 
     //render user data on mount
     useEffect(() => {
@@ -40,7 +42,6 @@ export default function UserProfilePage() {
                     setReviews(data.userReviews)
                 })
                 .catch(console.log)
-
     }, []);
 
     // render musics when user data is available
@@ -55,31 +56,20 @@ export default function UserProfilePage() {
                 setMusics(musicById);
             });
     }, [reviews]);
-
-    //delete user profile
-    const handleDeleteUser = (userId) => {
-        if (
-            window.confirm(`Are you sure you want to delete your profile?`)
-        ) {
-            const init = {
-                method: 'DELETE'
-            };
-
-            fetch(`${base_url}/${userId}`, init)
-                .then(response => {
-                    if(response.status === 204) {
-                        // const newUsers = users.filter(u => u.userId !== userId)
-                        // setUsers(newUsers);
-                        navigate('/login')
-                    }
-                    else {
-                        return Promise.reject(UNEXPECTED_STATUS(response.status));
-                    }
-                })
-                .catch(console.log)
-        }
-
+    
+  const handleDeleteUser = (userId) => {
+    if (window.confirm("Are you sure you want to delete your profile?")) {
+      fetch(`${base_url}/${userId}`, { method: "DELETE" })
+        .then((response) => {
+          if (response.status === 204) {
+            navigate("/login");
+          } else {
+            return Promise.reject(`Unexpected Status Code: ${response.status}`);
+          }
+        })
+        .catch(console.log);
     }
+  };
 
 
     return (
@@ -111,7 +101,6 @@ export default function UserProfilePage() {
                                 key={review.reviewId}
                                 review={review}
                                 user={userProfile}
-                                // music={Music.from(getMusicById(review.musicId))}
                                 music={musics[review.musicId]}
                                 likesCount={review.likes || 0}
                                 refreshLikes={() => {
@@ -123,31 +112,6 @@ export default function UserProfilePage() {
                         </div>
                         ))}
 
-                    {/* {[userProfile.userReviews]} */}
-                    {/* {[userProfile.userReviews].map((review, index) => (
-                        <div key={index}>
-                            {console.log("Revied id: " + review.reviewId)}
-                            reviewId:{review.reviewId}, userId: {review.userId}, musicId: {review.method}, postedOn:{review.postedOn}, message:{review.message}, likes:{review.likes}
-                        </div>
-                    ))} */}
-
-
-                    {/* {reviews.map((re) => (<Card review={re}/>))} */}
-
-                      {/* {reviews.map((review) => (
-                        <ReviewCard
-                          key={review.reviewId}
-                          review={review}
-                          user={userProfile}
-                          music={getMusicById(review.musicId)}
-                          likesCount={review.likes || 0}
-                          refreshLikes={() => {
-                            getLikesCounts([review.reviewId]).then((counts) =>
-                              setLikesCounts((prev) => ({ ...prev, ...counts }))
-                            );
-                          }}
-                        />
-                      ))} */}
                     </ul>
             </div>
             <button className="btn btn-danger" onClick={() => handleDeleteUser(id)}>Delete Account</button>
@@ -155,5 +119,3 @@ export default function UserProfilePage() {
         </>
     );
 }
-
-// export default UserProfilePage;

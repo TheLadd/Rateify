@@ -122,7 +122,7 @@ public class UserService {
         }
 
         if (operation.equalsIgnoreCase("update") && usernameExists){
-            result.addMessage("username is taken");
+            result.addMessage("username is taken", ResultType.INVALID);
         }
     }
 }

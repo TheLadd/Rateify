@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 
 
 const DEFAULT_USER = {
         username: "",
-        // passwordHash: "",
         firstName: "",
         lastName: "",
         email: "",
@@ -18,9 +18,8 @@ export default function UserProfileForm() {
     //set state
     const [userProfile, setUserProfile] = useState(DEFAULT_USER);
     const [errors, setErrors] = useState([]);
+    const { userObject: activeUser } = useAuth(); // get activeUser
     
-    //current user
-    // const currentUser = localStorage.getItem(user);
 
     //base url
     const base_url = "http://localhost:8080/api/user";
@@ -31,8 +30,7 @@ export default function UserProfileForm() {
 
     const navigate = useNavigate();
 
-    // const { id } = useParams(); //get id of current 
-    const id = 1;
+    const id = activeUser?.userId;
 
 
     //to render user data when editing/updating
@@ -53,27 +51,17 @@ export default function UserProfileForm() {
                 })
                 .catch(console.log)
         }
-        // else {
-        //     setUserProfile(DEFAULT_USER)
-        // }
+        
     }, [id]);
 
 
     //handle changes in form
     const handleChange = (event) => {
         const profileUpdate = {...userProfile};
-        // const profileUpdate = {...DEFAULT_USER};
-        // profileUpdate.firstName = event.target.firstname;
-        // profileUpdate.lastName = event.target.lastname;
-        // profileUpdate.username = event.target.username;
-        // profileUpdate.passwordHash = event.target.password;
-        // profileUpdate.email = event.target.email;
-        // profileUpdate.phone = event.target.phone;
+        
         profileUpdate[event.target.name] = event.target.value;
         setUserProfile(profileUpdate);
 
-        // const { name, value } = event.target;
-        // setUserProfile((prev) => ({ ...prev, [name]: value }));
     }
 
     const handleFormSubmit = (event) => {
@@ -84,7 +72,6 @@ export default function UserProfileForm() {
 
     //update submit form handler
     const updateUserProfile = () => {
-        // event.preventDefault();
 
         //retrieve user id from param
         userProfile.userId = id;
@@ -114,7 +101,6 @@ export default function UserProfileForm() {
             .then(data => {
                 if(!data) {
                     navigate(`/user/${id}`);
-                    // navigate('/register')
                 }
                 else {
                     setErrors(data);
@@ -162,10 +148,6 @@ export default function UserProfileForm() {
                     <label htmlFor="username">Username</label>
                     <input id="username" name="username" type="text" className="form-control" value={userProfile.username === null? "" : userProfile.username} onChange={handleChange}></input>
                 </fieldset>
-                {/* <fieldset className="form-group">
-                    <label htmlFor="password">Password</label>
-                    <input id="password" name="password" type="text" className="form-control" value={userProfile.passwordHash} onChange={handleChange}></input>
-                </fieldset> */}
                 <fieldset className="form-group">
                     <label htmlFor="email">Email</label>
                     <input id="email" name="email" type="text" className="form-control" value={userProfile.email} onChange={handleChange}></input>
@@ -192,4 +174,3 @@ export default function UserProfileForm() {
     )
 }
 
-// export default UserProfile;
