@@ -90,17 +90,6 @@ public class ReviewService {
     }
 
 
-    //additional operations //TODO CLEAN UP CODE
-//    public List<Review> getUserReviews(int userId) {
-//        //get reviews made by user
-//        return findAll().stream().filter(r -> r.getUserId() == userId).toList();
-//    }
-
-//    public List<Review> getUserLikedReviews(int userId) {
-//        //get reviews made by user
-//        return findAll().stream().filter(r -> r.getUserId() == userId).toList();
-//    }
-
 
     //helper method
     private void dupCheck(Review review, Result<Review> result) {

@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import ReviewCardList from "./ReviewCardList";
+import { Link, useNavigate } from "react-router-dom";
 import ReviewCard from "./ReviewCard";
-import { getUserById, getLikesCounts, getMusicById } from "../api/backendApi";
-import Card from "./Card";
+import {  getLikesCounts, getMusicById } from "../api/backendApi";
+import { useAuth } from "../context/AuthContext";
 import Music from "../api/Music";
 
 export default function UserProfilePage() {
@@ -20,8 +19,7 @@ export default function UserProfilePage() {
     //set state
     const [userProfile, setUserProfile] = useState({});
     const [likesCount, setLikesCounts] = useState([]);
-    // const [error, setError] = useState(null);
-    // const currentUser = localStorage.getItem(user);
+    const { userObject: activeUser } = useAuth();
 
     //base url
     const base_url = "http://localhost:8080/api/user";
@@ -32,14 +30,11 @@ export default function UserProfilePage() {
 
     const navigate = useNavigate();
 
-    // const { id } = useParams(); //get id of current user
-
-    const id = 1;
+    const id = activeUser?.userId;
 
     //render user data on mount
     useEffect(() => {
-        // if(id) {
-            console.log(id)
+
             fetch(`${base_url}/${id}`)
                 .then((response) => {
                     if(response.status === 200) {
@@ -53,38 +48,11 @@ export default function UserProfilePage() {
                     setUserProfile(data)
                 )
                 .catch(console.log)
-        // } 
     }, []);
-
-    // useEffect(() => {
-    //         // if(id) {
-    //             fetch(`${base_url}`)
-    //                 .then(response => {
-    //                     if(response.status === 200) {
-    //                         return response.json();
-    //                     }
-    //                     else {
-    //                         return Promise.reject(UNEXPECTED_STATUS(response.status));
-    //                     }
-    //                 })
-    //                 .then(data => {
-    //                     console.log("Response: " + data)
-    //                     setUsers(data)
-    //                     setUserProfile(data.find(d => d.userId === id))
-    //                 }
-                        
-    //                 )
-    //                 .catch(console.log)
-    //         // }
-    //         // else {
-    //         //     setUserProfile(DEFAULT_USER)
-    //         // }
-    //     }, []);
 
 
     //delete user profile
     const handleDeleteUser = (userId) => {
-        // const user = users.find(u => u.userId === userId);
 
         if (
             window.confirm(`Are you sure you want to delete your profile?`)
@@ -96,8 +64,6 @@ export default function UserProfilePage() {
             fetch(`${base_url}/${userId}`, init)
                 .then(response => {
                     if(response.status === 204) {
-                        // const newUsers = users.filter(u => u.userId !== userId)
-                        // setUsers(newUsers);
                         navigate('/login')
                     }
                     else {
@@ -109,10 +75,6 @@ export default function UserProfilePage() {
 
     }
 
-    let reviews = [];
-    reviews = userProfile.userReviews;
-
-    console.log("Extracted user data: " + reviews)
 
     return (
         <>
@@ -135,9 +97,6 @@ export default function UserProfilePage() {
                     {userProfile.userReviews?.filter(review => review != null).map((review, index) => (
                         <div key={index}>
                             {console.log("Review id: " + review.reviewId)}
-                            {/* rest of your review rendering code */}
-                            {/* <Card prop={review}/> */}
-
                             <ReviewCard
                                 key={review.reviewId}
                                 review={review}
@@ -152,38 +111,10 @@ export default function UserProfilePage() {
                         />
                         </div>
                         ))}
-
-                    {/* {[userProfile.userReviews]} */}
-                    {/* {[userProfile.userReviews].map((review, index) => (
-                        <div key={index}>
-                            {console.log("Revied id: " + review.reviewId)}
-                            reviewId:{review.reviewId}, userId: {review.userId}, musicId: {review.method}, postedOn:{review.postedOn}, message:{review.message}, likes:{review.likes}
-                        </div>
-                    ))} */}
-
-
-                    {/* {reviews.map((re) => (<Card review={re}/>))} */}
-
-                      {/* {reviews.map((review) => (
-                        <ReviewCard
-                          key={review.reviewId}
-                          review={review}
-                          user={userProfile}
-                          music={getMusicById(review.musicId)}
-                          likesCount={review.likes || 0}
-                          refreshLikes={() => {
-                            getLikesCounts([review.reviewId]).then((counts) =>
-                              setLikesCounts((prev) => ({ ...prev, ...counts }))
-                            );
-                          }}
-                        />
-                      ))} */}
-                    </ul>
+                </ul>
             </div>
             <button className="btn btn-danger" onClick={() => handleDeleteUser(id)}>Delete Account</button>
         </section>
         </>
     );
 }
-
-// export default UserProfilePage;
