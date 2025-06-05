@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { registerUser } from "../api/backendApi"; // adjust path as needed
+import { registerUser } from "../api/backendApi";
 import { useNavigate } from "react-router-dom";
 
 export default function RegisterForm() {
@@ -24,7 +24,7 @@ export default function RegisterForm() {
     try {
       const response = await registerUser(formData);
       console.log("User created:", response);
-      navigate("/"); // or wherever 
+      navigate("/"); // redirect after success
     } catch (err) {
       console.error("Registration failed:", err);
       setError("Registration failed. Please try again.");
@@ -32,32 +32,39 @@ export default function RegisterForm() {
   };
 
   return (
-    <div className="container mt-5">
-      <h2>Register</h2>
-      {error && <div className="alert alert-danger">{error}</div>}
-      <form onSubmit={handleSubmit}>
-        <div className="mb-3">
-          <label className="form-label">Username</label>
-          <input name="username" className="form-control" value={formData.username} onChange={handleChange} required />
-        </div>
-        <div className="mb-3">
-          <label className="form-label">Password</label>
-          <input type="password" name="password" className="form-control" value={formData.password} onChange={handleChange} required />
-        </div>
-        <div className="mb-3">
-          <label className="form-label">First Name</label>
-          <input name="firstName" className="form-control" value={formData.firstName} onChange={handleChange} required />
-        </div>
-        <div className="mb-3">
-          <label className="form-label">Last Name</label>
-          <input name="lastName" className="form-control" value={formData.lastName} onChange={handleChange} required />
-        </div>
-        <div className="mb-3">
-          <label className="form-label">Email</label>
-          <input type="email" name="email" className="form-control" value={formData.email} onChange={handleChange} required />
-        </div>
-        <button className="btn btn-primary" type="submit">Register</button>
-      </form>
+    <div className="register-container">
+      <div className="register-card">
+        <h2>Create Account</h2>
+        {error && <div className="register-error">{error}</div>}
+
+        <form onSubmit={handleSubmit} noValidate>
+          {[
+            { label: "Username", name: "username", type: "text" },
+            { label: "Password", name: "password", type: "password" },
+            { label: "First Name", name: "firstName", type: "text" },
+            { label: "Last Name", name: "lastName", type: "text" },
+            { label: "Email", name: "email", type: "email" },
+          ].map(({ label, name, type }) => (
+            <div className="mb-3" key={name}>
+              <label htmlFor={name}>{label}</label>
+              <input
+                id={name}
+                type={type}
+                name={name}
+                value={formData[name]}
+                onChange={handleChange}
+                required
+                autoComplete="off"
+                placeholder={`Enter your ${label.toLowerCase()}`}
+              />
+            </div>
+          ))}
+
+          <button type="submit" className="register-btn">
+            Register
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

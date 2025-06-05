@@ -436,3 +436,301 @@ code {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.5rem;
 }
+
+
+/* Register form container */
+.register-container {
+  background-color: #0f0f0f; /* same as body bg */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* Card for form */
+.register-card {
+  background-color: #121212;
+  padding: 2rem 2.5rem;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  min-width: 350px;
+  max-width: 420px;
+  width: 100%;
+  color: #00ff88;
+  font-weight: 600;
+}
+
+/* Title */
+.register-card h2 {
+  color: #00ff88;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 8px #00ff88;
+}
+
+/* Labels */
+.register-card label {
+  color: #00ff88;
+  font-weight: 500;
+}
+
+/* Inputs */
+.register-card input {
+  background-color: #1a1a1a;
+  border: 1.5px solid #00ff88;
+  color: #00ff88;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  outline: none;
+}
+
+.register-card input::placeholder {
+  color: #33ffaa88;
+}
+
+.register-card input:focus {
+  border-color: #66ffaa;
+  box-shadow: 0 0 10px #00ff88aa;
+}
+
+/* Button */
+.register-btn {
+  background-color: transparent;
+  color: #00ff88;
+  border: 2px solid #00ff88;
+  padding: 0.6rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  margin-top: 1rem;
+}
+
+.register-btn:hover,
+.register-btn:focus {
+  background-color: #00ff88;
+  color: #0f0f0f;
+  box-shadow: 0 0 14px #00ff88;
+  outline: none;
+}
+
+/* Error message */
+.register-error {
+  background-color: #1a1a1a;
+  border: 1px solid #ff4d4f;
+  color: #ffb3b3;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-align: center;
+}
+
+/* Login page container */
+.login-container {
+  background-color: #0f0f0f; /* dark background */
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* Card for form */
+.login-card {
+  background-color: #121212;
+  padding: 2rem 2.5rem;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  min-width: 350px;
+  max-width: 420px;
+  width: 100%;
+  color: #00ff88;
+  font-weight: 600;
+}
+
+/* Title */
+.login-card h2 {
+  color: #00ff88;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 8px #00ff88;
+}
+
+/* Labels */
+.login-card label {
+  color: #00ff88;
+  font-weight: 500;
+}
+
+/* Inputs */
+.login-card input {
+  background-color: #1a1a1a;
+  border: 1.5px solid #00ff88;
+  color: #00ff88;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  outline: none;
+}
+
+.login-card input::placeholder {
+  color: #33ffaa88;
+}
+
+.login-card input:focus {
+  border-color: #66ffaa;
+  box-shadow: 0 0 10px #00ff88aa;
+}
+
+/* Button */
+.login-btn {
+  background-color: transparent;
+  color: #00ff88;
+  border: 2px solid #00ff88;
+  padding: 0.6rem 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  margin-top: 1rem;
+}
+
+.login-btn:hover,
+.login-btn:focus {
+  background-color: #00ff88;
+  color: #0f0f0f;
+  box-shadow: 0 0 14px #00ff88;
+  outline: none;
+}
+
+/* Error message */
+.login-error {
+  background-color: #1a1a1a;
+  border: 1px solid #ff4d4f;
+  color: #ffb3b3;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-align: center;
+}
+
+
+.user-container {
+  background-color: #0f0f0f;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+}
+
+.user-card {
+  background-color: #121212;
+  padding: 2.5rem 3rem;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+  width: 100%;
+  max-width: 480px;
+  color: #00ff88;
+  font-weight: 600;
+}
+
+.user-card h2 {
+  color: #00ff88;
+  text-align: center;
+  margin-bottom: 2rem;
+  text-shadow: 0 0 8px #00ff88;
+}
+
+.user-card label {
+  color: #00ff88;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.user-card input {
+  background-color: #1a1a1a;
+  border: 1.5px solid #00ff88;
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  color: #00ff88;
+  font-size: 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.user-card input::placeholder {
+  color: #33ffaa88;
+}
+
+.user-card input:focus {
+  border-color: #66ffaa;
+  box-shadow: 0 0 10px #00ff88aa;
+}
+
+.user-card .btn-success {
+  background-color: transparent;
+  border: 2px solid #00ff88;
+  color: #00ff88;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  width: auto;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  margin-right: 1rem;
+}
+
+.user-card .btn-success:hover,
+.user-card .btn-success:focus {
+  background-color: #00ff88;
+  color: #0f0f0f;
+  box-shadow: 0 0 14px #00ff88;
+  outline: none;
+}
+
+.user-card .btn-danger {
+  background-color: transparent;
+  border: 2px solid #ff4d4f;
+  color: #ff4d4f;
+  padding: 0.6rem 1.2rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+.user-card .btn-danger:hover,
+.user-card .btn-danger:focus {
+  background-color: #ff4d4f;
+  color: #0f0f0f;
+  box-shadow: 0 0 14px #ff4d4f;
+  outline: none;
+}
+
+.user-card .error-alert {
+  background-color: #1a1a1a;
+  border: 1px solid #ff4d4f;
+  color: #ffb3b3;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+}

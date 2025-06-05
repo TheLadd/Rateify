@@ -9,13 +9,13 @@ export default function LoginForm() {
   const [error, setError] = useState("");
   const navigate = useNavigate();
 
-  const { onLogin } = useAuth(); 
+  const { onLogin } = useAuth();
 
   async function handleSubmit(e) {
     e.preventDefault();
     try {
       const token = await loginUser(username, password);
-      onLogin(token); 
+      onLogin(token);
       navigate("/");
     } catch (err) {
       setError("Invalid credentials");
@@ -23,35 +23,41 @@ export default function LoginForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="mx-auto" style={{ maxWidth: "400px" }}>
-      <h2 className="mb-3">Login</h2>
-      {error && <div className="alert alert-danger">{error}</div>}
+    <div className="login-container">
+      <div className="login-card">
+        <h2>Login</h2>
+        {error && <div className="login-error">{error}</div>}
 
-      <div className="mb-3">
-        <label htmlFor="username" className="form-label">Username</label>
-        <input
-          id="username"
-          type="text"
-          className="form-control"
-          value={username}
-          onChange={e => setUsername(e.target.value)}
-          required
-        />
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="mb-3">
+            <label htmlFor="username">Username</label>
+            <input
+              id="username"
+              type="text"
+              value={username}
+              onChange={e => setUsername(e.target.value)}
+              required
+              placeholder="Enter your username"
+            />
+          </div>
+
+          <div className="mb-3">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
+              placeholder="Enter your password"
+            />
+          </div>
+
+          <button type="submit" className="login-btn">
+            Login
+          </button>
+        </form>
       </div>
-
-      <div className="mb-3">
-        <label htmlFor="password" className="form-label">Password</label>
-        <input
-          id="password"
-          type="password"
-          className="form-control"
-          value={password}
-          onChange={e => setPassword(e.target.value)}
-          required
-        />
-      </div>
-
-      <button type="submit" className="btn btn-primary w-100">Login</button>
-    </form>
+    </div>
   );
 }

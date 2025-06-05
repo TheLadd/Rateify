@@ -48,7 +48,7 @@ export default function UserProfilePage() {
 
     //render user data on mount
     useEffect(() => {
-        if (!id) return; 
+        if (!id) return;
 
         getUserById(id)
             .then(data => {
@@ -93,6 +93,10 @@ export default function UserProfilePage() {
                 <h2 className="profile-username">@{userProfile.username}</h2>
                 <p className="profile-name">{userProfile.firstName} {userProfile.lastName}</p>
                 <p className="profile-email">{userProfile.email}</p>
+                {/* Conditionally render phone only if it exists and is not empty */}
+                {userProfile.phone && userProfile.phone.trim() !== "" && (
+                    <p className="profile-phone">{userProfile.phone}</p>
+                )}
                 <Link className="btn btn-outline-success me-2" to={`/user/edit/${userProfile.userId}`}>
                     Edit Profile
                 </Link>

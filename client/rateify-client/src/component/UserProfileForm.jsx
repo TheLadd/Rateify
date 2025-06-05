@@ -2,175 +2,119 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
-
-
 const DEFAULT_USER = {
-        username: "",
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: ""
-    };
-
+  username: "",
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+};
 
 export default function UserProfileForm() {
+  const [userProfile, setUserProfile] = useState(DEFAULT_USER);
+  const [errors, setErrors] = useState([]);
+  const { userObject: activeUser } = useAuth();
 
-    //set state
-    const [userProfile, setUserProfile] = useState(DEFAULT_USER);
-    const [errors, setErrors] = useState([]);
-    const { userObject: activeUser } = useAuth(); // get activeUser
-    
+  const base_url = "http://localhost:8080/api/user";
+  const navigate = useNavigate();
+  const id = activeUser?.userId;
 
-    //base url
-    const base_url = "http://localhost:8080/api/user";
-
-    const UNEXPECTED_STATUS = (statusCode) => {
-        return `Unexpected Status Code: ${statusCode}`;
+  useEffect(() => {
+    if (id) {
+      fetch(`${base_url}/${id}`)
+        .then((response) =>
+          response.status === 200
+            ? response.json()
+            : Promise.reject(`Unexpected Status Code: ${response.status}`)
+        )
+        .then(setUserProfile)
+        .catch(console.log);
     }
+  }, [id]);
 
-    const navigate = useNavigate();
+  const handleChange = (e) => {
+    setUserProfile((prev) => ({
+      ...prev,
+      [e.target.name]: e.target.value,
+    }));
+  };
 
-    const id = activeUser?.userId;
+  const handleFormSubmit = (e) => {
+    e.preventDefault();
 
+    // add userId for update
+    const updatedProfile = { ...userProfile, userId: id };
 
-    //to render user data when editing/updating
-    useEffect(() => {
-        if(id) {
-            fetch(`${base_url}/${id}`)
-                .then(response => {
-                    if(response.status === 200) {
-                        return response.json();
-                    }
-                    else {
-                        return Promise.reject(UNEXPECTED_STATUS(response.status));
-                    }
-                })
-                .then(data => {
-                    console.log(data)
-                    setUserProfile(data);
-                })
-                .catch(console.log)
+    const init = {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updatedProfile),
+    };
+
+    fetch(`${base_url}/${id}`, init)
+      .then((response) => {
+        if (response.status === 204) return null;
+        if (response.status === 400) return response.json();
+        return Promise.reject(`Unexpected Status Code: ${response.status}`);
+      })
+      .then((data) => {
+        if (!data) {
+          navigate(`/user/${id}`);
+        } else {
+          setErrors(data);
         }
-        
-    }, [id]);
+      })
+      .catch(console.log);
+  };
 
+  return (
+    <div className="user-container">
+      <div className="user-card">
+        <h2>Update Profile</h2>
 
-    //handle changes in form
-    const handleChange = (event) => {
-        const profileUpdate = {...userProfile};
-        
-        profileUpdate[event.target.name] = event.target.value;
-        setUserProfile(profileUpdate);
+        {errors.length > 0 && (
+          <div className="error-alert">
+            <p>The Following Errors Occurred:</p>
+            <ul>
+              {errors.map((error) => (
+                <li key={error}>{error}</li>
+              ))}
+            </ul>
+          </div>
+        )}
 
-    }
-
-    const handleFormSubmit = (event) => {
-        event.preventDefault();
-
-        updateUserProfile();
-    }
-
-    //update submit form handler
-    const updateUserProfile = () => {
-
-        //retrieve user id from param
-        userProfile.userId = id;
-
-        //set up update options
-        const init = {
-            method: 'PUT',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(userProfile)
-        }
-
-        //make update call to backend api
-        fetch(`${base_url}/${id}`, init)
-            .then(response => {
-                if(response.status === 204) {
-                    return null;//no content
-                }
-                else if(response.status === 400) {
-                    return response.json();
-                }
-                else {
-                    return Promise.reject(UNEXPECTED_STATUS(response.status));
-                }
-            })
-            .then(data => {
-                if(!data) {
-                    navigate(`/user/${id}`);
-                }
-                else {
-                    setErrors(data);
-                }
-            })
-            .catch(console.log)
-
-    }
-
-
-
-    return (
-        <>
-        <section>
-            <div className="mb-3 text-center">
-                <h2>
-                    {'Update Profile'}
-                </h2>
-            </div>
-
-            {/* errors */}
-            {errors.length > 0 && (
-                <div className="alert alert-danger">
-                    <p>The Following Errors Occured</p>
-                    <ul>
-                        {errors.map((error) => (
-                            <li key={error}>{error}</li>
-                        ))}
-                    </ul>
-                </div>
-            )}
-
-
-            {/* form */}
-            <form onSubmit={handleFormSubmit}>
-                <fieldset className="form-group">
-                    <label htmlFor="firstname">First Name</label>
-                    <input id="firstname" name="firstName" type="text" className="form-control" value={userProfile.firstName } onChange={handleChange}></input>
-                </fieldset>
-                <fieldset className="form-group">
-                    <label htmlFor="lastname">Last Name</label>
-                    <input id="lastname" name="lastName" type="text" className="form-control" value={userProfile.lastName === null ? "" : userProfile.lastName} onChange={handleChange}></input>
-                </fieldset>
-                <fieldset className="form-group">
-                    <label htmlFor="username">Username</label>
-                    <input id="username" name="username" type="text" className="form-control" value={userProfile.username === null? "" : userProfile.username} onChange={handleChange}></input>
-                </fieldset>
-                <fieldset className="form-group">
-                    <label htmlFor="email">Email</label>
-                    <input id="email" name="email" type="text" className="form-control" value={userProfile.email} onChange={handleChange}></input>
-                </fieldset>
-                <fieldset className="form-group">
-                    <label htmlFor="phone">Phone</label>
-                    <input id="phone" name="phone" type="text" className="form-control" value={userProfile.phone === null? "" : userProfile.phone} onChange={handleChange}></input>
-                </fieldset>
-            </form>
-
-            {/* submit/cancel buttons */}
-            <fieldset className="form-group">
-                <div className="text-center">
-                    <button type="submit" className="btn btn-success mr-4 mt-4" onClick={handleFormSubmit}>
-                        {'Update User Profile'}
-                    </button>
-                    <Link type="button" className="btn btn-danger mt-4" to={`/user/${userProfile.userId}`}>Cancel</Link>
-                </div>
+        <form onSubmit={handleFormSubmit} noValidate>
+          {[
+            { label: "First Name", name: "firstName", type: "text" },
+            { label: "Last Name", name: "lastName", type: "text" },
+            { label: "Username", name: "username", type: "text" },
+            { label: "Email", name: "email", type: "email" },
+            { label: "Phone", name: "phone", type: "tel" },
+          ].map(({ label, name, type }) => (
+            <fieldset className="mb-3" key={name}>
+              <label htmlFor={name}>{label}</label>
+              <input
+                id={name}
+                name={name}
+                type={type}
+                className="form-control"
+                value={userProfile[name] || ""}
+                onChange={handleChange}
+                placeholder={`Enter ${label.toLowerCase()}`}
+              />
             </fieldset>
+          ))}
 
-        </section>
-        
-        </>
-    )
+          <div className="text-center mt-4">
+            <button type="submit" className="btn btn-success">
+              Update User Profile
+            </button>
+            <Link to={`/user/${id}`} className="btn btn-danger">
+              Cancel
+            </Link>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
 }
-
