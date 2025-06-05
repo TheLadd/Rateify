@@ -1,30 +1,44 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import ReviewCard from "./ReviewCard";
-import { getUserById, getLikesCounts, getMusicById } from "../api/backendApi";
+import {  getLikesCounts, getMusicById } from "../api/backendApi";
+import { useAuth } from "../context/AuthContext";
 import Music from "../api/Music";
 
 export default function UserProfilePage() {
-  const [userProfile, setUserProfile] = useState({});
-  const [likesCount, setLikesCounts] = useState({});
-
   const navigate = useNavigate();
-  const id = 1; // TODO: Replace with actual user id from context or auth
 
-  const base_url = "http://localhost:8080/api/user";
+    //set state
+    const [userProfile, setUserProfile] = useState({});
+    const [likesCount, setLikesCounts] = useState([]);
+    const { userObject: activeUser } = useAuth();
 
-  useEffect(() => {
-    fetch(`${base_url}/${id}`)
-      .then((response) => {
-        if (response.status === 200) {
-          return response.json();
-        } else {
-          return Promise.reject(`Unexpected Status Code: ${response.status}`);
-        }
-      })
-      .then((data) => setUserProfile(data))
-      .catch(console.log);
-  }, []);
+    //base url
+    const base_url = "http://localhost:8080/api/user";
+
+    const UNEXPECTED_STATUS = (statusCode) => {
+        return `Unexpected Status Code: ${statusCode}`;
+    }
+
+    const id = activeUser?.userId;
+
+    //render user data on mount
+    useEffect(() => {
+
+            fetch(`${base_url}/${id}`)
+                .then((response) => {
+                    if(response.status === 200) {
+                        return response.json();
+                    }
+                    else {
+                        return Promise.reject(UNEXPECTED_STATUS(response.status));
+                    }
+                })
+                .then(data => 
+                    setUserProfile(data)
+                )
+                .catch(console.log)
+    }, []);
 
   const handleDeleteUser = (userId) => {
     if (window.confirm("Are you sure you want to delete your profile?")) {
