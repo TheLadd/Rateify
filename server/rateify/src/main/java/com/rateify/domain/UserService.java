@@ -25,10 +25,12 @@ public class UserService {
         List<User> users = userRepository.findAll();
 
         //add user posted reviews
-        for (User user : users) {
-            List<Review> userPostedReviews =
-                    reviews.stream().filter(r -> r.getUserId() == user.getUserId()).toList();
-            user.setUserReviews(userPostedReviews);
+        if (users.size() > 0){
+            for (User user : users) {
+                List<Review> userPostedReviews =
+                        reviews.stream().filter(r -> r.getUserId() == user.getUserId()).toList();
+                user.setUserReviews(userPostedReviews);
+            }
         }
 
         return users;
@@ -40,7 +42,7 @@ public class UserService {
                 .stream().filter(r -> r.getUserId() == userId).toList();
 
         User user = userRepository.findById(userId);
-        user.setUserReviews(postedReviews);
+        if (user != null) user.setUserReviews(postedReviews);
         return user;
     }
 

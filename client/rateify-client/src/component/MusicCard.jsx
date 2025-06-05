@@ -22,8 +22,8 @@ export default function MusicCard({music}) {
             {<img src={imgSrc ? imgSrc : defaultImgSrc} />}
             <span> 
                 <h3>{music.title}</h3>
-                {music.getType() === "track" && <h4>{music.album}</h4>}
-                {music.getType() !== "artist" && <h4>{music.artist}</h4>}
+                {/* {music.getType() === "track" && <h4>{music.album}</h4>}
+                {music.getType() !== "artist" && <h4>{music.artist}</h4>} */}
             </span>
             <Link to="/review/form" state={music}>
                 Write Review

@@ -1,11 +1,10 @@
 import LoginForm from "./LoginForm";
 import UserProfile from "./UserProfileForm";
 import UserProfilePage from "./UserProfilePage";
+import { useAuth } from "../context/AuthContext";
 
 export default function HomePage({ currentUser }) {
-import { useAuth } from "../context/AuthContext"
 
-export default function HomePage() {
   const { user, userObject } = useAuth();
 
   return (
@@ -17,7 +16,7 @@ export default function HomePage() {
     </div>
 
     <section>
-      <UserProfile />
+      {/* <UserProfile /> */}
       {/* <UserProfilePage /> */}
       {/* <LoginForm /> */}
     </section>
