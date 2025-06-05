@@ -17,7 +17,7 @@ export default function MusicCard({ music }) {
 
   const defaultImgSrc =
     "https://researchictafrica.net/wp-content/uploads/2016/10/default-profile-pic.jpg";
-
+  
   return (
     <div className="music-card">
       <img
@@ -36,3 +36,4 @@ export default function MusicCard({ music }) {
     </div>
   );
 }
+

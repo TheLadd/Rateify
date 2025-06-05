@@ -5,7 +5,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 
 const DEFAULT_USER = {
         username: "",
-        passwordHash: "",
+        // passwordHash: "",
         firstName: "",
         lastName: "",
         email: "",
@@ -48,27 +48,44 @@ export default function UserProfileForm() {
                     }
                 })
                 .then(data => {
+                    console.log(data)
                     setUserProfile(data);
                 })
                 .catch(console.log)
         }
-        else {
-            setUserProfile(DEFAULT_USER)
-        }
+        // else {
+        //     setUserProfile(DEFAULT_USER)
+        // }
     }, [id]);
 
 
     //handle changes in form
     const handleChange = (event) => {
         const profileUpdate = {...userProfile};
-        profileUpdate[event.target.name] = event.target.value
-
+        // const profileUpdate = {...DEFAULT_USER};
+        // profileUpdate.firstName = event.target.firstname;
+        // profileUpdate.lastName = event.target.lastname;
+        // profileUpdate.username = event.target.username;
+        // profileUpdate.passwordHash = event.target.password;
+        // profileUpdate.email = event.target.email;
+        // profileUpdate.phone = event.target.phone;
+        profileUpdate[event.target.name] = event.target.value;
         setUserProfile(profileUpdate);
+
+        // const { name, value } = event.target;
+        // setUserProfile((prev) => ({ ...prev, [name]: value }));
     }
 
+    const handleFormSubmit = (event) => {
+        event.preventDefault();
+
+        updateUserProfile();
+    }
 
     //update submit form handler
     const updateUserProfile = () => {
+        // event.preventDefault();
+
         //retrieve user id from param
         userProfile.userId = id;
 
@@ -79,7 +96,7 @@ export default function UserProfileForm() {
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(userProfile)
-        };
+        }
 
         //make update call to backend api
         fetch(`${base_url}/${id}`, init)
@@ -96,8 +113,8 @@ export default function UserProfileForm() {
             })
             .then(data => {
                 if(!data) {
-                    // navigate(`/user/${id}`);
-                    navigate('/register')
+                    navigate(`/user/${id}`);
+                    // navigate('/register')
                 }
                 else {
                     setErrors(data);
@@ -132,37 +149,37 @@ export default function UserProfileForm() {
 
 
             {/* form */}
-            <form onSubmit={updateUserProfile}>
+            <form onSubmit={handleFormSubmit}>
                 <fieldset className="form-group">
                     <label htmlFor="firstname">First Name</label>
-                    <input id="firstname" name="firstname" type="text" className="form-control" value={userProfile.firstName} onChange={handleChange}></input>
+                    <input id="firstname" name="firstName" type="text" className="form-control" value={userProfile.firstName } onChange={handleChange}></input>
                 </fieldset>
                 <fieldset className="form-group">
                     <label htmlFor="lastname">Last Name</label>
-                    <input id="lastname" name="lastname" type="text" className="form-control" value={userProfile.lastName} onChange={handleChange}></input>
+                    <input id="lastname" name="lastName" type="text" className="form-control" value={userProfile.lastName === null ? "" : userProfile.lastName} onChange={handleChange}></input>
                 </fieldset>
                 <fieldset className="form-group">
                     <label htmlFor="username">Username</label>
-                    <input id="username" name="username" type="text" className="form-control" value={userProfile.username} onChange={handleChange}></input>
+                    <input id="username" name="username" type="text" className="form-control" value={userProfile.username === null? "" : userProfile.username} onChange={handleChange}></input>
                 </fieldset>
-                <fieldset className="form-group">
+                {/* <fieldset className="form-group">
                     <label htmlFor="password">Password</label>
                     <input id="password" name="password" type="text" className="form-control" value={userProfile.passwordHash} onChange={handleChange}></input>
-                </fieldset>
+                </fieldset> */}
                 <fieldset className="form-group">
                     <label htmlFor="email">Email</label>
                     <input id="email" name="email" type="text" className="form-control" value={userProfile.email} onChange={handleChange}></input>
                 </fieldset>
                 <fieldset className="form-group">
                     <label htmlFor="phone">Phone</label>
-                    <input id="phone" name="phone" type="text" className="form-control" value={userProfile.phone} onChange={handleChange}></input>
+                    <input id="phone" name="phone" type="text" className="form-control" value={userProfile.phone === null? "" : userProfile.phone} onChange={handleChange}></input>
                 </fieldset>
             </form>
 
             {/* submit/cancel buttons */}
             <fieldset className="form-group">
                 <div className="text-center">
-                    <button type="submit" className="btn btn-success mr-4 mt-4">
+                    <button type="submit" className="btn btn-success mr-4 mt-4" onClick={handleFormSubmit}>
                         {'Update User Profile'}
                     </button>
                     <Link type="button" className="btn btn-danger mt-4" to={`/user/${userProfile.userId}`}>Cancel</Link>
