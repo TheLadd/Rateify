@@ -4,11 +4,13 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import MusicCard from "./MusicCard";
 import Errors from "./Errors";
 import Music from "../api/Music";
+import { useAuth } from "../context/AuthContext";
 
 export default function ReviewSubmission() {
     // Misc. Hooks
     const navigate = useNavigate();
     const location = useLocation();
+    const { userObject: activeUser } = useAuth();
     
     // States
     const initReview = {
@@ -75,14 +77,15 @@ export default function ReviewSubmission() {
     const handleFormSubmit = async (event) => {
         event.preventDefault();
         
+        if (!activeUser) {
+            setErrors(["Please sign in to submit a review!"]);
+            return;
+        }
+
         if (!id) {
             let postedOnString = new Date().toISOString().substring(0, 16);
             postedOnString = postedOnString.substring(0, 10) + " " + postedOnString.substring(11, 16);
-
-            console.log("music at time of setting post object:");
-            console.log(music);
-
-            review.userId = 1;  // TODO: need actual logged in user
+            review.userId = activeUser.userId;  
             review.musicId = music.musicId;
             review.postedOn = postedOnString;
         }
