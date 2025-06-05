@@ -76,7 +76,7 @@ public class LikeJdbcRepository implements LikeRepository{
     // single count method
     @Override
     public int countByReviewId(int reviewId) {
-        final String sql = "select count(*) from `like` where review_id = ?";
+        final String sql = "select count(*) from `like` where review_id = ?;";
         Integer count = jdbcTemplate.queryForObject(sql, Integer.class, reviewId);
         return count != null ? count : 0;
     }

@@ -1,53 +1,85 @@
 import MusicCard from "./MusicCard";
-import { useState, useContext, useEffect } from "react";
-import { addLikeToReview } from "../api/backendApi";
+import { useState, useEffect } from "react";
+import { addLikeToReview, getLikesCount } from "../api/backendApi";
 import { useAuth } from "../context/AuthContext";
 
-export default function ReviewCard({ review, user, music, likesCount, refreshLikes }) {
+export default function ReviewCard({ review, user, music, likesCount }) {
   const { userObject: activeUser } = useAuth();
 
+  const [likes, setLikes] = useState(likesCount || 0);
   const [hasLiked, setHasLiked] = useState(
     review.likedUserIds?.includes(activeUser?.userId) || false
   );
+  const [error, setError] = useState(null);
 
-  // update hasLiked if activeUser or review changes
   useEffect(() => {
     setHasLiked(review.likedUserIds?.includes(activeUser?.userId) || false);
   }, [activeUser, review]);
 
-  async function handleLike() {
-    if (!activeUser) return alert("Please log in to like reviews.");
-    if (hasLiked) return;
+  useEffect(() => {
+    refreshLikes();
+  }, [review.reviewId]);
 
+  async function refreshLikes() {
+    try {
+      const updatedCount = await getLikesCount(review.reviewId);
+      setLikes(updatedCount);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function handleLike() {
+    if (!activeUser) {
+      setError("Please log in to like reviews.");
+      return;
+    }
+    if (hasLiked) return;
     try {
       await addLikeToReview(review.reviewId, activeUser.userId);
       setHasLiked(true);
+      setError(null);
       refreshLikes();
     } catch (err) {
-      console.error("Failed to like review", err);
+      setError(err.message);
     }
   }
 
   return (
-    <li>
-      <h2>{user?.username}</h2>
-      {music && <MusicCard music={music} />}
-      <p>{review.message}</p>
-      <button
-        onClick={handleLike}
-        disabled={hasLiked}
-        style={{
-          backgroundColor: hasLiked ? "#0d6efd" : "#e0e0e0",
-          color: hasLiked ? "white" : "black",
-          cursor: hasLiked ? "not-allowed" : "pointer",
-          border: "none",
-          padding: "8px 12px",
-          borderRadius: "5px",
-        }}
-      >
-        👍 Likes: {likesCount}
-      </button>
-      <button>Options</button>
-    </li>
+    <div
+      className="review-card card shadow-sm border-0"
+      onMouseEnter={e => e.currentTarget.classList.add('hover-shadow')}
+      onMouseLeave={e => e.currentTarget.classList.remove('hover-shadow')}
+    >
+      <div>
+        <h5 className="card-title username">{user?.username || "Anonymous"}</h5>
+
+        <small className="review-id text-muted">
+          Review ID: #{review.reviewId}
+        </small>
+
+        {music && <div className="mt-3"><MusicCard music={music} /></div>}
+
+        <p className="card-text review-message mt-3">{review.message}</p>
+      </div>
+
+      <div className="d-flex align-items-center justify-content-between mt-4">
+        <button
+          onClick={handleLike}
+          disabled={hasLiked}
+          className={`btn fw-bold like-btn ${hasLiked ? "liked" : "not-liked"
+            }`}
+        >
+          👍 {likes} Like{likes !== 1 ? "s" : ""}
+        </button>
+
+        <button className="btn btn-outline-light options-btn">
+          Options
+        </button>
+      </div>
+
+      {error && <div className="alert error-alert">{error}</div>}
+    </div>
   );
 }
+
