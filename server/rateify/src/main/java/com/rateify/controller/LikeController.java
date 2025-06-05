@@ -7,8 +7,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+import java.util.Map;
+
 @RestController
-@CrossOrigin(origins = {})  // TODO
+@CrossOrigin(origins = "*")  // TODO
 @RequestMapping("/api/like")
 public class LikeController {
 
@@ -27,5 +30,17 @@ public class LikeController {
     @DeleteMapping
     public ResponseEntity<?> deleteLike(@RequestBody Like like) {
         return likeService.deleteLike(like) ? new ResponseEntity<>(HttpStatus.NO_CONTENT) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    }
+
+    @GetMapping("/count")
+    public ResponseEntity<Integer> getLikesCount(@RequestParam int reviewId) {
+        int count = likeService.countLikesByReviewId(reviewId);
+        return ResponseEntity.ok(count);
+    }
+
+    @GetMapping("/counts")
+    public ResponseEntity<Map<Integer, Integer>> getLikesCounts(@RequestParam List<Integer> reviewIds) {
+        Map<Integer, Integer> counts = likeService.countLikesByReviewIds(reviewIds);
+        return ResponseEntity.ok(counts);
     }
 }

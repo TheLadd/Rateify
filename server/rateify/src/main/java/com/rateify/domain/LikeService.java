@@ -4,6 +4,9 @@ import com.rateify.data.LikeRepository;
 import com.rateify.model.Like;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.Map;
+
 @Service
 public class LikeService {
 
@@ -26,5 +29,13 @@ public class LikeService {
 
     public boolean deleteLike(Like like) {
         return likeRepository.deleteByUserAndReviewId(like.getUserId(), like.getReviewId());
+    }
+
+    public int countLikesByReviewId(int reviewId) {
+        return likeRepository.countByReviewId(reviewId);
+    }
+
+    public Map<Integer, Integer> countLikesByReviewIds(List<Integer> reviewIds) {
+        return likeRepository.countByReviewIds(reviewIds);
     }
 }
