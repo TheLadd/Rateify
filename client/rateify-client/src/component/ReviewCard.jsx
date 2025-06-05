@@ -66,7 +66,13 @@ export default function ReviewCard({ review, user, music, likesCount }) {
 
         {music && <div className="mt-3"><MusicCard music={music} /></div>}
 
-        <p className="card-text review-message mt-3">{review.rating}/5</p>
+        <p className="card-text review-message mt-3">
+          {[...Array(5)].map((_, i) => (
+            <span key={i} style={{ color: i < review.rating ? "#FFD700" : "#444" }}>
+              ★
+            </span>
+          ))}
+        </p>
         <p className="card-text review-message mt-1">{review.message}</p>
       </div>
 

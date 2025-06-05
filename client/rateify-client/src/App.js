@@ -30,6 +30,7 @@ export default function App() {
       <Navbar currentUser={user?.username} onLogout={logout} />
       <div className="container mt-4">
         <Routes>
+          <Route path="/user" element={<UserProfilePage />} />
           <Route path="/" element={<HomeRouter currentUser={user?.username} />} />
           <Route path="/login" element={<LoginForm onLogin={onLogin} />} />
           <Route path="/register" element={<RegisterForm />} />
