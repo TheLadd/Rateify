@@ -117,12 +117,6 @@ export default function Navbar() {
                 )}
 
                 <li className="nav-item">
-                  <NavLink to={`/user/${user?.userId}`} className="nav-link text-light">
-                    <strong style={{ color: "#00ff88" }}>{`Profile`}</strong>
-                  </NavLink>
-                </li>
-
-                <li className="nav-item">
                   <button
                     onClick={handleLogout}
                     className="btn btn-outline-danger btn-sm ml-2"

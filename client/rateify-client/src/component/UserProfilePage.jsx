@@ -92,7 +92,7 @@ export default function UserProfilePage() {
                 <h3>{`${userProfile.email}`}</h3>
                 <Link className="btn btn-success mb-4" to={`/user/edit/${userProfile.userId}`}>Edit User Profile</Link>
             </div>
-            <div className="card">
+            <div className="container-fluid px-3 px-md-5">
                 <ul>
                     {userProfile.userReviews?.filter(review => review != null).map((review, index) => (
                         <div key={index}>
