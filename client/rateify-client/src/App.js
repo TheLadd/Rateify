@@ -21,6 +21,7 @@ import UserProfileForm from "./component/UserProfileForm";
 
 export default function App() {
   const { user, onLogin, logout } = useAuth();
+  const currentUser = user;
 
   return (
     <Router>

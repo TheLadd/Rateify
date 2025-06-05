@@ -5,9 +5,128 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #0f0f0f;  /* almost black */
+  color: #00ff88;             /* neon green */
+
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+/* Container for the review list */
+.review-list-container {
+  background-color: #0f0f0f;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+/* Grid layout for review cards */
+.review-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+}
+
+/* Review list styling */
+.review-list {
+  padding-left: 0;
+  margin: 0;
+  list-style: none;
+  display: contents; /* so that ReviewCard <li> can be grid items */
+}
+
+/* Make sure each ReviewCard fills its grid cell nicely */
+.review-list-grid > li {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.review-card {
+  background-color: #0f0f0f;
+  color: #00ff88;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+  transition: box-shadow 0.3s ease-in-out;
+  border-radius: 0.25rem;
+}
+
+.review-card.hover-shadow {
+  box-shadow: 0 0 15px #00ff88;
+}
+
+/* Username styling */
+.username {
+  color: #00ff88;
+  margin-bottom: 0.25rem;
+}
+
+/* Review ID small text */
+.review-id {
+  color: #66ffaa;
+  font-size: 0.85rem;
+}
+
+/* Review message text */
+.review-message {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #b3ffcc;
+}
+
+/* Like button base style */
+.like-btn {
+  box-shadow: none;
+  transition: all 0.3s ease-in-out;
+  padding: 0.4rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+
+/* When liked */
+.like-btn.liked {
+  box-shadow: 0 0 10px #00ff88;
+  background-color: #198754; /* btn-success green */
+  border: none;
+  color: white;
+}
+
+/* When not liked */
+.like-btn.not-liked {
+  background-color: transparent;
+  border: 1px solid #198754;
+  color: #198754;
+}
+
+/* Disabled like button */
+.like-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Options button style */
+.options-btn {
+  padding: 0.4rem 1.2rem;
+  font-size: 1rem;
+}
+
+/* Error alert box */
+.error-alert {
+  background-color: #1a1a1a;
+  border: 1px solid #ff4d4f;
+  color: #ffb3b3;
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  margin-bottom: 0;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+}
+
+

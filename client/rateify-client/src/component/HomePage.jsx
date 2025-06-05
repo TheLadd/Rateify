@@ -1,9 +1,8 @@
 import LoginForm from "./LoginForm";
 import UserProfile from "./UserProfileForm";
 import UserProfilePage from "./UserProfilePage";
-
-export default function HomePage({ currentUser }) {
 import { useAuth } from "../context/AuthContext"
+
 
 export default function HomePage() {
   const { user, userObject } = useAuth();

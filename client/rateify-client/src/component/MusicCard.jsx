@@ -18,10 +18,10 @@ export default function MusicCard({music}) {
     const defaultImgSrc = "https://researchictafrica.net/wp-content/uploads/2016/10/default-profile-pic.jpg";
 
     return (
-        <div className="border mb-4">
-            {<img src={imgSrc ? imgSrc : defaultImgSrc} />}
+        <div className="border mb-2">
+            {<img className="img-fluid" src={imgSrc ? imgSrc : defaultImgSrc} />}
             <span> 
-                <h3>{music.title}</h3>
+                <h3 className="mt-2">{music.title}</h3>
                 {music.getType() === "track" && <h4>{music.album}</h4>}
                 {music.getType() !== "artist" && <h4>{music.artist}</h4>}
             </span>
