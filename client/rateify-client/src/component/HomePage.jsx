@@ -1,10 +1,3 @@
-
-import LoginForm from "./LoginForm";
-import UserProfile from "./UserProfileForm";
-import UserProfilePage from "./UserProfilePage";
-import { useAuth } from "../context/AuthContext";
-
-import React from "react";
 import { Link } from "react-router-dom";
 
 function HomePage() {
@@ -102,7 +95,6 @@ function HomePage() {
       </footer>
 
     </div>
-    </>
   );
 }
 
