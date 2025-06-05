@@ -34,15 +34,29 @@ export default function UserProfilePage() {
     // const id = activeUser?.userId;
     const id = activeUser?.userId;
 
+    const refreshProfile = () => {
+        fetch(`${base_url}/${id}`, {
+            headers: { Authorization: `Bearer ${activeUser.token}` }
+        })
+            .then(res => res.json())
+            .then(data => {
+                setUserProfile(data);
+                setReviews(data.userReviews);
+            })
+            .catch(console.error);
+    };
+
     //render user data on mount
     useEffect(() => {
-            getUserById(id)
-                .then(data => {
-                    setUserProfile(data)
-                    setReviews(data.userReviews)
-                })
-                .catch(console.log)
-    }, []);
+        if (!id) return; 
+
+        getUserById(id)
+            .then(data => {
+                setUserProfile(data);
+                setReviews(data.userReviews);
+            })
+            .catch(console.log);
+    }, [id]);
 
     // render musics when user data is available
     useEffect(() => {
@@ -56,66 +70,57 @@ export default function UserProfilePage() {
                 setMusics(musicById);
             });
     }, [reviews]);
-    
-  const handleDeleteUser = (userId) => {
-    if (window.confirm("Are you sure you want to delete your profile?")) {
-      fetch(`${base_url}/${userId}`, { method: "DELETE" })
-        .then((response) => {
-          if (response.status === 204) {
-            navigate("/login");
-          } else {
-            return Promise.reject(`Unexpected Status Code: ${response.status}`);
-          }
-        })
-        .catch(console.log);
-    }
-  };
+
+    const handleDeleteUser = (userId) => {
+        if (window.confirm("Are you sure you want to delete your profile?")) {
+            fetch(`${base_url}/${userId}`, { method: "DELETE" })
+                .then((response) => {
+                    if (response.status === 204) {
+                        navigate("/login");
+                    } else {
+                        return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                    }
+                })
+                .catch(console.log);
+        }
+    };
 
 
     return (
-        <>
-        <section>
-            <div className="text-center">
-                <h1>My Profile</h1>
-                {console.log(userProfile)}
-                {console.log(userProfile.userReviews)}
-                <h1>
-                    {`${userProfile.username}`}
-                </h1>
-                <h3>
-                    {`${userProfile.firstName} ${userProfile.lastName}`}
-                </h3>
-                <h3>{`${userProfile.email}`}</h3>
-                {userProfile.phone && <h3>{userProfile.phone}</h3>}
-                <Link className="btn btn-success mb-4" to={`/user/edit/${userProfile.userId}`}>Edit User Profile</Link>
+        <section className="profile-container">
+            <div className="profile-header text-center mb-4">
+                <h1 className="profile-title">My Profile</h1>
+                <h2 className="profile-username">@{userProfile.username}</h2>
+                <p className="profile-name">{userProfile.firstName} {userProfile.lastName}</p>
+                <p className="profile-email">{userProfile.email}</p>
+                <Link className="btn btn-outline-success me-2" to={`/user/edit/${userProfile.userId}`}>
+                    Edit Profile
+                </Link>
+                <button className="btn btn-outline-danger" onClick={() => handleDeleteUser(id)}>
+                    Delete Account
+                </button>
             </div>
-            <div className="card">
-                <ul>
-                    {userProfile.userReviews?.filter(review => review != null).map((review, index) => (
-                        <div key={index}>
-                            {console.log(review)}
-                            {console.log(Music.from(getMusicById(review.musicId)))}
-                            {console.log(getMusicById(review.musicId))}
 
-                            <ReviewCard
-                                key={review.reviewId}
-                                review={review}
-                                user={userProfile}
-                                music={musics[review.musicId]}
-                                likesCount={review.likes || 0}
-                                refreshLikes={() => {
+            <div className="review-section">
+                <h3 className="text-light mb-3">Your Reviews</h3>
+                <div className="review-grid">
+                    {reviews.map((review) => (
+                        <ReviewCard
+                            key={review.reviewId}
+                            review={review}
+                            user={userProfile}
+                            music={Music.from(getMusicById(review.musicId))}
+                            likesCount={review.likes || 0}
+                            refreshLikes={() => {
                                 getLikesCounts([review.reviewId]).then((counts) =>
                                     setLikesCounts((prev) => ({ ...prev, ...counts }))
-                            );
-                          }}
+                                );
+                            }}
+                            onDelete={refreshProfile}
                         />
-                        </div>
-                        ))}
-
-                    </ul>
+                    ))}
+                </div>
             </div>
-            <button className="btn btn-danger" onClick={() => handleDeleteUser(id)}>Delete Account</button>
         </section>
-        </>
     );
 }

@@ -4,7 +4,7 @@ import { addLikeToReview, deleteReview, getLikesCount } from "../api/backendApi"
 import { useAuth } from "../context/AuthContext";
 import { Link } from "react-router";
 
-export default function ReviewCard({ review, user, music, likesCount }) {
+export default function ReviewCard({ review, user, music, likesCount, onDelete }) {
   const { userObject: activeUser } = useAuth();
   const [likes, setLikes] = useState(likesCount || 0);
   const [hasLiked, setHasLiked] = useState(
@@ -45,12 +45,16 @@ export default function ReviewCard({ review, user, music, likesCount }) {
     }
   }
 
-  async function handleDelete(reviewId) {
-    deleteReview(reviewId)
-      .then(() => {window.location.reload()})
-      .catch(console.log);
-  }
+  const handleDelete = async () => {
+    if (!window.confirm("Are you sure you want to delete this review?")) return;
 
+    try {
+      await deleteReview(review.reviewId);
+      onDelete?.(); // call parent refresh logic
+    } catch (error) {
+      console.log(error);
+    }
+  };
   return (
     <div
       className="review-card card shadow-sm border-0"
@@ -97,7 +101,7 @@ export default function ReviewCard({ review, user, music, likesCount }) {
             </Link>
             <button 
               className="btn btn-outline-danger"
-              onClick={() => {handleDelete(review.reviewId)}}
+              onClick={handleDelete}
             >
                 Delete
             </button>
