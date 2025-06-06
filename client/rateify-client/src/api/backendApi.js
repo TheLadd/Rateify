@@ -265,7 +265,8 @@ export function getMusicById(musicId) {
 } 
 
 export function getMusicBySpotifyUri(spotifyUri) {
-    return fetch(`${musicEndpoint}/spotify_uri/${spotifyUri}`)
+    const encoded = encodeURIComponent(spotifyUri);
+    return fetch(`${musicEndpoint}/spotify_uri/${encoded}`)
         .then(response => {
             if (response.status === 200) {
                 return response.json();
@@ -297,15 +298,21 @@ export function postMusic(music) {
     };
 
     return fetch(`${musicEndpoint}`, init)
-        .then(response => {
+        .then(async (response) => {
             if (response.status === 201 || response.status === 400) {
                 return response.json();
-            } 
-            else {
-                return rejectUnexpectedStatus(response.status);
+            } else {
+                const errorText = await response.text();
+                console.error("Unexpected response from postMusic:", response.status, errorText);
+                throw new Error(`Unexpected status ${response.status}`);
             }
+        })
+        .catch(error => {
+            console.error("Error in postMusic:", error);
+            throw error;
         });
 }
+
 
 /* -------Likes ----------*/
 export async function addLikeToReview(reviewId, userId) {

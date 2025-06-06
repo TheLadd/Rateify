@@ -402,7 +402,7 @@ code {
   background-color: #121212;
   border-radius: 1rem;
   box-shadow: 0 0 20px rgba(0,255,136,0.2);
-  max-width: 900px;
+  max-width: 1250px;
   margin: auto;
 }
 
@@ -429,6 +429,7 @@ code {
 
 .review-section {
   margin-top: 2rem;
+  color: #00ff88;
 }
 
 .review-grid {
@@ -764,4 +765,164 @@ code {
   color: #33ffaa;
   text-align: center;
   margin-bottom: 2rem;
+}
+
+.cancel-btn {
+  background-color: transparent;
+  border: 1px solid #00ff88;
+  color: #00ff88;
+  padding: 0.4rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 0.25rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.cancel-btn:hover {
+  background-color: #00ff88;
+  color: #0f0f0f;
+  box-shadow: 0 0 10px #00ff88;
+  text-decoration: none;
+}
+
+.review-submit-btn {
+  background-color: #00ff88;
+  color: #0f0f0f;
+  border: none;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 0.25rem;
+  font-weight: bold;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 5px #00ff88;
+}
+
+.review-submit-btn:hover {
+  background-color: #00e676;
+  box-shadow: 0 0 15px #00ff88;
+  transform: translateY(-1px);
+  color: #000;
+}
+
+.review-actions {
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+
+/*===ADMIN PAGE===*/
+
+/* Container styling */
+.admin-container {
+  max-width: 960px;
+  color: #00ff88;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+/* Headers */
+.admin-title {
+  font-weight: 700;
+  font-size: 2.5rem;
+  letter-spacing: 1.2px;
+  margin-bottom: 2rem;
+}
+
+.admin-section-header {
+  border-bottom: 2px solid #00ff88;
+  padding-bottom: 0.25rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+/* Cards */
+.admin-card {
+  background-color: #121212;
+  border: 1px solid #00ff88;
+  box-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+  border-radius: 12px;
+  transition: transform 0.2s ease;
+}
+
+.admin-card:hover {
+  transform: scale(1.03);
+}
+
+/* Card title */
+.admin-card-title {
+  font-weight: 700;
+  color: #00ff88;
+}
+
+/* Card text */
+.admin-card-text {
+  color: #a0f4b9;
+}
+
+/* Posted by text */
+.admin-posted-by {
+  color: #66ffaa;
+}
+
+/* Date text */
+.admin-date {
+  font-size: 0.9rem;
+  color: #55cc77;
+}
+
+/* Buttons */
+.admin-delete-btn {
+  border-color: #00ff88;
+  background-color: transparent;
+  color: #00ff88;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.admin-delete-btn:hover {
+  background-color: #00ff88;
+  color: #0f0f0f;
+  border-color: #00ff88;
+}
+
+/* Modal */
+.admin-modal-dialog {
+  max-width: 400px;
+}
+
+.admin-modal-content {
+  background-color: #121212;
+  border: 2px solid #00ff88;
+  border-radius: 12px;
+  color: #00ff88;
+  box-shadow: 0 0 15px rgba(0, 255, 136, 0.7);
+}
+
+.admin-modal-title {
+  font-weight: 700;
+}
+
+.admin-modal-body {
+  font-size: 1.1rem;
+  color: #a0f4b9;
+}
+
+.admin-modal-btn-cancel {
+  border-color: #00ff88;
+  color: #00ff88;
+  font-weight: 600;
+}
+
+.admin-modal-btn-confirm {
+  background-color: #00ff88;
+  border-color: #00ff88;
+  color: #0f0f0f;
+  font-weight: 700;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+
+.admin-modal-btn-confirm:hover {
+  background-color: #00dd77;
 }

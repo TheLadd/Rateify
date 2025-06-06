@@ -7,7 +7,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @CrossOrigin(origins = {"http://localhost:3000"})  // TODO
@@ -32,10 +35,19 @@ public class MusicController {
     }
 
     @GetMapping("/spotify_uri/{spotifyUri}")
-    public ResponseEntity<Music> findMusicBySpotifyUri(@PathVariable String spotifyUri) {
-        Music music = service.findBySpotifyUri(spotifyUri);
-        return music != null ? ResponseEntity.ok(music) : new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    public ResponseEntity<Music> findBySpotifyUri(@PathVariable String spotifyUri) {
+        try {
+            String decodedUri = URLDecoder.decode(spotifyUri, StandardCharsets.UTF_8);
+            Optional<Music> result = (service.findBySpotifyUri(decodedUri));
+            return result.map(ResponseEntity::ok)
+                    .orElseGet(() -> ResponseEntity.notFound().build());
+        } catch (Exception e) {
+            System.err.println("Error fetching music by URI: " + spotifyUri);
+            e.printStackTrace();
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
     }
+
 
     @PostMapping
     public ResponseEntity<Object> addMusic(@RequestBody Music music) {

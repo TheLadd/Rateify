@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { getSpotifySearch } from "../api/spotifyApi";
 import Music from "../api/Music";
-import MusicCardList from "./MusicCardList";
+import MusicCardList from "../component/MusicCardList";
 
 export default function Search() {
     const DEFAULT_SEARCH_CRITERIA = "";
@@ -49,7 +49,7 @@ export default function Search() {
                     onChange={handleSearchCriteriaChange}
                     aria-required="true"
                 />
-                <button type="submit" className="btn like-btn liked ms-3 px-4">
+                <button type="submit" className="btn like-btn liked ms-3 px-4 ml-3">
                     Search
                 </button>
             </form>
@@ -63,7 +63,7 @@ export default function Search() {
                 >
                     <button
                         type="button"
-                        className={`btn category-btn ${currentCategory === 0 ? "liked" : "not-liked"
+                        className={`btn category-btn mr-3 ${currentCategory === 0 ? "liked" : "not-liked"
                             }`}
                         onClick={() => setCurrentCategory(0)}
                         role="tab"
@@ -74,7 +74,7 @@ export default function Search() {
                     </button>
                     <button
                         type="button"
-                        className={`btn category-btn ${currentCategory === 1 ? "liked" : "not-liked"
+                        className={`btn category-btn mr-3 ${currentCategory === 1 ? "liked" : "not-liked"
                             }`}
                         onClick={() => setCurrentCategory(1)}
                         role="tab"

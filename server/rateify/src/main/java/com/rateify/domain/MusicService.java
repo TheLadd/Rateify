@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -39,8 +40,11 @@ public class MusicService {
         return findAll().stream().filter(m -> m.getReleaseDate().isEqual(date)).collect(Collectors.toList());
     }
 
-    public Music findBySpotifyUri(String spotifyUri) {
-        return findAll().stream().filter(m -> m.getSpotifyUri().equals(spotifyUri)).findAny().orElse(null);
+    public Optional<Music> findBySpotifyUri(String uri) {
+        System.out.println("Looking for music with URI: " + uri);
+        return musicRepository.findAll().stream()
+                .filter(m -> m.getSpotifyUri() != null && m.getSpotifyUri().equals(uri))
+                .findFirst();
     }
 
     public Result<Music> add(Music music) {

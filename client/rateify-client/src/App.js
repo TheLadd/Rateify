@@ -1,22 +1,16 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import { useEffect, useState } from "react";
 import { useAuth } from "./context/AuthContext";
 import Navbar from "./component/Navbar";
 import LoginForm from "./component/LoginForm";
-import HomePage from "./component/HomePage";
 import RegisterForm from "./component/RegisterForm";
-import AdminPage from "./component/AdminPage";
-import AccessDenied from "./component/AccessDenied";
+import AdminPage from "./pages/AdminPage";
+import AccessDenied from "./pages/AccessDenied";
 import RequireAdmin from "./component/RequireAdmin";
 import LoginSuccess from "./component/LoginSuccess";
 import Feed from "./component/Feed";
-// import { testSuite } from "./api/backendApiTest";
-import {getClientCredentialsToken, searchForMusic} from "./api/spotifyApi";
-import Search from "./component/Search";
+import Search from "./pages/Search";
 import ReviewSubmission from "./component/ReviewSubmission";
-import { testSuite } from "./api/backendApiTest";
-import UserProfile from "./component/UserProfileForm";
-import UserProfilePage from "./component/UserProfilePage";
+import UserProfilePage from "./pages/UserProfilePage";
 import UserProfileForm from "./component/UserProfileForm";
 import HomeRouter from "./component/HomeRouter";
 

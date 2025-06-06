@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import ReviewCard from "./ReviewCard";
+import ReviewCard from "../component/ReviewCard";
 import { getUserById, getLikesCounts, getMusicById, getMusicsByIds } from "../api/backendApi";
 // import Card from "./Card";
 import { useAuth } from "../context/AuthContext";
 import Music from "../api/Music";
+import ReviewCardList from "../component/ReviewCardList";
 
 export default function UserProfilePage() {
     const navigate = useNavigate();
@@ -100,30 +101,14 @@ export default function UserProfilePage() {
                 <Link className="btn btn-outline-success me-2" to={`/user/edit/${userProfile.userId}`}>
                     Edit Profile
                 </Link>
-                <button className="btn btn-outline-danger" onClick={() => handleDeleteUser(id)}>
+                <button className="btn btn-outline-danger ml-3" onClick={() => handleDeleteUser(id)}>
                     Delete Account
                 </button>
             </div>
 
             <div className="review-section">
-                <h3 className="text-light mb-3">Your Reviews</h3>
-                <div className="review-grid">
-                    {reviews.map((review) => (
-                        <ReviewCard
-                            key={review.reviewId}
-                            review={review}
-                            user={userProfile}
-                            music={Music.from(getMusicById(review.musicId))}
-                            likesCount={review.likes || 0}
-                            refreshLikes={() => {
-                                getLikesCounts([review.reviewId]).then((counts) =>
-                                    setLikesCounts((prev) => ({ ...prev, ...counts }))
-                                );
-                            }}
-                            onDelete={refreshProfile}
-                        />
-                    ))}
-                </div>
+                <h3 className="mb-3">Your Reviews</h3>
+                <ReviewCardList reviews={reviews} />
             </div>
         </section>
     );

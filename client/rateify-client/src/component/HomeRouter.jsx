@@ -1,5 +1,5 @@
-import HomePage from "./HomePage";       // non-logged-in homepage
-import LoggedInHome from "./LoggedInHome"; // logged-in homepage
+import HomePage from "../pages/HomePage";       // non-logged-in homepage
+import LoggedInHome from "../pages/LoggedInHome"; // logged-in homepage
 
 function HomeRouter({ currentUser }) {
   if (currentUser) {
