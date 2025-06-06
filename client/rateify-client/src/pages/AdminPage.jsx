@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ConfirmDeleteModal from "../component/ConfirmDeleteModal";
 
 export default function AdminPage() {
   const [users, setUsers] = useState([]);
@@ -41,8 +42,23 @@ export default function AdminPage() {
       });
     }
 
+    // Reset after deletion
     setConfirmDelete({ type: "", id: null });
+
+    // Hide modal programmatically via Bootstrap JS (optional if needed)
+    const modalEl = document.getElementById("confirmModal");
+    if (modalEl) {
+      const modalInstance = window.bootstrap.Modal.getInstance(modalEl);
+      if (modalInstance) modalInstance.hide();
+    }
   };
+
+  const openModalForDelete = (type, id) => {
+    setConfirmDelete({ type, id });
+  };
+
+  // Single modal ID for bootstrap modal
+  const modalId = "confirmModal";
 
   return (
     <div className="container py-5 admin-container">
@@ -63,9 +79,9 @@ export default function AdminPage() {
                 </p>
                 <button
                   className="btn btn-sm admin-delete-btn"
-                  onClick={() => setConfirmDelete({ type: "user", id: user.userId })}
+                  onClick={() => openModalForDelete("user", user.userId)}
                   data-bs-toggle="modal"
-                  data-bs-target="#confirmModal"
+                  data-bs-target={`#${modalId}`}
                 >
                   Delete User
                 </button>
@@ -92,16 +108,17 @@ export default function AdminPage() {
                   </h5>
                   <p className="card-text admin-card-text">{review.message}</p>
                   <p className="text-muted admin-posted-by mb-1">
-                    Posted by: <strong>{reviewUser ? reviewUser.username : "Unknown"}</strong>
+                    Posted by:{" "}
+                    <strong>{reviewUser ? reviewUser.username : "Unknown"}</strong>
                   </p>
                   <p className="text-muted admin-date">
                     Date: {new Date(review.postedOn).toLocaleDateString()}
                   </p>
                   <button
                     className="btn btn-sm admin-delete-btn"
-                    onClick={() => setConfirmDelete({ type: "review", id: review.reviewId })}
+                    onClick={() => openModalForDelete("review", review.reviewId)}
                     data-bs-toggle="modal"
-                    data-bs-target="#confirmModal"
+                    data-bs-target={`#${modalId}`}
                   >
                     Delete Review
                   </button>
@@ -112,51 +129,13 @@ export default function AdminPage() {
         })}
       </div>
 
-      {/* CONFIRM DELETE MODAL */}
-      <div
-        className="modal fade"
-        id="confirmModal"
-        tabIndex="-1"
-        aria-labelledby="confirmModalLabel"
-        aria-hidden="true"
-      >
-        <div className="modal-dialog modal-dialog-centered admin-modal-dialog">
-          <div className="modal-content admin-modal-content">
-            <div className="modal-header border-0">
-              <h5 className="modal-title admin-modal-title" id="confirmModalLabel">
-                Confirm Delete
-              </h5>
-              <button
-                type="button"
-                className="btn-close btn-close-white"
-                data-bs-dismiss="modal"
-                aria-label="Close"
-                style={{ filter: "invert(1)" }} /* keep this inline or move to CSS */
-              ></button>
-            </div>
-            <div className="modal-body admin-modal-body">
-              Are you sure you want to delete this <strong>{confirmDelete.type}</strong>?
-            </div>
-            <div className="modal-footer border-0">
-              <button
-                type="button"
-                className="btn btn-outline-secondary admin-modal-btn-cancel"
-                data-bs-dismiss="modal"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="btn admin-modal-btn-confirm"
-                data-bs-dismiss="modal"
-                onClick={handleDeleteConfirmed}
-              >
-                Confirm Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      {/* Modal always rendered, controlled by Bootstrap */}
+      <ConfirmDeleteModal
+        id={modalId}
+        type={confirmDelete.type}
+        onConfirm={handleDeleteConfirmed}
+        onCancel={() => setConfirmDelete({ type: "", id: null })}
+      />
     </div>
   );
 }

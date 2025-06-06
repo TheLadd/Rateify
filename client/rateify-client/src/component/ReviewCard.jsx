@@ -2,7 +2,8 @@ import MusicCard from "./MusicCard";
 import { useState, useEffect } from "react";
 import { addLikeToReview, deleteReview, getLikesCount } from "../api/backendApi";
 import { useAuth } from "../context/AuthContext";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
+import ConfirmDeleteModal from "./ConfirmDeleteModal";
 
 export default function ReviewCard({ review, user, music, likesCount, onDelete }) {
   const { userObject: activeUser } = useAuth();
@@ -12,6 +13,9 @@ export default function ReviewCard({ review, user, music, likesCount, onDelete }
   );
   const [error, setError] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState({ type: "", id: null });
+
+  // 🔑 Unique modal ID per review
+  const modalId = `confirmModal-${review.reviewId}`;
 
   useEffect(() => {
     setHasLiked(review.likedUserIds?.includes(activeUser?.userId) || false);
@@ -57,12 +61,11 @@ export default function ReviewCard({ review, user, music, likesCount, onDelete }
     setConfirmDelete({ type: "", id: null });
   };
 
-
   return (
     <div
       className="review-card card shadow-sm border-0"
-      onMouseEnter={e => e.currentTarget.classList.add('hover-shadow')}
-      onMouseLeave={e => e.currentTarget.classList.remove('hover-shadow')}
+      onMouseEnter={(e) => e.currentTarget.classList.add("hover-shadow")}
+      onMouseLeave={(e) => e.currentTarget.classList.remove("hover-shadow")}
     >
       <div>
         <h5 className="card-title username">{user?.username || "Anonymous"}</h5>
@@ -99,9 +102,9 @@ export default function ReviewCard({ review, user, music, likesCount, onDelete }
             </Link>
             <button
               className="btn btn-outline-danger"
-              onClick={() => setConfirmDelete({ type: "review", id: review.id })}
+              onClick={() => setConfirmDelete({ type: "review", id: review.reviewId })}
               data-bs-toggle="modal"
-              data-bs-target="#confirmModal"
+              data-bs-target={`#${modalId}`} // 🔥 Use dynamic modal ID
             >
               Delete
             </button>
@@ -109,53 +112,15 @@ export default function ReviewCard({ review, user, music, likesCount, onDelete }
         )}
       </div>
 
-
       {error && <div className="alert error-alert">{error}</div>}
-      {/* CONFIRM DELETE MODAL */}
-      <div
-        className="modal fade"
-        id="confirmModal"
-        tabIndex="-1"
-        aria-labelledby="confirmModalLabel"
-        aria-hidden="true"
-      >
-        <div className="modal-dialog modal-dialog-centered admin-modal-dialog">
-          <div className="modal-content admin-modal-content">
-            <div className="modal-header border-0">
-              <h5 className="modal-title admin-modal-title" id="confirmModalLabel">
-                Confirm Delete
-              </h5>
-              <button
-                type="button"
-                className="btn-close btn-close-white"
-                data-bs-dismiss="modal"
-                aria-label="Close"
-                style={{ filter: "invert(1)" }}
-              ></button>
-            </div>
-            <div className="modal-body admin-modal-body">
-              Are you sure you want to delete this <strong>{confirmDelete.type}</strong>?
-            </div>
-            <div className="modal-footer border-0">
-              <button
-                type="button"
-                className="btn btn-outline-secondary admin-modal-btn-cancel"
-                data-bs-dismiss="modal"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                className="btn admin-modal-btn-confirm"
-                data-bs-dismiss="modal"
-                onClick={handleDeleteConfirmed}
-              >
-                Confirm Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+
+      {/* 🔥 Pass unique modal ID to the modal */}
+      <ConfirmDeleteModal
+        id={modalId}
+        type={confirmDelete.type}
+        onConfirm={handleDeleteConfirmed}
+        onCancel={() => setConfirmDelete({ type: "", id: null })}
+      />
     </div>
   );
 }
